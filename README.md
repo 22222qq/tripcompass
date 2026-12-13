@@ -166,7 +166,7 @@ TC_PORT=5000
 
 ## 工程质量
 
-### 单元测试：176 个用例，零额外依赖
+### 单元测试：204 个用例，零额外依赖
 
 ```bash
 .venv\Scripts\python.exe -m unittest discover -s tests -v   # 约 2 秒
@@ -187,6 +187,8 @@ TC_PORT=5000
 | `test_split.py` | 平摊与不均摊、转账笔数最少化、脏金额过滤、人数上下限、人数多于记账人的缺口、页面记账/删除/越权被拒 | 11 |
 | `test_booking.py` | 强预约识别（不误判「无需预约」）、状态保留与非法值回落、官方渠道只给路径不拼假链接、汇总文案、页面标记与越权 | 10 |
 | `test_collab.py` | 昵称去空白与截断、窗口外日期丢弃、单选投票、日期交集、无交集时报「差一个人」、同名覆盖、20 人上限、页面提交与结果页汇总 | 14 |
+| `test_orders.py` | 非法行过滤、已退不算支出、分类小计与人均、订单号去重、数量上限、页面增删与越权被拒 | 13 |
+| `test_vision.py` | MIME 白名单、超大图拒绝、纯色图与图标前置拦截（防幻觉）、字段越界裁剪、模型 JSON 脏输出容错 | 15 |
 
 > 测试里有两处刻意的取舍：① 全局桩掉天气接口，保证 CI 无外网也稳定；② 存档与偏好重定向到临时目录，跑测试不会往 `data/plans` 塞假行程。
 
@@ -209,10 +211,12 @@ TC_PORT=5000
 ### CI 与部署
 
 ```yaml
-# .github/workflows/ci.yml 实际执行的顺序
-语法检查(compileall) → 单元测试(unittest) → 量化评测(run_eval) → 质量门禁(gate.py)
+# .github/workflows/ci.yml 实际执行的顺序（Python 3.12 / 3.13 各跑一遍）
+密钥与隐私守卫 → 语法检查(compileall) → 单元测试(unittest) → 量化评测(run_eval) → 质量门禁(gate.py)
 ```
 
+- **密钥守卫**：CI 第一步就检查 `.env`、`data/plans/` 是否被误提交，命中直接失败。公开仓库里密钥一旦入库，测试全绿也没有意义。
+- **最小权限 + 并发取消**：workflow 只申请 `contents: read`；同一分支连续推送会取消上一次未完成的运行。
 - **依赖锁定**：`requirements.txt` 全部 `==` 精确版本，避免部署时被大版本更新打破。
 - **容器化**：`docker build -t trip-compass . && docker run -p 5000:5000 --env-file .env trip-compass`；镜像内非 root 运行，带 `HEALTHCHECK`；不传 `.env` 也能启动（自动降级）。
 - **阶段化重构**：内核拆成 `tripcompass/` 十个模块，依赖方向单向（`constants → kb → geo/weather → llm/textparse → rules → planner/alerts → ics`），`textparse ↔ llm` 的双向引用改为函数内延迟导入，`agent.py` 只做 re-export，所以拆分前后 171 个解析字段、339 个旅游日的评测结果完全一致。
