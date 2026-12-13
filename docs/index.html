@@ -125,14 +125,35 @@ function normUrl(v) {
   return v.replace(/\/+$/, "");
 }
 
+/* 二维码走三家备选：境内网络对境外服务时常超时，
+   任何一个失败就自动换下一个，全挂了就隐藏二维码只留文字地址。 */
+const QR_SOURCES = [
+  u => "https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&data=" + encodeURIComponent(u),
+  u => "https://quickchart.io/qr?size=160&text=" + encodeURIComponent(u),
+  u => "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=" + encodeURIComponent(u)
+];
+let qrUrl = "";
+let qrIdx = 0;
+
+function loadQr(url) {
+  qrUrl = url;
+  qrIdx = 0;
+  tryQr();
+}
+
+function tryQr() {
+  if (qrIdx >= QR_SOURCES.length) { qrBox.style.display = "none"; return; }
+  qrImg.src = QR_SOURCES[qrIdx++](qrUrl);
+}
+
+qrImg.addEventListener("error", tryQr);
+
 function render() {
   const url = resolveUrl();
   goBtn.href = url;
   addrEl.textContent = url;
   qrBox.style.display = "block";
-  qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&data="
-              + encodeURIComponent(url);
-  qrImg.onerror = () => { qrBox.style.display = "none"; };
+  loadQr(url);
 
   clearTimeout(autoTimer);
   statusEl.className = "status";
