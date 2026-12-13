@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.TripCompass" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:colorAccent">#185FA5</item>
+        <item name="android:windowBackground">#0B1526</item>
+        <item name="android:statusBarColor">#0B1526</item>
+        <item name="android:navigationBarColor">#0B1526</item>
+    </style>
+</resources>

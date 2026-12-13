@@ -1,0 +1,799 @@
+{% extends "base.html" %}
+{% block title %}行程方案 - 行程罗盘{% endblock %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet/leaflet.min.css') }}">
+<script src="{{ url_for('static', filename='vendor/leaflet/leaflet.min.js') }}"></script>
+<style>
+  .route-map { height: 380px; border-radius: 12px; margin: 14px 0 6px; border: 1px solid #e3ddd0; z-index: 1; }
+  .map-note { font-size: 11px; color: #94a5c4; margin: 0 0 14px 2px; line-height: 1.6; }
+  .map-note a { color: #9db4d8; }
+  .tc-city-label {
+    color: #d9c49a; font-family: "Noto Serif SC", "Songti SC", serif;
+    font-size: 11px; letter-spacing: .1em; text-align: center; white-space: nowrap;
+    text-shadow: 0 0 4px #06101f, 0 0 2px #06101f; pointer-events: none;
+  }
+  .day-route { margin: 6px 0 10px; padding: 8px 12px; background: #f6f3ea; border-radius: 8px; font-size: 13px; color: #5b5347; }
+  .rest-card { border: 2px dashed #cdbf9f; background: #faf7ee; border-radius: 10px; padding: 14px 18px; margin: 10px 0; color: #6b6049; }
+  .rest-card h3 { margin: 0 0 4px; color: #8a7a52; }
+  .ask-box { background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 14px; margin: 18px 0; }
+  .ask-row { display: flex; gap: 8px; }
+  .ask-row input { flex: 1; padding: 10px 12px; border: 1px solid #d8d0bf; border-radius: 8px; font-size: 14px; }
+  .chat-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .chat-row { display: flex; }
+  .chat-row.q { justify-content: flex-end; }
+  .chat-row.a { flex-direction: column; align-items: flex-start; }
+  .chat-q { background: #3d6b54; color: #fff; padding: 8px 12px; border-radius: 12px 12px 2px 12px; max-width: 80%; font-size: 14px; }
+  .chat-a { background: #f4f0e7; padding: 8px 12px; border-radius: 12px 12px 12px 2px; max-width: 85%; font-size: 14px; white-space: pre-wrap; }
+  .chat-src { font-size: 11px; color: #9a9078; margin-top: 2px; }
+  .nl-card { background: #eef4ef; border-left: 4px solid #3d6b54; border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+  /* 协作 / 预约 / 费用：新增区块统一用主题变量，避免深色底上出现白卡 */
+  .collab-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: rgba(18,28,58,.55);
+                border: 1px solid rgba(122,166,255,.22); border-radius: 12px; padding: 10px 14px;
+                margin: 10px 0 4px; font-size: 13px; color: #c8d6f2; }
+  .collab-bar b { color: #fff; }
+  .collab-bar .cb-link { margin-left: auto; color: var(--cyan); text-decoration: none; }
+  .booking-panel, .expense-panel { background: rgba(13,21,45,.78); border: 1px solid rgba(122,166,255,.22);
+                                   border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+  .booking-panel h3, .expense-panel h3 { margin: 0 0 10px; color: #fff; font-size: 15px; }
+  .booking-panel h3 small, .expense-panel h3 small { color: var(--muted); font-weight: 400; }
+  .booking-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .booking-item { border: 1px solid rgba(122,166,255,.18); border-radius: 10px; padding: 10px 12px; }
+  .booking-item.done { border-color: rgba(99,240,184,.35); background: rgba(99,240,184,.06); }
+  .bk-main { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #e8efff; }
+  .bk-state { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .bk-todo { color: #f3d79c; } .bk-booked { color: #63f0b8; } .bk-free { color: #8b9cc0; }
+  .bk-why, .bk-ch { font-size: 12.5px; color: #a9bada; margin: 6px 0 0; line-height: 1.7; }
+  .bk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .bk-actions form { display: flex; flex-wrap: wrap; gap: 6px; }
+  .expense-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .expense-form input { flex: 1 1 110px; min-width: 0; background: rgba(8,16,36,.8);
+                        border: 1px solid rgba(122,166,255,.25); border-radius: 8px;
+                        padding: 8px 10px; color: var(--ink); font-size: 14px; }
+  .expense-row { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 10px;
+                 align-items: center; font-size: 13px; color: #c8d6f2;
+                 padding: 8px 0; border-bottom: 1px dashed rgba(122,166,255,.14); }
+  .expense-row b { color: #fff; }
+  .expense-row .ex-main { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; }
+  .expense-row .ex-at { font-size: 11px; color: var(--muted); }
+  .expense-row .ex-amt { color: var(--gold); font-weight: 600; }
+  .split-table { width: 100%; margin: 8px 0 4px; }
+  /* 三方案并列对比 */
+  .compare-wrap { margin: 16px 0 4px; }
+  .compare-wrap h3 { margin: 0 0 8px; font-size: 14px; color: #fff; }
+  .compare-wrap h3 small { color: var(--muted); font-weight: 400; }
+  .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px;
+      background: rgba(13,21,45,.78); border: 1px solid rgba(122,166,255,.22);
+      border-radius: 12px; overflow: hidden; }
+  .compare-table th, .compare-table td { padding: 9px 12px; text-align: left;
+      border-bottom: 1px solid rgba(122,166,255,.12); white-space: nowrap; }
+  .compare-table thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+  .compare-table tbody tr.is-lead { background: rgba(122,166,255,.07); }
+  .compare-table .cmp-name { color: #fff; font-weight: 600; }
+  .compare-table .cmp-name small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+  .compare-table .cmp-best { color: var(--gold); font-weight: 700; }
+  .compare-table .cmp-warn { color: #ffb86b; }
+  .cmp-tag { display: inline-block; padding: 1px 6px; margin-left: 4px; border-radius: 6px;
+      font-size: 10px; border: 1px solid rgba(122,166,255,.3); color: var(--muted); }
+  .cmp-tag.tag-best { border-color: rgba(255,209,102,.45); color: var(--gold); }
+  .cmp-tag.tag-warn { border-color: rgba(255,184,107,.45); color: #ffb86b; }
+  /* 订单台账表单控件 */
+  .expense-panel select { background: rgba(8,16,36,.8); border: 1px solid rgba(122,166,255,.25);
+      color: #fff; border-radius: 8px; padding: 7px 8px; font-size: 13px; max-width: 100%; }
+  .expense-form select.order-kind { flex: 0 0 88px; }
+  .order-status { padding: 4px 6px !important; font-size: 12px !important; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="trip-head">
+    <h2>🗺 {{ result.meta.origin }} → {{ result.meta.dest }}
+        <small class="muted">{{ result.meta.start_date }}（{{ result.meta.start_week }}）起 · {{ result.meta.days }}天 · 预算 ¥{{ result.meta.budget }}/人
+        {% if result.meta.effective_budget != result.meta.budget %} → AI调整后执行预算 <b>¥{{ result.meta.effective_budget }}</b>{% endif %}
+        {% if result.meta.prefs %} · 偏好：{{ result.meta.prefs|join('、') }}{% endif %} · 节奏：{{ result.meta.pace }}{% if people > 1 %} · <b>{{ people }} 人同行</b>{% endif %}</small></h2>
+    <div class="status-chips">
+        <span class="chip chip-ok">📚 {{ result.meta.data_source }} 命中 {{ result.meta.db_total }} 条</span>
+        <span class="chip {{ 'chip-ok' if result.meta.pref_matched >= 2 else ('chip-warn' if result.meta.prefs else '') }}">
+            {% if result.meta.get('pref_note') %}{{ result.meta.get('pref_note') }}
+            {% elif result.meta.prefs %}偏好匹配 {{ result.meta.pref_matched }} 条
+            {% else %}未指定偏好，按全类型编排{% endif %}</span>
+        <span class="chip {{ 'chip-ok' if result.meta.weather_ok else 'chip-warn' }}">🌤 天气{{ '已获取' if result.meta.weather_ok else '暂不可用(已降级)' }}{% if result.meta.weather_src %} · {{ result.meta.weather_src }}{% endif %}</span>
+        <span class="chip {{ 'chip-ok' if result.meta.llm_used else 'chip-warn' }}">🤖 解说词：{{ '大模型编排' if result.meta.llm_used else '规则模板' }}</span>
+        <span class="chip {{ 'chip-ok' if result.meta.nl_parsed else '' }}">🧠 需求理解：{{ 'AI已解析' if result.meta.nl_parsed else '默认模式' }}</span>
+        {% if result.meta.memory_used %}<span class="chip chip-ok">🔁 {{ result.meta.memory_note }}</span>{% endif %}
+        {% if result.meta.alert_total %}<span class="chip chip-warn">🔔 {{ result.meta.alert_total }} 条变化提醒</span>{% endif %}
+    </div>
+    <div class="trip-actions">
+        {% if editable %}
+        <span class="chip chip-live">可编辑 · 任何替换都需你确认</span>
+        {% else %}
+        <span class="chip">只读分享 · 变更由行程主人确认</span>
+        {% endif %}
+        <a class="btn btn-sm" href="{{ url_for('trip_calendar', token=token) }}">📅 加入日历</a>
+        <a class="btn btn-sm" href="{{ url_for('trip_brief', token=token) }}">📣 出发播报</a>
+        <a class="btn btn-sm" href="{{ url_for('trip_collab', token=token) }}">👥 同行人协商{% if collab.count %}（{{ collab.count }}）{% endif %}</a>
+        <button class="btn btn-sm" type="button" onclick="copyShare()">🔗 复制分享链接</button>
+        <input type="text" id="shareUrl" value="{{ share_url }}" readonly hidden>
+    </div>
+</div>
+
+{% if result.meta.nl_text %}
+<div class="nl-card">
+    <b>🧠 你说的：</b>{{ result.meta.nl_text }}<br>
+    <b>大模型理解为：</b>{{ result.meta.nl_reason }}
+    {% if result.meta.req_notes %}<br><b>已执行的调整：</b>{{ result.meta.req_notes|join('；') }}{% endif %}
+</div>
+{% endif %}
+
+<div class="collab-bar">
+    <b>👥 同行人协商</b>
+    <span>{{ collab.text }}</span>
+    {% if collab.count %}
+      {% for k, v in collab.votes.items() if v %}<span class="chip">方案{{ k }} · {{ v }}票</span>{% endfor %}
+      {% if collab.top %}<span class="chip chip-ok">当前领先：方案{{ collab.top }}{% if collab.top_name %} {{ collab.top_name }}{% endif %}</span>{% endif %}
+    {% endif %}
+    <a class="cb-link" href="{{ url_for('trip_collab', token=token) }}">邀请同行人 / 看汇总 →</a>
+</div>
+
+{% if result.weather %}
+<div class="weather-strip">
+    {% for w in result.weather %}
+    <div class="weather-day">
+        <div class="wd-date">第{{ loop.index }}天 · {{ result.dates[loop.index0] }} {{ result.weeks[loop.index0] }}</div>
+        <div class="wd-main">{{ w.icon }} {{ w.text }}</div>
+        <div class="wd-temp">{{ w.tmin }}℃ ~ {{ w.tmax }}℃</div>
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+{# 三方案并列对比：同一需求下的三种取舍，帮用户一眼看出差别 #}
+{% set ns = namespace(min_cost=None, min_km=None, max_spots=0) %}
+{% for p in result.plans %}
+  {% set km = p.days | map(attribute='route_km') | sum %}
+  {% set ns.min_cost = p.estimate.total if ns.min_cost is none else [ns.min_cost, p.estimate.total]|min %}
+  {% set ns.min_km = km if ns.min_km is none else [ns.min_km, km]|min %}
+  {% set ns.max_spots = [ns.max_spots, p.spots_all|length]|max %}
+{% endfor %}
+<div class="compare-wrap">
+    <h3>📊 三个方案怎么选 <small>同一需求下的三种取舍，点下面标签看详情</small></h3>
+    <div class="compare-scroll">
+    <table class="compare-table">
+        <thead>
+            <tr><th>方案</th><th>景点数</th><th>预估花费/人</th><th>总车程</th><th>待处理提醒</th></tr>
+        </thead>
+        <tbody>
+        {% for p in result.plans %}
+            {% set km = p.days | map(attribute='route_km') | sum %}
+            <tr>
+                <td class="cmp-name">方案{{ p.key }} · {{ p.name }}<small>{{ p.desc }}</small>
+                    {% if p.estimate.total == ns.min_cost %}<span class="cmp-tag tag-best">最省</span>{% endif %}
+                    {% if km == ns.min_km %}<span class="cmp-tag tag-best">车程最短</span>{% endif %}
+                    {% if p.spots_all|length == ns.max_spots %}<span class="cmp-tag tag-best">景点最多</span>{% endif %}
+                </td>
+                <td>{{ p.spots_all|length }}</td>
+                <td class="{% if p.over_budget %}cmp-warn{% endif %}">¥{{ p.estimate.total }}{% if p.over_budget %}<span class="cmp-tag tag-warn">超预算</span>{% endif %}</td>
+                <td>{{ km|round|int }} km</td>
+                <td>{% if p.alerts %}{{ p.alerts|length }} 条{% else %}—{% endif %}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<div class="plan-tabs">
+    {% for p in result.plans %}
+    <button class="tab-btn {{ 'active' if loop.first }}" onclick="showPlan({{ loop.index0 }})">
+        方案{{ p.key }} · {{ p.name }}<small>¥{{ p.estimate.total }}{% if p.alerts %} · {{ p.alerts|length }}条提醒{% endif %}</small></button>
+    {% endfor %}
+</div>
+
+{# 地图：切换方案时重绘 #}
+<div id="map" class="route-map"></div>
+<p class="map-note" id="mapNote">
+    底图：{% if tdt_key %}天地图·矢量（国家地理信息公共服务平台，已完成地图审核）{% else %}本地矢量示意（省界/市界来自公开 GeoJSON，仅作行程示意，<b>不作为导航依据</b>）{% endif %}
+    · 实际导航请点每天的「导航 ↗」跳转官方地图
+</p>
+
+{% for p in result.plans %}
+<section class="plan-panel {{ 'active' if loop.first }}" id="plan{{ loop.index0 }}">
+    <div class="plan-summary">
+        <div class="ps-item"><b>¥{{ p.estimate.total }}</b><span>预估总花费/人</span></div>
+        {% if people > 1 %}
+        <div class="ps-item"><b>¥{{ (p.estimate.total * people)|round|int }}</b><span>{{ people }}人合计</span></div>
+        {% endif %}
+        <div class="ps-item"><b>¥{{ p.estimate.tickets }}</b><span>门票合计</span></div>
+        {% if p.estimate.nights %}
+        <div class="ps-item"><b>¥{{ p.estimate.hotel_avg }}×{{ p.estimate.nights }}晚</b><span>酒店参考均价</span></div>
+        {% else %}
+        <div class="ps-item"><b>当日往返</b><span>不计住宿</span></div>
+        {% endif %}
+        <div class="ps-item"><b>¥{{ p.estimate.meal_cost }}</b><span>餐费(按{{ p.estimate.meal }}档)</span></div>
+        <div class="ps-item">
+            <b class="{{ 'text-red' if p.over_budget else 'text-green' }}">{{ '超出预算' if p.over_budget else '预算内' }}</b>
+            <span>vs 执行预算 ¥{{ result.meta.effective_budget }}</span></div>
+    </div>
+    <p class="plan-brief"><b>方案思路：</b>{{ p.desc }} —— {{ p.narrative.summary }}
+        <small class="muted">（{{ p.narrative_src }}）</small></p>
+    {% if p.off_season_spots %}
+    <p class="skip-note">⚠ 季节提醒：{{ p.off_season_spots | join('、') }} 当季并非最佳游览期，如时间灵活建议调整出行月份。</p>
+    {% endif %}
+
+    {% set pi = loop.index0 %}
+    {% set has_sim = p.alerts | selectattr('id', 'equalto', 'sim-rain') | list %}
+    {% if p.alerts %}
+    <div class="alert-stack">
+        <div class="alert-stack-head">
+            <h3>🔔 需要你决定的变化</h3>
+            <span class="muted">{{ p.alerts|length }} 条 · 采纳前不会改动行程</span>
+        </div>
+        {% for a in p.alerts %}
+        <article class="alert alert-{{ a.level }}">
+            <div class="alert-top">
+                <span class="alert-type">{{ a.type_label }}</span>
+                <b>{{ a.title }}</b>
+                {% if a.day %}<span class="alert-day">第{{ a.day }}天</span>{% endif %}
+            </div>
+            <p class="alert-detail">{{ a.detail }}</p>
+            <p class="alert-impact"><b>影响分析：</b>{{ a.impact }}</p>
+            {% if editable and a.options %}
+            <div class="alert-actions">
+                {% for o in a.options %}
+                {% if o.keep %}
+                <form method="post" action="{{ url_for('trip_apply', token=token) }}">
+                    <input type="hidden" name="plan_index" value="{{ pi }}">
+                    <input type="hidden" name="alert_id" value="{{ a.id }}">
+                    <input type="hidden" name="action" value="keep">
+                    <button class="btn btn-sm" type="submit">保留原计划</button>
+                    <small>{{ o.why }}</small>
+                </form>
+                {% else %}
+                <form method="post" action="{{ url_for('trip_apply', token=token) }}">
+                    <input type="hidden" name="plan_index" value="{{ pi }}">
+                    <input type="hidden" name="alert_id" value="{{ a.id }}">
+                    <input type="hidden" name="action" value="replace">
+                    <input type="hidden" name="option_index" value="{{ loop.index0 }}">
+                    <button class="btn btn-sm btn-primary" type="submit">替换为 {{ o.name }}</button>
+                    <small>{{ o.type }} · {{ o.ticket }} · {{ o.why }}</small>
+                </form>
+                {% endif %}
+                {% endfor %}
+            </div>
+            {% elif editable %}
+            <div class="alert-actions">
+                <form method="post" action="{{ url_for('trip_apply', token=token) }}">
+                    <input type="hidden" name="plan_index" value="{{ pi }}">
+                    <input type="hidden" name="alert_id" value="{{ a.id }}">
+                    <input type="hidden" name="action" value="keep">
+                    <button class="btn btn-sm" type="submit">知道了</button>
+                    <small>仅提醒，无需改动行程</small>
+                </form>
+            </div>
+            {% elif a.options %}
+            <p class="alert-impact"><b>可选替代：</b>
+                {% for o in a.options if not o.keep %}{{ o.name }}{% if not loop.last %}、{% endif %}{% endfor %}
+                （由行程主人确认后替换）</p>
+            {% endif %}
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <p class="quiet-note">当前没有检测到天气、闭馆或路程方面的风险，行程按计划执行即可。</p>
+    {% endif %}
+    {% if editable and not has_sim %}
+    <form method="post" action="{{ url_for('trip_apply', token=token) }}" class="alert-demo">
+        <input type="hidden" name="plan_index" value="{{ pi }}">
+        <input type="hidden" name="action" value="simulate">
+        <button class="link-btn" type="submit">▶ 模拟一次出发前天气突变（演示用）</button>
+    </form>
+    {% endif %}
+
+    {% for d in p.days %}
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 {{ loop.index }} 天 <small>{{ result.dates[loop.index0] }} {{ result.weeks[loop.index0] }}
+                {% if result.weather %}· {{ result.weather[loop.index0].icon }} {{ result.weather[loop.index0].text }} {{ result.weather[loop.index0].tmin }}~{{ result.weather[loop.index0].tmax }}℃{% endif %}
+                {% if not d.rest %}· 约 {{ d.hours|int }} 小时{% endif %}</small></div>
+        </div>
+        {% if d.rest %}
+        <div class="rest-card">
+            <h3>🛌 自由休整（不安排景区）</h3>
+            <div>知识库中该城市景点已排满前面几天，今天建议睡个懒觉、自由逛吃美食街或安排购物伴手礼，为返程留足体力。也可减少出行天数。</div>
+        </div>
+        {% else %}
+        {% if d.route_km %}
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            {% for s in d.spots %}{{ s['name'] }}{% if not loop.last %} → {% endif %}{% endfor %}
+            ｜ 景点间陆路合计约 <b>{{ d.route_km }} 公里</b>
+            {% if d.legs %}｜ 各段：{% for L in d.legs %}{{ L }}km{% if not loop.last %}、{% endif %}{% endfor %}{% endif %}
+        </div>
+        {% endif %}
+        {% for s in d.spots %}
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>{{ loop.index }}. {{ s['name'] }}</h3>
+                <span class="tag tag-type">{{ s['spot_type'] }}</span>
+                <span class="tag tag-price">门票 {{ s['ticket_desc'] }}</span>
+                <span class="tag tag-time">游玩约 {{ s['duration_hours']|int }} 小时</span>
+                {% if s.get('heritage_tag') %}<button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                    data-ich-name="{{ s['heritage_tag'] }}" data-ich-info="{{ s.get('heritage_info') or '' }}"
+                    data-ich-desc="{{ s.get('heritage_desc') or '' }}"
+                    data-ich-img="{{ url_for('static', filename='img/heritage/' ~ s['heritage_img']) if s.get('heritage_img') else '' }}"
+                    data-ich-credit="{{ s.get('heritage_credit') or '' }}" data-ich-credit-url="{{ s.get('heritage_credit_url') or '' }}"
+                    data-ich-spot="{{ s['name'] }}" data-ich-city="{{ result.meta.dest }}">{{ s['heritage_tag'] }}</button>{% endif %}
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword={{ (s['name'] ~ ' ' ~ result.meta.dest)|urlencode }}">导航 ↗</a>
+                {% if s['off_season'] %}<span class="tag tag-miss">⚠ 当季非最佳(最佳：{{ s['best_season'] }})</span>{% endif %}
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>{{ s['history'] }}</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>{{ s['food'] }}</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>{{ s['transport'] }}{% if d.legs and loop.index0 >= 1 and (loop.index0 - 1) < (d.legs|length) %}（距上一景点陆路约{{ d.legs[loop.index0-1] }}公里）{% endif %}</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>{{ s['hotel'] }}</p>
+            {% if s.get('heritage_info') %}
+            <div class="ich-card">
+                <b>非遗体验</b>
+                <p>{{ s['heritage_info'] }}</p>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+        {% endif %}
+        <div class="day-note">🤖 当日解说：{{ p.narrative.days[loop.index0].narrative }}</div>
+    </div>
+    {% endfor %}
+
+    {% if p.skipped %}
+    <p class="skip-note">ℹ 因时长/预算约束未纳入本方案：{{ p.skipped | map(attribute='name') | join('、') }}（可增加天数或选择其他方案）</p>
+    {% endif %}
+
+    <div class="checklist">
+        <h3>🎒 出行清单（规则推理生成）</h3>
+        <ul>{% for item in p.checklist %}<li>{{ item }}</li>{% endfor %}</ul>
+    </div>
+
+    {% set bk = bookings[loop.index0] %}
+    <div class="booking-panel">
+        <h3>🎫 预约待办 {% if bk.summary.text %}<small>{{ bk.summary.text }}</small>{% endif %}</h3>
+        {% if not bk.rows %}
+        <p class="quiet-note">本方案没有需要提前预约的景点，门票现场买即可。</p>
+        {% else %}
+        <ul class="booking-list">
+            {% for it in bk.rows %}
+            <li class="booking-item {{ 'done' if it.state != 'todo' }}">
+                <div class="bk-main">
+                    <b>{{ it.name }}</b>
+                    <span class="tag tag-time">第{{ it.day }}天</span>
+                    <span class="bk-state bk-{{ it.state }}">{{ it.state_text }}</span>
+                    {% if it.at %}<small class="muted">{{ it.at }} 标记</small>{% endif %}
+                </div>
+                <p class="bk-why">{{ it.why }}</p>
+                <p class="bk-ch">官方渠道：{{ it.channel }}</p>
+                <div class="bk-actions">
+                    <a class="link-btn" href="{{ it.search }}" target="_blank" rel="noopener">地图查景区位置 ↗</a>
+                    {% if editable %}
+                    <form method="post" action="{{ url_for('trip_booking', token=token) }}">
+                        <input type="hidden" name="name" value="{{ it.name }}">
+                        {% if it.state != 'booked' %}<button class="btn btn-sm btn-primary" type="submit" name="state" value="booked">已预约</button>{% endif %}
+                        {% if it.state != 'free' %}<button class="btn btn-sm" type="submit" name="state" value="free">无需预约</button>{% endif %}
+                        {% if it.state != 'todo' %}<button class="btn btn-sm" type="submit" name="state" value="todo">改回待办</button>{% endif %}
+                    </form>
+                    {% endif %}
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        {% endif %}
+        <p class="map-note">不对接任何购票接口、不代下单：只记录「约没约」，避免每天重复提醒同一件事。状态只有行程主人能改。</p>
+    </div>
+</section>
+{% endfor %}
+
+{# 费用分担：只算已发生的垫付 #}
+<div class="expense-panel">
+    <h3>💸 费用分担 <small>{{ split.people }} 人 · 已垫付 ¥{{ split.total_paid|round|int }} · 每人应承担 ¥{{ split.share|round|int }}</small></h3>
+    {% if split.count %}
+    <table class="data-table split-table">
+        <thead><tr><th>谁</th><th>已垫付</th><th>应承担</th><th>结果</th></tr></thead>
+        <tbody>
+        {% for r in split.detail %}
+        <tr>
+            <td class="strong">{{ r.name }}</td>
+            <td>¥{{ r.paid|round|int }}</td>
+            <td>¥{{ split.share|round|int }}</td>
+            <td>{% if r.balance > 0 %}<span class="text-green">应收回 ¥{{ r.balance|round|int }}</span>
+                {% elif r.balance < 0 %}<span class="text-red">还需补 ¥{{ (-r.balance)|round|int }}</span>
+                {% else %}已结清{% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if split.transfers %}
+    <p class="bk-ch"><b>转账建议（{{ split.transfers|length }} 笔结清）：</b>
+        {% for t in split.transfers %}{{ t.frm }} → {{ t.to }} <b>¥{{ t.amount|round|int }}</b>{% if not loop.last %}；{% endif %}{% endfor %}
+    </p>
+    {% else %}
+    <p class="quiet-note">账已平，不需要再互相转账。</p>
+    {% endif %}
+    {% if split.unrecorded %}
+    <p class="bk-ch">另有 {{ split.unrecorded }} 位同行人还没有垫付记录，按人均 ¥{{ split.share|round|int }} 计算，
+        他们合计还需补 ¥{{ split.owed|round|int }}；记上名字后就能自动算出谁转给谁。</p>
+    {% endif %}
+    {% else %}
+    <p class="quiet-note">还没有垫付记录。记一笔门票或住宿定金，系统会算出谁该给谁钱。</p>
+    {% endif %}
+
+    {% for e in result.get('expenses') or [] %}
+    <div class="expense-row">
+        <span class="ex-main"><b>{{ e.who }}</b><span>{{ e.what }}</span><span class="ex-at">{{ e.at }}</span></span>
+        <span class="ex-amt">¥{{ e.amount|round|int }}</span>
+        {% if editable %}
+        <form method="post" action="{{ url_for('trip_expense', token=token) }}">
+            <input type="hidden" name="action" value="del">
+            <input type="hidden" name="id" value="{{ e.id }}">
+            <button class="link-btn" type="submit">删除</button>
+        </form>
+        {% endif %}
+    </div>
+    {% endfor %}
+
+    {% if editable %}
+    <form class="expense-form" method="post" action="{{ url_for('trip_expense', token=token) }}">
+        <input type="hidden" name="action" value="add">
+        <input type="text" name="who" maxlength="12" placeholder="谁垫付" required>
+        <input type="text" name="what" maxlength="20" placeholder="垫了什么（如门票）">
+        <input type="number" name="amount" min="1" step="1" placeholder="金额（元）" required>
+        <button class="btn btn-sm btn-primary" type="submit">记一笔</button>
+    </form>
+    {% endif %}
+    <p class="map-note">只统计已发生的垫付，不预分账、不代收款；转账建议仅供参考，怎么分由你们自己定。</p>
+</div>
+
+{# 订单台账：把已订的票/房/交通记下来，出发前核对凭证 #}
+<div class="expense-panel">
+    <h3>🧾 订单台账 {% if order_sum.text %}<small>{{ order_sum.text }}</small>{% endif %}</h3>
+    {% if orders %}
+    <table class="split-table">
+        <thead><tr><th>类型</th><th>名称</th><th>使用时间</th><th>订单号</th><th>金额</th><th>状态</th><th></th></tr></thead>
+        <tbody>
+        {% for o in orders %}
+        <tr>
+            <td>{{ o.kind_text }}</td>
+            <td>{{ o.name }}</td>
+            <td>{{ o.when or '—' }}</td>
+            <td>{{ o.code or '—' }}</td>
+            <td>¥{{ o.amount|round|int }}</td>
+            <td>
+                {% if editable %}
+                <form method="post" action="{{ url_for('trip_orders', token=token) }}" style="display:inline">
+                    <input type="hidden" name="action" value="status">
+                    <input type="hidden" name="id" value="{{ o.id }}">
+                    <select name="status" onchange="this.form.submit()" class="order-status">
+                        {% for k, v in order_statuses.items() %}<option value="{{ k }}" {{ 'selected' if o.status == k }}>{{ v }}</option>{% endfor %}
+                    </select>
+                </form>
+                {% else %}{{ o.status_text }}{% endif %}
+            </td>
+            <td>{% if editable %}
+                <form method="post" action="{{ url_for('trip_orders', token=token) }}" style="display:inline">
+                    <input type="hidden" name="action" value="del">
+                    <input type="hidden" name="id" value="{{ o.id }}">
+                    <button class="link-btn" type="submit">删除</button>
+                </form>
+                {% endif %}</td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% if order_sum.by_kind %}
+    <p class="bk-ch"><b>分类小计：</b>{% for k in order_sum.by_kind %}{{ k.label }} {{ k.count }} 笔 ¥{{ k.total|round|int }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+    {% endif %}
+    {% else %}
+    <p class="quiet-note">还没记订单。订好门票或住宿后记一笔，出发前在这里核对订单号和金额。</p>
+    {% endif %}
+
+    {% if editable and orders|length < (order_max or 40) %}
+    <form class="expense-form" method="post" action="{{ url_for('trip_orders', token=token) }}">
+        <input type="hidden" name="action" value="add">
+        <select name="kind" class="order-kind">{% for k, v in order_kinds.items() %}<option value="{{ k }}">{{ v }}</option>{% endfor %}</select>
+        <input type="text" name="name" maxlength="30" placeholder="名称（如云冈石窟门票）" required>
+        <input type="text" name="when" maxlength="20" placeholder="使用时间（如 12-20 上午）">
+        <input type="text" name="code" maxlength="40" placeholder="订单号">
+        <input type="number" name="amount" min="0" step="1" placeholder="金额（元）">
+        <button class="btn btn-sm btn-primary" type="submit">记一笔</button>
+    </form>
+    {% endif %}
+    <p class="map-note">只记录你自己填的信息，<b>不接购票接口、不做支付与退订</b>；凭证以官方渠道为准，本页仅作核对。</p>
+</div>
+
+{# 变更记录 #}
+{% if result.changes %}
+<div class="change-log">
+    <h3>🧾 变更记录（你的每一次确认都留痕）</h3>
+    <ul>{% for c in result.changes %}<li><span>{{ c.time }}</span>{{ c.text }}</li>{% endfor %}</ul>
+</div>
+{% endif %}
+
+{# 行程追问：仅行程主人可用 #}
+{% if editable %}
+<div class="ask-box">
+    <h3 style="margin:0 0 8px">💬 对这套行程有疑问？问问智能体</h3>
+    <div class="ask-row">
+        <input id="askInput" type="text" placeholder="例如：第三天的景点适合带孩子吗？行程里哪些吃的最值得试？下雨怎么办？">
+        <button class="btn btn-primary" onclick="askPlan()" id="askBtn">提问</button>
+    </div>
+    <div class="chat-list" id="chatList"></div>
+</div>
+{% endif %}
+
+<div class="back-row"><a href="{{ url_for('index') }}" class="btn btn-primary">← 重新规划</a></div>
+
+<script>
+// ===== 各方案路线数据（服务端WGS84坐标；天地图同属 CGCS2000，无需偏移校正）=====
+const PLAN_ROUTES = [
+    {% for p in result.plans %}[
+        {% for d in p.days %}{
+            day: {{ loop.index }},
+            rest: {{ 'true' if d.rest else 'false' }},
+            points: [
+                {% for r in d.route %}{name: {{ r.name|tojson }}, lat: {{ r.lat }}, lng: {{ r.lng }}}{% if not loop.last %},{% endif %}{% endfor %}
+            ]
+        }{% if not loop.last %},{% endif %}{% endfor %}
+    ]{% if not loop.last %},{% endif %}{% endfor %}
+];
+const DAY_COLORS = ["#c0392b", "#247042", "#1f5fa8", "#b57f0b", "#7b3fa0", "#0b8a8a", "#a8442b"];
+
+// WGS84 → GCJ02（高德底图偏移校正）
+function wgs2gcj(wgsLat, wgsLng) {
+    if (!(73.66 < wgsLng && wgsLng < 135.05 && 3.86 < wgsLat && wgsLat < 53.55)) return [wgsLat, wgsLng];
+    let a = 6378245.0, ee = 0.00669342162296594323;
+    function tLat(x, y) {
+        let r = -100 + 2*x - 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+        r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+        r += (20*Math.sin(y*Math.PI) + 40*Math.sin(y/3*Math.PI)) * 2/3;
+        r += (160*Math.sin(y/12*Math.PI) + 320*Math.sin(y*Math.PI/30)) * 2/3;
+        return r;
+    }
+    function tLng(x, y) {
+        let r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+        r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+        r += (20*Math.sin(x*Math.PI) + 40*Math.sin(x/3*Math.PI)) * 2/3;
+        r += (150*Math.sin(x/12*Math.PI) + 300*Math.sin(x/30*Math.PI)) * 2/3;
+        return r;
+    }
+    let dLat = tLat(wgsLng - 105.0, wgsLat - 35.0);
+    let dLng = tLng(wgsLng - 105.0, wgsLat - 35.0);
+    let rad = wgsLat / 180 * Math.PI;
+    let magic = 1 - ee * Math.sin(rad) ** 2;
+    let sq = Math.sqrt(magic);
+    dLat = dLat * 180 / ((a*(1-ee))/(magic*sq) * Math.PI);
+    dLng = dLng * 180 / (a/sq * Math.cos(rad) * Math.PI);
+    return [wgsLat + dLat, wgsLng + dLng];
+}
+
+// ===== 底图策略：默认自绘矢量示意（离线可用、无第三方瓦片授权问题）=====
+// 为什么不直接拉高德/OSM 瓦片：商用底图瓦片未获授权、境外底图在国内无审图号，
+// 参赛与上线都有合规风险。这里优先用「自己画的省域示意」；配置天地图 Key 后自动升级为
+// 官方 WMTS 瓦片（国家地理信息公共服务平台，已完成地图审核）。
+const TDT_KEY = "{{ tdt_key or '' }}";
+const VECTOR_STYLE = { color: "rgba(214,186,122,.45)", weight: 1, fillColor: "#0f1e33", fillOpacity: .96 };
+let vectorData = null;
+
+function graticule() {
+    const g = L.layerGroup();
+    const line = { color: "rgba(200,167,104,.14)", weight: 1, dashArray: "2,7", interactive: false };
+    for (let lat = 35; lat <= 41; lat += 0.5) g.addLayer(L.polyline([[lat, 110], [lat, 114.9]], line));
+    for (let lng = 110; lng <= 115; lng += 0.5) g.addLayer(L.polyline([[34.4, lng], [40.9, lng]], line));
+    return g;
+}
+
+function cityLabels(geo) {
+    const g = L.layerGroup();
+    (geo.features || []).forEach(f => {
+        const c = f.properties.center || f.properties.centroid;
+        if (!c || !f.properties.name) return;
+        g.addLayer(L.marker([c[1], c[0]], {
+            interactive: false, keyboard: false,
+            icon: L.divIcon({
+                className: "tc-city-label", iconSize: [48, 16], iconAnchor: [24, 8],
+                html: f.properties.name.replace("市", "")
+            })
+        }));
+    });
+    return g;
+}
+
+function vectorBase() {
+    const g = L.layerGroup();
+    g.addLayer(graticule());
+    if (vectorData) {
+        g.addLayer(L.geoJSON(vectorData, { style: VECTOR_STYLE, interactive: false }));
+        g.addLayer(cityLabels(vectorData));
+        return g;
+    }
+    fetch("{{ url_for('static', filename='maps/shanxi.json') }}")
+        .then(r => r.json())
+        .then(d => {
+            vectorData = d;
+            if (BASE_SOURCES[baseIdx] && BASE_SOURCES[baseIdx].vector) setBase(baseIdx);
+        })
+        .catch(() => {});
+    return g;
+}
+
+function tdtBase(key) {
+    const g = L.layerGroup();
+    const o = { maxZoom: 18, subdomains: ["0", "1", "2", "3", "4", "5", "6", "7"], attribution: "© 天地图" };
+    const mk = (layer) => L.tileLayer(
+        "https://t{s}.tianditu.gov.cn/" + layer + "_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0"
+        + "&LAYER=" + layer + "&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles"
+        + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=" + encodeURIComponent(key), o);
+    const vec = mk("vec"), cva = mk("cva");
+    g.addLayer(vec); g.addLayer(cva);
+    g._tiles = [vec, cva];
+    return g;
+}
+
+const BASE_SOURCES = [];
+if (TDT_KEY) BASE_SOURCES.push({ name: "天地图·矢量", gcj: false, fit: 15, make: () => tdtBase(TDT_KEY) });
+BASE_SOURCES.push({ name: "省内示意底图（离线）", gcj: false, fit: 10, vector: true, make: vectorBase });
+
+let map, layers = [], baseLayer = null, baseIdx = 0, baseGcj = false, tileErrs = 0, currentIdx = 0;
+
+function baseTip(text) {
+    let el = document.getElementById('baseTip');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'baseTip';
+        el.style.cssText = 'position:absolute;right:8px;bottom:2px;z-index:500;background:rgba(8,15,34,.85);border:1px solid rgba(122,166,255,.25);border-radius:6px;padding:2px 8px;font-size:11px;color:#c3d0ec;pointer-events:none';
+        document.getElementById('map').style.position = 'relative';
+        document.getElementById('map').appendChild(el);
+    }
+    el.textContent = text;
+}
+
+function onTileErr() {
+    tileErrs++;
+    // 连续8块瓦片失败 → 判定该底图不可用，自动降级到下一源（最终兜底是本地示意底图）
+    if (tileErrs >= 8 && baseIdx < BASE_SOURCES.length - 1) {
+        setBase(baseIdx + 1);
+        baseTip("官方底图不可达，已切到离线示意底图，路线与标记不受影响");
+    } else if (tileErrs >= 8) {
+        baseTip("底图服务暂不可用，路线与标记仍正常显示");
+    }
+}
+
+function setBase(i) {
+    if (baseLayer) map.removeLayer(baseLayer);
+    baseIdx = i; tileErrs = 0;
+    baseLayer = BASE_SOURCES[i].make().addTo(map);
+    baseGcj = BASE_SOURCES[i].gcj;
+    baseTip("底图：" + BASE_SOURCES[i].name);
+    // 说明文字跟随实际底图，避免“降级成示意图了、页脚还写着天地图”
+    const note = document.getElementById('mapNote');
+    if (note) {
+        note.innerHTML = BASE_SOURCES[i].vector
+            ? '底图：本地矢量示意（省界/市界来自公开 GeoJSON，仅作行程示意，<b>不作为导航依据</b>）· 实际导航请点每天的「导航 ↗」'
+            : '底图：天地图·矢量（国家地理信息公共服务平台，已完成地图审核）· 实际导航请点每天的「导航 ↗」';
+    }
+    (baseLayer._tiles || []).forEach(t => t.on('tileerror', onTileErr));
+    drawRoute(currentIdx);  // 底图坐标系可能变化，重绘路线标记
+}
+
+function clearLayers() { layers.forEach(l => map.removeLayer(l)); layers = []; }
+
+function drawRoute(idx) {
+    currentIdx = idx;
+    clearLayers();
+    const days = PLAN_ROUTES[idx] || [];
+    let bounds = [];
+    days.forEach((d, di) => {
+        const color = DAY_COLORS[di % DAY_COLORS.length];
+        const gcj = d.points.map(p => {
+            // 当前底图是高德(GCJ02)才做坐标转换；OSM/CARTO用原始WGS84
+            const g = baseGcj ? wgs2gcj(p.lat, p.lng) : [p.lat, p.lng];
+            bounds.push(g);
+            return [...g, p.name];
+        });
+        // 当天连线
+        if (gcj.length > 1) {
+            const line = L.polyline(gcj.map(g => [g[0], g[1]]), {color, weight: 3, opacity: .8, dashArray: "6,4"});
+            line.addTo(map); layers.push(line);
+        }
+        // 编号标记：圆点+序号
+        gcj.forEach((g, i) => {
+            const mk = L.circleMarker([g[0], g[1]], {
+                radius: 12, color: "#fff", weight: 2, fillColor: color, fillOpacity: .95
+            }).bindPopup(`<b>第${d.day}天-${i+1}</b> ${g[2]}`);
+            mk.addTo(map); layers.push(mk);
+            const lb = L.marker([g[0], g[1]], {
+                icon: L.divIcon({
+                    className: "", iconSize: [24, 24], iconAnchor: [12, 12],
+                    html: `<div style="font-size:12px;color:#fff;font-weight:bold;line-height:24px;text-align:center;text-shadow:0 0 2px rgba(0,0,0,.6)">${i+1}</div>`
+                }),
+                interactive: false
+            });
+            lb.addTo(map); layers.push(lb);
+        });
+    });
+    if (bounds.length) {
+        map.fitBounds(L.latLngBounds(bounds).pad(0.15), { maxZoom: (BASE_SOURCES[baseIdx] || {}).fit || 12 });
+    }
+}
+
+function showPlan(i) {
+    document.querySelectorAll('.plan-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('plan' + i).classList.add('active');
+    document.querySelectorAll('.tab-btn')[i].classList.add('active');
+    drawRoute(i);
+    setTimeout(() => map.invalidateSize(), 60);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== 追问 =====
+function addBubble(cls, text, src) {
+    const list = document.getElementById('chatList');
+    const box = document.createElement('div');
+    box.className = 'chat-row ' + cls;
+    const bub = document.createElement('div');
+    bub.className = 'chat-' + cls;
+    bub.textContent = text;
+    box.appendChild(bub);
+    if (src) {
+        const s = document.createElement('div');
+        s.className = 'chat-src';
+        s.textContent = src;
+        box.appendChild(s);
+    }
+    list.appendChild(box);
+}
+async function askPlan() {
+    const inp = document.getElementById('askInput');
+    const q = inp.value.trim();
+    if (!q) return;
+    addBubble('q', q);
+    inp.value = '';
+    const btn = document.getElementById('askBtn');
+    btn.disabled = true; btn.textContent = '思考中...';
+    try {
+        const r = await fetch("{{ url_for('ask') }}", {
+            method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})
+        });
+        const d = await r.json();
+        addBubble('a', d.answer || d.error || '这个我暂时答不上来～', d.source || (r.ok ? '' : '提示'));
+    } catch (e) {
+        addBubble('a', '提问失败，请检查网络后重试。');
+    }
+    btn.disabled = false; btn.textContent = '提问';
+    document.getElementById('chatList').scrollIntoView({behavior: 'smooth', block: 'end'});
+}
+const askInputEl = document.getElementById('askInput');
+if (askInputEl) askInputEl.addEventListener('keydown', e => { if (e.key === 'Enter') askPlan(); });
+
+// ===== 分享链接（只读）=====
+function copyShare() {
+    const el = document.getElementById('shareUrl');
+    const url = el ? el.value : location.href;
+    const done = () => {
+        const tip = document.createElement('div');
+        tip.className = 'flash flash-ok';
+        tip.style.cssText = 'position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.12)';
+        tip.textContent = '分享链接已复制，同行人打开看到的是只读行程。';
+        document.body.appendChild(tip);
+        setTimeout(() => tip.remove(), 2600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(() => prompt('复制这个链接分享给同行人：', url));
+    } else {
+        prompt('复制这个链接分享给同行人：', url);
+    }
+}
+
+window.addEventListener('load', () => {
+    map = L.map('map', {zoomControl: true}).setView([34.5, 108], 5);
+    setBase(0);
+    setTimeout(() => map.invalidateSize(), 200);
+});
+</script>
+{% endblock %}

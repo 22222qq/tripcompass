@@ -1,0 +1,348 @@
+{% extends "base.html" %}
+{% block title %}规划行程 - 行程罗盘{% endblock %}
+{% block content %}
+<div class="planner-head">
+    <h2 class="page-title">🧭 规划一次山西周末行程</h2>
+    <p class="planner-sub">把聊天记录或一句话贴进来，系统会先理解你的需求，再给出三套可比较的方案。
+        <a href="{{ url_for('index') }}">← 返回首页海报</a></p>
+</div>
+
+<form id="planForm" method="post" action="{{ url_for('plan') }}">
+    <section class="composer">
+        <label class="composer-label" for="intentText"><span class="step-no">01</span>你想去哪儿？把原话直接贴进来</label>
+        <textarea id="intentText" rows="3"
+                  placeholder="例如：周末想和朋友去大同看古建，从太原出发，两天，人均800左右，别太累，少排队"></textarea>
+        <div class="sample-row">
+            <span>也可以直接导入：</span>
+            <button type="button" class="sample" id="importChat">导入聊天记录</button>
+            <button type="button" class="sample" id="importGuide">导入收藏的攻略</button>
+            <button type="button" class="sample sample-shot" id="importShot">📷 上传攻略截图</button>
+            <button type="button" class="sample" id="demoBtn">看示例</button>
+            <small class="sample-tip">支持 .txt / .md 文本；截图可直接上传，AI 会读出城市、天数、预算与偏好</small>
+        </div>
+        <input type="file" id="fileChat" accept=".txt,.md,text/plain" hidden>
+        <input type="file" id="fileGuide" accept=".txt,.md,text/plain" hidden>
+        <input type="file" id="fileShot" accept="image/jpeg,image/png,image/webp" hidden>
+        <p class="shot-note" id="shotNote" hidden></p>
+        <div class="composer-actions">
+            <button type="button" class="btn btn-primary" id="parseBtn">理解我的出行意图</button>
+            <button type="button" class="btn btn-ghost" id="manualBtn">手动填写</button>
+        </div>
+        <p class="privacy-note">只做需求解析，不会自动下单、支付或分享你的信息。任何替换、退订和行程分享都需要你确认。</p>
+    </section>
+
+    <section class="intent-panel" id="intentPanel" hidden>
+        <div class="intent-head">
+            <span class="intent-badge">AI 已理解</span>
+            <span class="intent-by" id="intentBy"></span>
+        </div>
+        <div class="intent-grid" id="intentGrid"></div>
+        <div class="intent-evidence" id="intentEvidence"></div>
+        <p class="intent-reason" id="intentReason"></p>
+        <div class="intent-missing" id="intentMissing" hidden></div>
+        <button type="submit" class="btn btn-primary" id="confirmBtn">按这个理解生成方案 →</button>
+        <p class="intent-hint">理解有偏差？展开下方「手动填写」改两笔即可。</p>
+    </section>
+
+    <details class="manual" id="manualBox" {{ 'open' if dest }}>
+        <summary>手动填写 / 修改具体信息</summary>
+        <div class="form-grid">
+            <div class="form-item">
+                <label>出发城市</label>
+                <input type="text" name="origin" id="fOrigin" list="cityList" placeholder="如：太原" value="{{ origin or '' }}">
+            </div>
+            <div class="form-item">
+                <label>目的地城市</label>
+                <input type="text" name="dest" id="fDest" list="cityList" placeholder="如：大同 / 晋中 / 忻州" value="{{ dest or '' }}">
+            </div>
+            <div class="form-item">
+                <label>出行起始日期</label>
+                <input type="date" name="start_date" id="fDate" value="{{ tomorrow }}">
+            </div>
+            <div class="form-item">
+                <label>出行天数（1~7天）</label>
+                <input type="number" name="days" id="fDays" min="1" max="7" value="{{ days or 3 }}">
+            </div>
+            <div class="form-item">
+                <label>总预算（元/人）</label>
+                <input type="number" name="budget" id="fBudget" min="100" step="50" value="{{ budget or 2000 }}">
+            </div>
+            <div class="form-item">
+                <label>同行人数（含自己）</label>
+                <input type="number" name="people" id="fPeople" min="1" max="10" value="1">
+                <small class="muted">只影响合计与费用分摊，不改变人均预算口径</small>
+            </div>
+        </div>
+        <div class="pref-item">
+            <label>游玩偏好（可多选，也可交给上面的原话）</label>
+            <div class="pref-row">
+                <label class="checkbox"><input type="checkbox" name="prefs" value="人文"> 🏛 人文历史</label>
+                <label class="checkbox"><input type="checkbox" name="prefs" value="山水"> ⛰ 自然山水</label>
+                <label class="checkbox"><input type="checkbox" name="prefs" value="古镇"> 🏘 古镇古街</label>
+            </div>
+        </div>
+        <div class="form-item">
+            <label>补充说明（可选）</label>
+            <textarea name="nl_requirement" id="fNl" rows="2"
+                      placeholder="例如：带老人小孩，想看古建，行程轻松点，预算再省一些"></textarea>
+            <small class="muted">这段话会由大模型解析为偏好、节奏、避开项与预算调整，再经规则白名单校验后执行。</small>
+        </div>
+        <label class="remember">
+            <input type="checkbox" name="remember" value="1">
+            记住这次偏好，下次自动带上（只存本机，可随时清除）
+        </label>
+        <input type="hidden" name="companions" id="fCompanions">
+    </details>
+
+    {% if memory %}
+    <div class="memory-bar">
+        <div class="memory-text">
+            <b>已记住的偏好</b>
+            {{ memory.prefs | join('、') if memory.prefs else '未记录类型' }}
+            · 节奏{{ memory.pace }}
+            {% if memory.companions %} · 同行：{{ memory.companions | join('、') }}{% endif %}
+            <small>（{{ memory.updated_at }} 由你确认保存）</small>
+        </div>
+        <label class="use-memory">
+            <input type="checkbox" name="use_memory" value="1" checked> 本次沿用
+        </label>
+        <button class="link-btn" type="submit" form="clearMemory">清除记忆</button>
+    </div>
+    {% endif %}
+
+    <datalist id="cityList">
+        {% for c in cities %}<option value="{{ c.split('(')[0] }}">{% endfor %}
+    </datalist>
+</form>
+<form id="clearMemory" method="post" action="{{ url_for('memory_clear') }}"></form>
+
+<section class="steps">
+    <article>
+        <span>01</span>
+        <h3>读懂意图</h3>
+        <p>从聊天、收藏或截图文字中抽取城市、日期、天数、预算、同行人与偏好，缺信息会主动问你。</p>
+    </article>
+    <article>
+        <span>02</span>
+        <h3>给出可比方案</h3>
+        <p>经典全览、经济实惠、深度精选三套方案并列，价格、路线与耗时都可横向比较。</p>
+    </article>
+    <article>
+        <span>03</span>
+        <h3>变化时再介入</h3>
+        <p>天气突变、周一闭馆、路程过远才提醒，附影响分析与两个替代选项，由你确认是否替换。</p>
+    </article>
+</section>
+
+<script>
+const F = {
+    origin: document.getElementById('fOrigin'),
+    dest: document.getElementById('fDest'),
+    date: document.getElementById('fDate'),
+    days: document.getElementById('fDays'),
+    budget: document.getElementById('fBudget'),
+    nl: document.getElementById('fNl'),
+    companions: document.getElementById('fCompanions')
+};
+const ta = document.getElementById('intentText');
+const panel = document.getElementById('intentPanel');
+const parseBtn = document.getElementById('parseBtn');
+const prefsBoxes = Array.from(document.querySelectorAll('input[name="prefs"]'));
+
+const DEMO_TEXT = '周末想去大同看古建，从太原出发，两天，人均800左右，朋友四个，别太累，最好少排队';
+const fileChat = document.getElementById('fileChat');
+const fileGuide = document.getElementById('fileGuide');
+
+function pickFile(input) {
+    input.value = '';
+    input.click();
+}
+
+document.getElementById('importChat').addEventListener('click', () => pickFile(fileChat));
+document.getElementById('importGuide').addEventListener('click', () => pickFile(fileGuide));
+
+document.getElementById('demoBtn').addEventListener('click', () => {
+    ta.value = DEMO_TEXT;
+    parseIntent();
+});
+
+function loadText(input) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    f.text().then(txt => {
+        const text = (txt || '').trim();
+        if (text.length < 4) {
+            alert('这个文件里没有可读文字，请换成 .txt / .md 文本，或直接把文字粘贴到输入框。');
+            return;
+        }
+        ta.value = text.slice(-4000);
+        parseIntent();
+    }).catch(() => alert('读取文件失败，请直接把文字粘贴到输入框。'));
+}
+fileChat.addEventListener('change', () => loadText(fileChat));
+fileGuide.addEventListener('change', () => loadText(fileGuide));
+
+// ===== 截图灵感：上传图片 → 视觉模型读图 → 回填表单（不自动生成，交给用户确认）=====
+const fileShot = document.getElementById('fileShot');
+const shotNote = document.getElementById('shotNote');
+document.getElementById('importShot').addEventListener('click', () => pickFile(fileShot));
+fileShot.addEventListener('change', () => handleShot(fileShot));
+
+function shotMsg(text, isError) {
+    shotNote.hidden = false;
+    shotNote.textContent = text;
+    shotNote.classList.toggle('is-error', !!isError);
+}
+
+async function handleShot(input) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    if (f.size > 4 * 1024 * 1024) {
+        shotMsg('图片超过 4MB，请压缩后再上传。', true);
+        input.value = '';
+        return;
+    }
+    shotMsg('正在读图，大约 5 秒…');
+    const fd = new FormData();
+    fd.append('image', f);
+    try {
+        const resp = await fetch('/api/inspiration', {method: 'POST', body: fd});
+        const data = await resp.json().catch(() => ({ok: false, error: '返回格式异常'}));
+        if (!data.ok) {
+            shotMsg('识别失败：' + (data.error || '未知原因'), true);
+        } else {
+            applyShot(data.intent);
+        }
+    } catch (e) {
+        shotMsg('上传失败，请检查网络后重试。', true);
+    } finally {
+        input.value = '';
+    }
+}
+
+function applyShot(it) {
+    const bits = [];
+    if (it.dest) { F.dest.value = it.dest; bits.push('城市 ' + it.dest); }
+    if (it.days) { F.days.value = it.days; bits.push('天数 ' + it.days); }
+    if (it.budget) { F.budget.value = it.budget; bits.push('人均 ¥' + it.budget); }
+    if (it.prefs && it.prefs.length) {
+        prefsBoxes.forEach(b => { if (it.prefs.indexOf(b.value) >= 0) b.checked = true; });
+        bits.push('偏好 ' + it.prefs.join('、'));
+    }
+    if (it.places && it.places.length) {
+        F.nl.value = '想去：' + it.places.join('、') + (it.note ? '（' + it.note + '）' : '');
+        bits.push('景点 ' + it.places.join('、'));
+    }
+    document.getElementById('manualBox').open = true;
+    if (bits.length) {
+        shotMsg('已从截图读出并填入下方表单：' + bits.join('；') + '。请核对后点「按这个理解生成方案」。');
+    } else {
+        shotMsg('读到了图片，但没有提取到城市/天数/预算，请手动补两笔。', true);
+    }
+}
+
+document.getElementById('manualBtn').addEventListener('click', () => {
+    document.getElementById('manualBox').open = true;
+    F.dest.focus();
+    document.getElementById('manualBox').scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+
+function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+        {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+
+function renderIntent(it, rawText) {
+    F.origin.value = it.origin || '';
+    F.dest.value = it.dest || '';
+    F.date.value = it.start_date || '{{ tomorrow }}';
+    F.days.value = it.days || 3;
+    F.budget.value = it.budget || 2000;
+    F.nl.value = rawText;
+    F.companions.value = (it.companions || []).join(',');
+    prefsBoxes.forEach(b => { b.checked = (it.prefs || []).includes(b.value); });
+
+    const items = [
+        ['目的地', it.dest || '待补充'],
+        ['出发城市', it.origin || '待补充'],
+        ['出发日期', it.start_date || '未识别，按默认日期'],
+        ['天数', (it.days || 3) + ' 天'],
+        ['预算', '¥' + (it.budget || 2000) + '/人'],
+        ['偏好', (it.prefs && it.prefs.length) ? it.prefs.join('、') : '无特别偏好'],
+        ['节奏', it.pace || '适中'],
+        ['同行人', (it.companions && it.companions.length) ? it.companions.join('、') : '未提及']
+    ];
+    if (it.avoid && it.avoid.length) items.push(['希望避开', it.avoid.join('、')]);
+    if (it.must_have && it.must_have.length) items.push(['想安排', it.must_have.join('、')]);
+
+    document.getElementById('intentGrid').innerHTML = items.map(
+        ([k, v]) => `<div class="intent-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`
+    ).join('');
+
+    const ev = (it.evidence || []).filter(Boolean);
+    document.getElementById('intentEvidence').innerHTML = ev.length
+        ? '<b>原文依据</b>' + ev.map(x => `<q>${esc(x)}</q>`).join('')
+        : '';
+    document.getElementById('intentReason').textContent = it.reason || '';
+    document.getElementById('intentBy').textContent =
+        (it.parsed_by === 'llm' ? '大模型理解' : '规则理解（未配置或调用大模型失败）');
+
+    const missing = it.missing || [];
+    const assumed = it.assumed || [];
+    const box = document.getElementById('intentMissing');
+    if (missing.length || assumed.length) {
+        box.hidden = false;
+        box.innerHTML = [
+            missing.length ? `还需要确认：<b>${esc(missing.join('、'))}</b>。补在下方手动填写里，或直接按当前理解生成。` : '',
+            assumed.length ? `以下为默认值：<b>${esc(assumed.join('、'))}</b>，可在手动填写里修改。` : ''
+        ].filter(Boolean).join('<br>');
+        if (missing.length) document.getElementById('manualBox').open = true;
+    } else {
+        box.hidden = true;
+    }
+    panel.hidden = false;
+    panel.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+async function parseIntent() {
+    const text = ta.value.trim();
+    if (text.length < 4) {
+        ta.focus();
+        ta.style.borderColor = '#c0392b';
+        setTimeout(() => { ta.style.borderColor = ''; }, 1200);
+        return;
+    }
+    parseBtn.disabled = true;
+    parseBtn.textContent = '正在理解…';
+    try {
+        const r = await fetch("{{ url_for('api_intent') }}", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text})
+        });
+        const d = await r.json();
+        if (d.ok) {
+            renderIntent(d.intent, text);
+        } else {
+            alert(d.error || '暂时无法理解，请手动填写');
+        }
+    } catch (e) {
+        alert('理解服务暂时不可用，请手动填写下方表单。');
+        document.getElementById('manualBox').open = true;
+    }
+    parseBtn.disabled = false;
+    parseBtn.textContent = '理解我的出行意图';
+}
+
+parseBtn.addEventListener('click', parseIntent);
+
+document.getElementById('planForm').addEventListener('submit', e => {
+    if (!F.origin.value.trim() || !F.dest.value.trim()) {
+        e.preventDefault();
+        document.getElementById('manualBox').open = true;
+        (F.dest.value.trim() ? F.origin : F.dest).focus();
+        alert('请先填写出发城市和目的地城市');
+    }
+});
+</script>
+{% endblock %}

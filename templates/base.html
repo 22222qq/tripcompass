@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/icon-192.png') }}">
+    <link rel="manifest" href="{{ url_for('webmanifest') }}">
+    <title>{% block title %}行程罗盘 · 文旅行程规划智能体{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/theme.css') }}?v=36">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/mobile.css') }}?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="{{ url_for('static', filename='js/tcbridge.js') }}?v=1"></script>
+    {% block head %}{% endblock %}
+</head>
+<body>
+<nav class="navbar">
+    <a class="nav-brand" href="{{ url_for('index') }}">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="{{ url_for('planner') }}" class="{{ 'active' if active == 'planner' }}">规划行程</a>
+        <a href="{{ url_for('spots') }}" class="{{ 'active' if active == 'spots' }}">景点库</a>
+        <a href="{{ url_for('routes') }}" class="{{ 'active' if active == 'routes' }}">线路</a>
+        <a href="{{ url_for('food') }}" class="{{ 'active' if active == 'food' }}">美食</a>
+        <a href="{{ url_for('products') }}" class="{{ 'active' if active == 'products' }}">特产</a>
+    </div>
+</nav>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for cat, msg in messages %}
+            <div class="flash flash-{{ cat }}">{{ msg }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+{% extends "base.html" %}
+{% block title %}行程罗盘 · 山西周末短途旅行智能体{% endblock %}
+{% block content %}
+<section class="home-hero">
+  <div class="poster-stage">
+    <img class="poster-bg" src="{{ url_for('static', filename='img/hero/poster.jpg') }}?v=16"
+         alt="行程罗盘 · 山西周末短途旅行智能体">
+
+    {# 卡片下方胶囊小字：DOM 覆盖在原图胶囊之上，保证清晰可读 #}
+    <span class="pill-cap" style="--x:5.980%;--y:25.278%;--w:12.661%;--h:3.342%">刀削面 · 莜面栲栳栳 · 过油肉</span>
+    <span class="pill-cap" style="--x:5.862%;--y:49.872%;--w:12.896%;--h:3.342%">老陈醋 · 汾酒 · 平遥牛肉</span>
+    <span class="pill-cap" style="--x:5.627%;--y:76.007%;--w:12.896%;--h:4.027%">古建 · 山水 · 黄河 · 寻根</span>
+    <span class="pill-cap multi" style="--x:77.374%;--y:48.929%;--w:15.123%;--h:8.740%;--r:1.52cqw">
+      <span>城市 · 郊野 · 山区</span>
+      <span>博物院 · 古建 · 遗址</span>
+    </span>
+
+    {# 四张卡片标题统一覆盖：同字体、同字号、同颜色 #}
+    <span class="card-title-cap" style="--x:6.45%;--y:21.77%;--w:12.05%;--h:4.45%">山西美食推荐</span>
+    <span class="card-title-cap" style="--x:6.45%;--y:46.10%;--w:12.05%;--h:4.45%">山西特产导览</span>
+    <span class="card-title-cap" style="--x:6.45%;--y:71.65%;--w:12.05%;--h:4.45%">行程规划</span>
+    <span class="card-title-cap" style="--x:78.19%;--y:43.44%;--w:12.05%;--h:4.45%">特色景观覆盖</span>
+
+    {# 六块景点牌匾：DOM 覆盖在原图牌匾之上，保证竖排文字清晰 #}
+    <span class="poi-cap" style="--x:23.271%;--y:27.078%;--w:3.517%;--h:10.283%">悬空寺</span>
+    <span class="poi-cap" style="--x:35.873%;--y:28.021%;--w:3.400%;--h:12.168%">云冈石窟</span>
+    <span class="poi-cap" style="--x:70.223%;--y:23.393%;--w:3.634%;--h:11.740%">应县木塔</span>
+    <span class="poi-cap" style="--x:65.826%;--y:38.132%;--w:3.283%;--h:10.197%">五台山</span>
+    <span class="poi-cap" style="--x:25.322%;--y:49.186%;--w:3.693%;--h:11.568%">平遥古城</span>
+    <span class="poi-cap" style="--x:69.930%;--y:66.238%;--w:3.458%;--h:12.339%">壶口瀑布</span>
+
+    {# 底图已包含全部牌匾、卡片与人物，下面只是可点击热区 #}
+    <a class="hot" href="{{ url_for('food') }}" style="--x:5.51%;--y:9.77%;--w:13.89%;--h:21.17%"
+       aria-label="进入山西美食推荐"></a>
+    <a class="hot" href="{{ url_for('products') }}" style="--x:5.39%;--y:33.16%;--w:13.89%;--h:22.79%"
+       aria-label="进入山西特产导览"></a>
+    <a class="hot" href="{{ url_for('routes') }}" style="--x:5.28%;--y:58.53%;--w:14.13%;--h:24.34%"
+       aria-label="进入行程规划"></a>
+    <a class="hot" href="{{ url_for('spots') }}" style="--x:77.20%;--y:10.37%;--w:15.65%;--h:47.47%"
+       aria-label="进入景点知识库"></a>
+
+    {# 精灵：从底图抠出的透明层，原位叠加后可眨眼、招手、摇头并对话 #}
+    <button class="mascot-zone" id="mascotZone" type="button"
+            aria-label="点击与行程罗盘精灵对话" aria-haspopup="dialog">
+      <img class="mascot-layer" id="mascotLayer"
+           src="{{ url_for('static', filename='img/hero/mascot_cut.png') }}?v=2" alt="">
+      <span class="ring"></span>
+      <span class="mc-tip" id="mcTip">点我，和我说说你想去哪儿～</span>
+    </button>
+  </div>
+</section>
+
+{# 精灵对话面板：固定右下角，调用 /api/fairy（仅依据知识库） #}
+<div class="fc-panel" id="fairyChat" hidden role="dialog" aria-modal="false" aria-label="行程罗盘精灵对话">
+  <div class="fc-head">
+    <span class="fc-avatar" aria-hidden="true">🧭</span>
+    <div>
+      <b>行程罗盘精灵</b>
+      <small>只聊山西 · 依据景点知识库</small>
+    </div>
+    <a class="fc-head-go" id="fcGoTop" href="{{ url_for('planner') }}">规划表单</a>
+    <button class="fc-close" id="fcClose" type="button" aria-label="关闭对话">×</button>
+  </div>
+  <div class="fc-log" id="fcLog" aria-live="polite">
+    <div class="fc-msg bot">嗨，我是行程罗盘的小向导～ 山西十一个市，古建、山水、古城、美食都能问我。聊完点下方「直接生成行程」，我就用聊天内容给你排好。<span class="fc-src">知识库 · 11 市景点</span></div>
+  </div>
+  <div class="fc-quick" id="fcQuick">
+    <button type="button" data-q="大同两天怎么玩">大同两天怎么玩</button>
+    <button type="button" data-q="平遥古城有什么好吃的">平遥有什么好吃的</button>
+    <button type="button" data-q="带什么特产回家">带什么特产</button>
+  </div>
+  <form class="fc-form" id="fcForm">
+    <input id="fcInput" type="text" maxlength="60" autocomplete="off" placeholder="例如：临汾玩三天，想看壶口">
+    <button type="submit" id="fcSend">发送</button>
+  </form>
+  <a class="fc-go" id="fcGo" href="{{ url_for('planner') }}">
+    <span>⚡ 用聊天内容直接生成行程</span><i>→</i>
+  </a>
+</div>
+
+<script>
+(function () {
+  var zone = document.getElementById('mascotZone');
+  var tip = document.getElementById('mcTip');
+  var layer = document.getElementById('mascotLayer');
+  if (!zone || !tip || !layer) return;
+
+  /* ---------- 精灵逐帧动画：眨眼 / 招手 / 摇头 ---------- */
+  var BASE = "{{ url_for('static', filename='img/hero/') }}";
+  var FR = {
+    idle: BASE + 'mascot_cut.png?v=2',
+    blink: BASE + 'mascot_blink.png?v=2',
+    wave: [BASE + 'mascot_wave_1.png?v=2', BASE + 'mascot_wave_2.png?v=2',
+           BASE + 'mascot_wave_3.png?v=2', BASE + 'mascot_wave_4.png?v=2',
+           BASE + 'mascot_wave_5.png?v=2'],
+    shake: [BASE + 'mascot_shake_1.png?v=2', BASE + 'mascot_shake_2.png?v=2',
+            BASE + 'mascot_shake_3.png?v=2', BASE + 'mascot_shake_4.png?v=2',
+            BASE + 'mascot_shake_5.png?v=2']
+  };
+  var preload = [];
+  function warm(src) { var i = new Image(); i.src = src; preload.push(i); }
+  warm(FR.blink); FR.wave.forEach(warm); FR.shake.forEach(warm);
+
+  var gestureTimer = null, gestureBusy = false;
+
+  function playFrames(list, interval, done) {
+    if (gestureBusy) { if (done) done(); return; }
+    gestureBusy = true;
+    var i = 0;
+    gestureTimer = setInterval(function () {
+      layer.src = list[i++];
+      if (i >= list.length) {
+        clearInterval(gestureTimer);
+        layer.src = FR.idle;
+        gestureBusy = false;
+        if (done) done();
+      }
+    }, interval);
+  }
+
+  function blink() {
+    if (gestureBusy || document.hidden) return;
+    layer.src = FR.blink;
+    setTimeout(function () {
+      layer.src = FR.idle;
+      if (Math.random() < 0.28) {
+        setTimeout(function () {
+          if (gestureBusy) return;
+          layer.src = FR.blink;
+          setTimeout(function () { layer.src = FR.idle; }, 110);
+        }, 170);
+      }
+    }, 120);
+  }
+
+  function blinkLoop() {
+    setTimeout(function () {
+      blink();
+      blinkLoop();
+    }, 3200 + Math.random() * 2800);
+  }
+  blinkLoop();
+
+  function idleGesture() {
+    if (!gestureBusy && !document.hidden) {
+      if (Math.random() < 0.6) playFrames(FR.wave, 110);
+      else playFrames(FR.shake, 85);
+    }
+    setTimeout(idleGesture, 9500 + Math.random() * 6500);
+  }
+  setTimeout(idleGesture, 7000);
+
+  /* 首次进入给一句轻提示，之后不再打扰 */
+  setTimeout(function () {
+    tip.classList.add('show');
+    setTimeout(function () { tip.classList.remove('show'); }, 4600);
+  }, 1200);
+
+  /* ---------- 对话面板 ---------- */
+  var chat = document.getElementById('fairyChat');
+  var log = document.getElementById('fcLog');
+  var form = document.getElementById('fcForm');
+  var input = document.getElementById('fcInput');
+  var sendBtn = document.getElementById('fcSend');
+  var closeBtn = document.getElementById('fcClose');
+  var goEl = document.getElementById('fcGo');
+  var busy = false;
+  var convo = [];          /* 聊天里用户的原话，用于「直接生成行程」 */
+  var planning = false;
+
+  function scrollLog() { log.scrollTop = log.scrollHeight; }
+
+  function addMsg(text, who, source) {
+    var el = document.createElement('div');
+    el.className = 'fc-msg ' + who;
+    el.appendChild(document.createTextNode(text));
+    if (source) {
+      var s = document.createElement('span');
+      s.className = 'fc-src';
+      s.textContent = source;
+      el.appendChild(s);
+    }
+    /* 回复里提到「规划」时，附一个可直接生成行程的入口 */
+    if (who === 'bot' && text.indexOf('规划') > -1) {
+      var a = document.createElement('a');
+      a.className = 'fc-act';
+      a.href = "{{ url_for('planner') }}";
+      a.textContent = '⚡ 直接生成行程 →';
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        goPlan();
+      });
+      el.appendChild(a);
+    }
+    log.appendChild(el);
+    scrollLog();
+    return el;
+  }
+
+  function addTyping() {
+    var el = document.createElement('div');
+    el.className = 'fc-msg bot';
+    el.innerHTML = '<span class="fc-typing"><i></i><i></i><i></i></span>';
+    log.appendChild(el);
+    scrollLog();
+    return el;
+  }
+
+  function openChat() {
+    chat.hidden = false;
+    tip.classList.remove('show');
+    setTimeout(function () { input.focus(); }, 80);
+  }
+
+  /* 用聊天内容解析需求，直接提交 /plan，服务端生成后跳到行程页 */
+  function goPlan() {
+    if (planning) return;
+    var text = convo.join('；').slice(-500);
+    if (!text) { window.location.href = '/planner'; return; }
+    var label = goEl ? goEl.querySelector('span') : null;
+    var old = label ? label.textContent : '';
+    planning = true;
+    if (label) label.textContent = '正在按聊天内容生成行程…';
+    fetch("{{ url_for('api_intent') }}", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text: text })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        var it = (d && d.intent) ? d.intent : {};
+        if (!it.dest) { window.location.href = '/planner'; return; }
+        var f = document.createElement('form');
+        f.method = 'POST';
+        f.action = "{{ url_for('plan') }}";
+        var base = {
+          origin: it.origin || '太原',
+          dest: it.dest,
+          start_date: it.start_date || '',
+          days: it.days || 3,
+          budget: it.budget || 2000,
+          nl_requirement: text
+        };
+        Object.keys(base).forEach(function (k) {
+          var i = document.createElement('input');
+          i.type = 'hidden'; i.name = k; i.value = base[k];
+          f.appendChild(i);
+        });
+        (it.prefs || []).forEach(function (p) {
+          var i = document.createElement('input');
+          i.type = 'hidden'; i.name = 'prefs'; i.value = p;
+          f.appendChild(i);
+        });
+        document.body.appendChild(f);
+        f.submit();
+      })
+      .catch(function () {
+        planning = false;
+        if (label) label.textContent = old;
+        window.location.href = '/planner';
+      });
+  }
+
+  function ask(text) {
+    var q = (text || '').trim();
+    if (!q || busy) return;
+    convo.push(q);
+    if (convo.length > 4) convo.shift();
+    addMsg(q, 'me');
+    input.value = '';
+    busy = true;
+    sendBtn.disabled = true;
+    var holder = addTyping();
+    fetch("{{ url_for('api_fairy') }}", {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ message: q })
+    })
+      .then(function (r) { return r.json(); })
+      .then(function (d) {
+        holder.remove();
+        addMsg(d.reply || d.error || '这个我暂时答不上来～', 'bot', d.source);
+      })
+      .catch(function () {
+        holder.remove();
+        addMsg('网络好像走神了，再问我一次吧～', 'bot');
+      })
+      .then(function () {
+        busy = false;
+        sendBtn.disabled = false;
+        input.focus();
+      });
+  }
+
+  zone.addEventListener('click', function () {
+    playFrames(FR.wave, 110);
+    if (chat.hidden) openChat();
+    else input.focus();
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    ask(input.value);
+  });
+
+  closeBtn.addEventListener('click', function () {
+    chat.hidden = true;
+    zone.focus();
+  });
+
+  /* 底部「用聊天内容直接生成行程」 */
+  if (goEl) {
+    goEl.addEventListener('click', function (e) {
+      e.preventDefault();
+      goPlan();
+    });
+  }
+
+  document.getElementById('fcQuick').addEventListener('click', function (e) {
+    var b = e.target.closest('button[data-q]');
+    if (b) ask(b.dataset.q);
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !chat.hidden) {
+      chat.hidden = true;
+      zone.focus();
+    }
+  });
+})();
+</script>
+{% endblock %}

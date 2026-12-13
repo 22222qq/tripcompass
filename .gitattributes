@@ -1,0 +1,24 @@
+# 统一换行：文本按 LF 入库，Windows 上的 .bat/.ps1 检出为 CRLF，
+# 避免「同一个人改一行，全文件 diff 全红」。
+* text=auto eol=lf
+
+*.bat  text eol=crlf
+*.cmd  text eol=crlf
+*.ps1  text eol=crlf
+
+# 二进制：禁止做行尾转换与文本 diff
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.webp binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.apk  binary
+*.zip  binary
+
+# 生成物：语言统计里不计入
+eval/report.md linguist-generated=true
+eval/results.json linguist-generated=true

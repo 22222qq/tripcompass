@@ -1,0 +1,8 @@
+{"id": "e01", "text": "太原-平遥-大同，五天，预算四千", "expect": {"days": 5, "budget": 4000}}
+{"id": "e02", "text": "一共三千，两个人，去平遥玩两天", "expect": {"dest": "晋中", "days": 2, "budget": 1500}}
+{"id": "e03", "text": "不想看寺庙，想去自然风景，大同两天，预算一千", "expect": {"dest": "大同", "days": 2, "budget": 1000, "prefs": ["山水"]}}
+{"id": "e04", "text": "平遥故城两天，预算一千", "expect": {"dest": "晋中", "days": 2, "budget": 1000}}
+{"id": "e05", "text": "Pingyao 2 days budget 1500", "expect": {"dest": "晋中", "days": 2, "budget": 1500}}
+{"id": "e06", "text": "那个，我想想，就是去大同吧，大概三天，嗯预算两千左右", "expect": {"dest": "大同", "days": 3, "budget": 2000}}
+{"id": "e07", "text": "从太原去西安，三天，预算两千五", "expect": {"origin": "太原", "days": 3, "budget": 2500}}
+{"id": "e08", "text": "想去人少点的地方，预算一千五，山西境内，三天", "expect": {"days": 3, "budget": 1500}}

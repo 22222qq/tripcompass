@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行程罗盘 · 入口</title>
+<style>
+  :root {
+    --bg: #070c18;
+    --card: rgba(13, 21, 45, .86);
+    --line: rgba(122, 166, 255, .22);
+    --ink: #eaf0ff;
+    --muted: #93a3c4;
+    --gold: #ffd166;
+    --cyan: #5fe8ff;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(1200px 600px at 50% -10%, #12224a 0%, var(--bg) 60%, #04070f 100%);
+    color: var(--ink); font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+    padding: 24px 16px;
+  }
+  .card {
+    width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line);
+    border-radius: 20px; padding: 30px 26px 24px; text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .45); backdrop-filter: blur(10px);
+  }
+  .mark {
+    width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 14px;
+    border: 1.5px solid rgba(255, 209, 102, .5); position: relative;
+  }
+  .mark::before, .mark::after {
+    content: ""; position: absolute; background: var(--gold);
+  }
+  .mark::before { left: 50%; top: 8px; bottom: 8px; width: 1.5px; transform: translateX(-50%); }
+  .mark::after { top: 50%; left: 8px; right: 8px; height: 1.5px; transform: translateY(-50%); }
+  h1 { margin: 0; font-size: 21px; letter-spacing: .5px; }
+  .sub { margin: 6px 0 20px; font-size: 13px; color: var(--muted); }
+  .btn {
+    display: block; width: 100%; padding: 13px; border-radius: 12px; text-decoration: none;
+    background: linear-gradient(180deg, #ffd166, #e8b23c); color: #1a1205;
+    font-weight: 700; font-size: 15px; border: none;
+  }
+  .btn:active { transform: translateY(1px); }
+  .status { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); min-height: 18px; }
+  .status.warn { color: #ff9a9c; }
+  .qr { margin: 18px 0 6px; display: none; }
+  .qr img { width: 148px; height: 148px; border-radius: 10px; background: #fff; padding: 6px; }
+  .qr p { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); }
+  .addr { margin: 14px 0 0; font-size: 11.5px; color: var(--muted); word-break: break-all; }
+  .addr code { color: var(--cyan); font-size: 11.5px; }
+  details { margin-top: 18px; text-align: left; border-top: 1px solid var(--line); padding-top: 14px; }
+  summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
+  .manual { margin-top: 10px; display: flex; gap: 8px; }
+  .manual input {
+    flex: 1; min-width: 0; padding: 9px 10px; border-radius: 9px; font-size: 13px;
+    background: rgba(8, 16, 36, .8); border: 1px solid var(--line); color: var(--ink);
+  }
+  .manual button {
+    padding: 9px 12px; border-radius: 9px; font-size: 13px; cursor: pointer;
+    background: rgba(95, 232, 255, .12); border: 1px solid rgba(95, 232, 255, .4); color: var(--cyan);
+  }
+  .foot { margin: 18px 0 0; font-size: 11px; color: #6f7d99; line-height: 1.7; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="mark"></div>
+  <h1>行程罗盘</h1>
+  <p class="sub">山西周末短途旅行智能体</p>
+
+  <a class="btn" id="go" href="#">立即进入</a>
+  <p class="status" id="status">正在打开最新版本…</p>
+
+  <div class="qr" id="qrBox">
+    <img id="qr" alt="手机扫码进入">
+    <p>手机扫码直接打开</p>
+  </div>
+
+  <p class="addr">当前入口：<code id="addr"></code></p>
+
+  <details id="adv">
+    <summary>打不开？手动填最新地址</summary>
+    <div class="manual">
+      <input id="manual" placeholder="https://xxxx.cpolar.top" autocomplete="off">
+      <button id="save" type="button">用这个</button>
+    </div>
+  </details>
+
+  <p class="foot">
+    本页只是入口，应用运行在另一台电脑上。<br>
+    若提示无法访问，说明那台电脑的隧道没开，请联系发起人。
+  </p>
+</div>
+
+<script>
+/* ============================================================
+   唯一需要修改的地方：
+   每次隧道地址变化后，把下面 TARGET 换成新的 https 地址即可。
+   （在 GitHub 网页上直接编辑这个文件，改完点 Commit 就生效）
+   ============================================================ */
+const TARGET = "https://23810fc.r66.cpolar.top";
+
+const KEY = "tc_entry_url";
+const statusEl = document.getElementById("status");
+const goBtn = document.getElementById("go");
+const addrEl = document.getElementById("addr");
+const qrBox = document.getElementById("qrBox");
+const qrImg = document.getElementById("qr");
+const adv = document.getElementById("adv");
+
+let autoTimer = null;
+
+function resolveUrl() {
+  const saved = (localStorage.getItem(KEY) || "").trim();
+  if (saved && /^https?:\/\//i.test(saved)) return saved;
+  return TARGET.trim();
+}
+
+function normUrl(v) {
+  v = (v || "").trim();
+  if (!v) return "";
+  if (!/^https?:\/\//i.test(v)) v = "https://" + v;
+  return v.replace(/\/+$/, "");
+}
+
+function render() {
+  const url = resolveUrl();
+  goBtn.href = url;
+  addrEl.textContent = url;
+  qrBox.style.display = "block";
+  qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&data="
+              + encodeURIComponent(url);
+  qrImg.onerror = () => { qrBox.style.display = "none"; };
+
+  clearTimeout(autoTimer);
+  statusEl.className = "status";
+  statusEl.textContent = "正在打开最新版本…";
+  // 本地预览/调试时加 ?noauto 可阻止自动跳转
+  if (!/noauto/.test(location.search)) {
+    autoTimer = setTimeout(() => { window.location.href = url; }, 1600);
+  } else {
+    statusEl.textContent = "预览模式（?noauto）：点按钮才会跳转。";
+  }
+}
+
+// 用户展开「手动填地址」时，取消自动跳转，否则根本来不及操作
+adv.addEventListener("toggle", () => {
+  if (adv.open) {
+    clearTimeout(autoTimer);
+    statusEl.textContent = "已暂停自动跳转，填好地址后点「用这个」。";
+  }
+});
+
+document.getElementById("save").addEventListener("click", () => {
+  const v = normUrl(document.getElementById("manual").value);
+  if (!v) {
+    statusEl.className = "status warn";
+    statusEl.textContent = "请先填写一个地址，例如 https://abcd.cpolar.top";
+    return;
+  }
+  localStorage.setItem(KEY, v);
+  render();
+  adv.open = false;
+});
+
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name">行程罗盘</string>
+    <string name="menu_server">设置服务器地址</string>
+    <string name="menu_reload">重新加载</string>
+    <string name="server_hint">服务器地址（如 https://xxx.cpolar.top）</string>
+    <string name="server_default">https://1111ca9b.r66.cpolar.top</string>
+    <string name="server_saved">已保存，正在重新加载</string>
+    <string name="connect_failed_hint">连不上服务器，请填写最新的访问地址</string>
+</resources>

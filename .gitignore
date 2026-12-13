@@ -1,0 +1,48 @@
+# ---- 密钥：真实 Key 只放在 .env，绝不入库、不打包 ----
+.env
+.env.local
+*.pem
+*.jks
+*.keystore
+
+# ---- 运行时数据：含完整行程与同行人信息，属个人数据 ----
+data/plans/
+data/collab/
+data/user_prefs.json
+data/*.tmp
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# ---- Android / Gradle 构建产物（可重新编译，不入库）----
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.idea/
+*.apk
+*.aab
+*.iml
+
+# ---- 编辑器与系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# ---- 工具本地状态（项目记忆、临时缓存）----
+.workbuddy/
+
+# ---- 临时文件 ----
+*.tmp
+*.log
+*.bak

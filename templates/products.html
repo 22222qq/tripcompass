@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block title %}山西特产导览 - 行程罗盘{% endblock %}
+{% block content %}
+{% include '_atlas_bg.html' %}
+<div class="guide-head">
+    <h2 class="page-title">🎁 山西特产导览 <small class="muted">覆盖 11 市 · {{ products|length }} 件带得走的山西</small></h2>
+    <p class="guide-intro">老陈醋、汾酒、小米与手作，按地图城市和「食味 / 酒醋 / 手作」两条线索整理。每件都标注了产地与携带提示，行程最后一站顺手带走。</p>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('index') }}">← 返回首页海报</a>
+</div>
+
+{% include '_shanxi_map.html' %}
+
+<div class="filter-group">
+    <span class="filter-label">类型</span>
+    <div class="city-chips" id="catChips">
+        <button type="button" class="city-chip active" data-cat="all">全部 <em>{{ products|length }}</em></button>
+        {% for cat in ['食味', '酒醋', '手作'] %}
+        <button type="button" class="city-chip" data-cat="{{ cat }}">{{ cat }} <em>{{ products|selectattr('cat', 'equalto', cat)|list|length }}</em></button>
+        {% endfor %}
+    </div>
+</div>
+<p class="filter-count" id="prodCount">当前显示全部 {{ products|length }} 件特产</p>
+
+<div class="guide-grid" id="prodGrid">
+    {% for p in products %}
+    <article class="guide-card" data-cat="{{ p.cat }}" data-city="{{ p.city }}">
+        <div class="guide-top">
+            <h3>{{ p.name }}</h3>
+            <span class="tag {{ 'tag-paid' if p.cat == '酒醋' else ('tag-ich' if p.cat == '手作' else 'tag-free') }}">{{ p.cat }}</span>
+        </div>
+        <p class="guide-meta guide-origin">{{ p.city }}</p>
+        <p class="guide-desc">{{ p.desc }}</p>
+        <p class="guide-meta"><b>携带提示</b>{{ p.carry }}</p>
+    </article>
+    {% endfor %}
+</div>
+
+<script>
+(function () {
+    var catChips = document.querySelectorAll('#catChips .city-chip');
+    var cards = document.querySelectorAll('#prodGrid .guide-card');
+    var countEl = document.getElementById('prodCount');
+    var explorer = document.getElementById('productMapExplorer');
+    var state = { cat: 'all', city: 'all' };
+
+    function apply() {
+        var shown = 0;
+        Array.prototype.forEach.call(cards, function (card) {
+            var on = (state.cat === 'all' || card.dataset.cat === state.cat) &&
+                     (state.city === 'all' || card.dataset.city === state.city);
+            card.style.display = on ? '' : 'none';
+            if (on) shown++;
+        });
+        var parts = [];
+        if (state.cat !== 'all') parts.push(state.cat);
+        if (state.city !== 'all') parts.push(state.city);
+        countEl.textContent = parts.length
+            ? '当前显示 ' + parts.join(' · ') + ' 的 ' + shown + ' 件特产'
+            : '当前显示全部 ' + shown + ' 件特产';
+    }
+
+    Array.prototype.forEach.call(catChips, function (chip) {
+        chip.addEventListener('click', function () {
+            Array.prototype.forEach.call(catChips, function (c) { c.classList.remove('active'); });
+            chip.classList.add('active');
+            state.cat = chip.dataset.cat;
+            apply();
+        });
+    });
+    explorer.addEventListener('citychange', function (e) {
+        state.city = e.detail.city;
+        apply();
+    });
+})();
+</script>
+{% endblock %}

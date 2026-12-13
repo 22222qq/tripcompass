@@ -1,0 +1,191 @@
+<section class="map-explorer" id="{{ map_meta.id }}Explorer" data-map-explorer
+         data-map-id="{{ map_meta.id }}" data-theme="{{ map_meta.theme }}"
+         data-unit="{{ map_meta.unit }}" data-noun="{{ map_meta.noun }}"
+         data-marks='{{ map_meta.marks|tojson }}' data-pins='{{ map_meta.pins|tojson }}'
+         data-pin-base="{{ url_for('static', filename=map_meta.pin_base) }}">
+    <div class="atlas-top">
+        <span class="atlas-kicker">{{ map_meta.kicker }}</span>
+        <div class="atlas-title-row">
+            <svg class="atlas-orn" viewBox="0 0 92 30" fill="none" aria-hidden="true">
+                <path d="M92 15H54" stroke="#c8a768" stroke-opacity=".5"/>
+                <path d="M54 15c-5.5 0-9-3.6-9-8 0-4 3.2-6.6 6.6-6.6 3.3 0 5.6 2.2 5.6 5 0 2.6-2 4.4-4.4 4.4-1.9 0-3.4-1.3-3.4-3.1"
+                      stroke="#c8a768" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="40" cy="15" r="1.6" fill="#d8b87a" fill-opacity=".9"/>
+                <path d="M36 15H25" stroke="#c8a768" stroke-opacity=".42"/>
+                <path d="M21 10.5l4.5 4.5-4.5 4.5L16.5 15 21 10.5z" stroke="#c8a768" stroke-opacity=".55"/>
+            </svg>
+            <h3>{{ map_meta.title }}</h3>
+            <svg class="atlas-orn flip" viewBox="0 0 92 30" fill="none" aria-hidden="true">
+                <path d="M92 15H54" stroke="#c8a768" stroke-opacity=".5"/>
+                <path d="M54 15c-5.5 0-9-3.6-9-8 0-4 3.2-6.6 6.6-6.6 3.3 0 5.6 2.2 5.6 5 0 2.6-2 4.4-4.4 4.4-1.9 0-3.4-1.3-3.4-3.1"
+                      stroke="#c8a768" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="40" cy="15" r="1.6" fill="#d8b87a" fill-opacity=".9"/>
+                <path d="M36 15H25" stroke="#c8a768" stroke-opacity=".42"/>
+                <path d="M21 10.5l4.5 4.5-4.5 4.5L16.5 15 21 10.5z" stroke="#c8a768" stroke-opacity=".55"/>
+            </svg>
+        </div>
+        <span class="atlas-sub">{{ map_meta.subtitle }}</span>
+        <ul class="atlas-legend">
+            {% for item in map_meta.legend %}<li>{{ item }}</li>{% endfor %}
+        </ul>
+    </div>
+
+    <button class="map-reset active" type="button" data-map-reset>
+        <span>查看全省</span><em>{{ city_counts.values()|sum }}</em>
+    </button>
+
+    <div class="map-explorer-body">
+        <div class="map-canvas-shell">
+            <svg class="atlas-scene" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0a1c30"/>
+                        <stop offset="52%" stop-color="#061322"/>
+                        <stop offset="100%" stop-color="#030a14"/>
+                    </linearGradient>
+                    <linearGradient id="farGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#356a8c"/>
+                        <stop offset="55%" stop-color="#1c4762"/>
+                        <stop offset="100%" stop-color="#10293d"/>
+                    </linearGradient>
+                    <linearGradient id="midGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1a4763"/>
+                        <stop offset="100%" stop-color="#0a2335"/>
+                    </linearGradient>
+                    <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#123850" stop-opacity="0"/>
+                        <stop offset="42%" stop-color="#123850" stop-opacity=".5"/>
+                        <stop offset="100%" stop-color="#0a1c30" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#96c3d6" stop-opacity="0"/>
+                        <stop offset="46%" stop-color="#96c3d6" stop-opacity=".10"/>
+                        <stop offset="100%" stop-color="#96c3d6" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f6e8c4" stop-opacity=".22"/>
+                        <stop offset="45%" stop-color="#e6d3a4" stop-opacity=".08"/>
+                        <stop offset="100%" stop-color="#e6d3a4" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#f0d9a8" stop-opacity=".05"/>
+                        <stop offset="55%" stop-color="#f0d9a8" stop-opacity=".38"/>
+                        <stop offset="100%" stop-color="#f0d9a8" stop-opacity=".05"/>
+                    </linearGradient>
+                    <filter id="softBlur"><feGaussianBlur stdDeviation="3.2"/></filter>
+                    <filter id="ridgeBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
+                </defs>
+                <rect width="900" height="520" fill="url(#skyGrad)"/>
+                <circle cx="744" cy="92" r="168" fill="url(#moonGrad)"/>
+                <circle cx="744" cy="92" r="26" fill="#f7ecd2" opacity=".82"/>
+                <circle cx="744" cy="92" r="34" fill="url(#moonGrad)" opacity=".7"/>
+                <g fill="#ffe9c0">
+                    <circle cx="118" cy="66" r="1.6" opacity=".5"/>
+                    <circle cx="196" cy="128" r="1.1" opacity=".3"/>
+                    <circle cx="262" cy="58" r="1.3" opacity=".42"/>
+                    <circle cx="330" cy="112" r="1" opacity=".26"/>
+                    <circle cx="398" cy="52" r="1.7" opacity=".5"/>
+                    <circle cx="452" cy="146" r="1.1" opacity=".28"/>
+                    <circle cx="520" cy="70" r="1.4" opacity=".4"/>
+                    <circle cx="578" cy="128" r="1" opacity=".24"/>
+                    <circle cx="646" cy="48" r="1.5" opacity=".45"/>
+                    <circle cx="700" cy="176" r="1" opacity=".25"/>
+                    <circle cx="836" cy="66" r="1.3" opacity=".38"/>
+                    <circle cx="872" cy="150" r="1" opacity=".24"/>
+                    <circle cx="64" cy="180" r="1" opacity=".22"/>
+                    <circle cx="300" cy="200" r="1.1" opacity=".22"/>
+                </g>
+                <path d="M-40 328.6 L-3.5 269.1 L2.5 264 L8.5 269.1 L27.1 331.9 L65.1 234 L71.1 228.9 L77.1 234 L172.7 333.4 L235.3 236.3 L241.3 231.2 L247.3 236.3 L296.3 315.2 L371.7 274.8 L377.7 269.7 L383.7 274.8 L427.4 330.1 L486.2 260.4 L492.2 255.3 L498.2 260.4 L547.9 337.5 L577.7 231.9 L583.7 226.8 L589.7 231.9 L620 316.3 L658.4 277.1 L664.4 272 L670.4 277.1 L688.3 328 L712.5 270.6 L718.5 265.5 L724.5 270.6 L751.2 325.4 L782.2 199.8 L788.2 194.7 L794.2 199.8 L853.9 302.8 L882.8 294.7 L888.8 289.6 L894.8 294.7 L960 334.1 L940 338 L940 560 L-40 560 Z"
+                      fill="url(#farGrad)" opacity=".72" stroke="rgba(216,186,126,.18)" stroke-width="1.1" filter="url(#ridgeBlur)"/>
+                <rect x="0" y="200" width="900" height="260" fill="url(#hazeGrad)"/>
+                <path d="M-40 410.2 L6.4 354.9 L12.4 349.8 L18.4 354.9 L38.8 403.8 L134.2 360.6 L140.2 355.5 L146.2 360.6 L242.3 409.7 L277.9 309.2 L283.9 304.1 L289.9 309.2 L317.4 386.5 L355.3 348 L361.3 342.9 L367.3 348 L430.9 396.2 L465.3 320.5 L471.3 315.4 L477.3 320.5 L554.9 385.1 L594 292.5 L600 287.4 L606 292.5 L683 407.6 L697.4 315.2 L703.4 310.1 L709.4 315.2 L742.7 404.8 L780.4 281.6 L786.4 276.5 L792.4 281.6 L842.6 384.1 L891.7 317.4 L897.7 312.3 L903.7 317.4 L938.7 390.3 L960.9 365.6 L966.9 360.5 L972.9 365.6 L1007.9 396.2 L940 412 L940 560 L-40 560 Z"
+                      fill="url(#midGrad)" stroke="rgba(216,186,126,.12)" stroke-width="1" filter="url(#ridgeBlur)"/>
+                <rect x="0" y="330" width="900" height="190" fill="url(#mistGrad)"/>
+                <path d="M138 476c92 30 214 28 322 8s214-56 300-118"
+                      fill="none" stroke="url(#arcGrad)" stroke-width="2.4" filter="url(#softBlur)"/>
+                <path d="M-40 471.5 L23.6 426.4 L29.6 421.3 L35.6 426.4 L57.9 460.2 L98.4 371.6 L104.4 366.5 L110.4 371.6 L139.7 465.2 L195.4 400.1 L201.4 395 L207.4 400.1 L273.5 448.8 L303.6 443.6 L309.6 438.5 L315.6 443.6 L325.7 467.9 L369.2 418.2 L375.2 413.1 L381.2 418.2 L431.7 468 L476.6 432.5 L482.6 427.4 L488.6 432.5 L508.4 471.6 L543 439 L549 433.9 L555 439 L628 461.4 L652.1 422.1 L658.1 417 L664.1 422.1 L698.9 471.6 L746.4 396.3 L752.4 391.2 L758.4 396.3 L788.7 451.6 L817.3 423.8 L823.3 418.7 L829.3 423.8 L855.8 464.3 L922.3 414.4 L928.3 409.3 L934.3 414.4 L1001.7 470.8 L940 472 L940 560 L-40 560 Z"
+                      fill="#0a1d2e" filter="url(#ridgeBlur)"/>
+                <path d="M-40 515.1 L19.8 500.4 L25.8 495.3 L31.8 500.4 L138 509.8 L296.1 491.8 L302.1 486.7 L308.1 491.8 L384.8 506.7 L422.5 490.5 L428.5 485.4 L434.5 490.5 L506.7 515.9 L528.3 501.1 L534.3 496 L540.3 501.1 L573.1 511.1 L679.5 475 L685.5 469.9 L691.5 475 L789.9 506.4 L809.7 473.4 L815.7 468.3 L821.7 473.4 L842.1 505.3 L894.5 488 L900.5 482.9 L906.5 488 L942.2 506 L940 516 L940 560 L-40 560 Z"
+                      fill="#040a13" filter="url(#ridgeBlur)"/>
+                <circle cx="252" cy="446" r="3" fill="#ffedc9" opacity=".55" filter="url(#softBlur)"/>
+                <circle cx="612" cy="472" r="2.6" fill="#ffedc9" opacity=".45" filter="url(#softBlur)"/>
+                <circle cx="806" cy="404" r="2.2" fill="#ffedc9" opacity=".4" filter="url(#softBlur)"/>
+            </svg>
+            <span class="atlas-halo" aria-hidden="true"></span>
+            <span class="map-wash" aria-hidden="true"></span>
+            <svg class="atlas-birds" viewBox="0 0 74 26" fill="none" aria-hidden="true">
+                <path d="M4 14c4-5 8-5 12 0M18 10c4-5 8-5 12 0M48 17c3.5-4 7-4 10.5 0"
+                      stroke="#d8c49a" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+
+            {# ---- 主题装饰：美食升腾热气 / 特产晋物封条 / 景观古塔剪影 ---- #}
+            <svg class="theme-orn orn-food" viewBox="0 0 300 210" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="steamG" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#f0a768" stop-opacity=".38"/>
+                        <stop offset="55%" stop-color="#f0a768" stop-opacity=".13"/>
+                        <stop offset="100%" stop-color="#f0a768" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path d="M58 206c-20-30 16-42-4-72-16-26 14-38 2-64" stroke="url(#steamG)"
+                      stroke-width="10" stroke-linecap="round"/>
+                <path d="M138 206c-24-34 18-48-4-80-18-30 16-44 2-72" stroke="url(#steamG)"
+                      stroke-width="8" stroke-linecap="round"/>
+                <path d="M214 206c-14-22 12-32-2-54-10-16 6-24 0-38" stroke="url(#steamG)"
+                      stroke-width="6" stroke-linecap="round"/>
+                <path d="M18 196c42-14 90-14 132 0" stroke="#f3c08a" stroke-opacity=".16" stroke-width="2"/>
+            </svg>
+
+            <svg class="theme-orn orn-product" viewBox="0 0 120 260" fill="none" aria-hidden="true">
+                <rect x="22" y="20" width="76" height="212" rx="10"
+                      stroke="#e2bd7e" stroke-opacity=".34" stroke-width="1.2"/>
+                <path d="M22 44h76M22 208h76" stroke="#e2bd7e" stroke-opacity=".22" stroke-width="1"/>
+                <text x="60" y="112" text-anchor="middle" fill="#e8c88c" fill-opacity=".42"
+                      font-family="'Noto Serif SC', 'Songti SC', serif" font-size="38" letter-spacing="2">晋</text>
+                <text x="60" y="168" text-anchor="middle" fill="#e8c88c" fill-opacity=".42"
+                      font-family="'Noto Serif SC', 'Songti SC', serif" font-size="38" letter-spacing="2">物</text>
+            </svg>
+
+            <svg class="theme-orn orn-spot" viewBox="0 0 220 240" aria-hidden="true">
+                <g fill="#030811" fill-opacity=".62" stroke="#8fc3c4" stroke-opacity=".16" stroke-width="1">
+                    <path d="M110 16 L86 54 H134 Z"/>
+                    <rect x="92" y="54" width="36" height="20"/>
+                    <path d="M110 46 L76 90 H144 Z"/>
+                    <rect x="84" y="90" width="52" height="22"/>
+                    <path d="M110 82 L68 128 H152 Z"/>
+                    <rect x="76" y="128" width="68" height="24"/>
+                    <path d="M110 118 L58 168 H162 Z"/>
+                    <rect x="66" y="168" width="88" height="26"/>
+                    <path d="M110 156 L48 210 H172 Z"/>
+                    <rect x="54" y="210" width="112" height="26"/>
+                </g>
+            </svg>
+
+            <div class="map-canvas" id="{{ map_meta.id }}" role="img" aria-label="可点击的山西省十一市{{ map_meta.noun }}地图"></div>
+            <svg class="map-links" data-map-links aria-hidden="true"></svg>
+            <div class="map-pins" data-map-pins aria-label="代表{{ map_meta.noun }}"></div>
+            <span class="map-wm">{{ map_meta.watermark }}</span>
+            <span class="atlas-seal" aria-hidden="true">山西</span>
+            <span class="map-compass" aria-hidden="true">北<i>↑</i></span>
+            <p class="map-status" data-map-status>正在展开山西{{ map_meta.noun }}地图…</p>
+        </div>
+        <aside class="map-city-panel">
+            <div class="map-current">
+                <span>当前导览</span>
+                <h4 data-current-city>山西全省</h4>
+                <p data-current-count>共 {{ city_counts.values()|sum }} {{ map_meta.unit }}{{ map_meta.noun }}</p>
+                <b class="map-current-mark" data-current-mark hidden></b>
+            </div>
+            <div class="map-city-list" aria-label="按城市查看">
+                {% for c in cities %}
+                <button type="button" data-map-city="{{ c }}" data-count="{{ city_counts.get(c, 0) }}">
+                    <span>{{ c }}</span><em>{{ city_counts.get(c, 0) }}</em>
+                </button>
+                {% endfor %}
+            </div>
+            <p class="map-panel-tip">{{ map_meta.hint }}。也可从列表选择，下方内容会同步更新。</p>
+        </aside>
+    </div>
+</section>
+<script src="{{ url_for('static', filename='js/echarts.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/shanxi-guide-map.js') }}?v=9"></script>

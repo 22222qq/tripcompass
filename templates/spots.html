@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}景点知识库 - 行程罗盘{% endblock %}
+{% block content %}
+{% include '_atlas_bg.html' %}
+<h2 class="page-title">📚 景点知识库 <small class="muted">山西周末短途 · 11 市 · 共 {{ total }} 条 · 按景区评分从高到低（价格均为参考价）</small></h2>
+
+{% if not q %}
+{% include '_shanxi_map.html' %}
+{% endif %}
+
+<form class="kb-search" method="get" action="{{ url_for('spots') }}">
+    <input type="search" name="q" value="{{ q }}" autocomplete="off"
+           placeholder="搜索城市、景点、类型或美食，如：大同、古建、刀削面">
+    <button class="btn btn-primary" type="submit">搜索</button>
+    {% if q %}<a class="btn btn-ghost" href="{{ url_for('spots') }}">清除</a>{% endif %}
+</form>
+{% if q %}
+<p class="kb-result">“{{ q }}” 匹配 {{ rows|length }} 条{% if not rows %}，换个更短的关键词试试，比如「古镇」「古建」「大同」{% endif %}{% if note %} · {{ note }}{% endif %}</p>
+{% else %}
+<p class="filter-count" id="spotCount">当前显示全部 {{ total }} 处景观</p>
+{% endif %}
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th><th>景点名称</th><th>所在城市</th><th>评分</th><th>时长(h)</th><th>门票(参考)</th>
+            <th>消费等级</th><th>类型</th><th>最佳季节</th><th>历史文化</th><th>当地特色美食及由来</th><th>出行方式</th><th>附近酒店参考</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for r in rows %}
+        <tr data-spot-row data-city="{{ r['city'].replace('（', '(').split('(')[0] }}">
+            <td>{{ r['id'] }}</td>
+            <td class="strong">{{ r['name'] }}{% if r.get('heritage_tag') %}<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="{{ r['heritage_tag'] }}" data-ich-info="{{ r.get('heritage_info') or '' }}"
+                data-ich-desc="{{ r.get('heritage_desc') or '' }}"
+                data-ich-img="{{ url_for('static', filename='img/heritage/' ~ r['heritage_img']) if r.get('heritage_img') else '' }}"
+                data-ich-credit="{{ r.get('heritage_credit') or '' }}" data-ich-credit-url="{{ r.get('heritage_credit_url') or '' }}"
+                data-ich-spot="{{ r['name'] }}" data-ich-city="{{ r['city'] }}">{{ r['heritage_tag'] }}</button>{% endif %}</td>
+            <td>{{ r['city'] }}</td>
+            <td class="small">{{ '%.1f'|format(r.get('rating')) if r.get('rating') else '—' }}</td>
+            <td>{{ r['duration_hours'] }}</td>
+            <td class="small">{{ r['ticket_desc'] }}</td>
+            <td><span class="tag {{ 'tag-free' if r['consume_level'] == '低' else ('tag-paid' if r['consume_level'] == '中' else 'tag-miss') }}">{{ r['consume_level'] }}</span></td>
+            <td>{{ r['spot_type'] }}</td>
+            <td class="small">{{ r['best_season'] }}</td>
+            <td class="small addr">{{ r['history'] }}</td>
+            <td class="small addr">{{ r['food'] }}</td>
+            <td class="small addr">{{ r['transport'] }}</td>
+            <td class="small addr">{{ r['hotel'] }}</td>
+        </tr>
+        {% endfor %}
+        {% if not rows %}
+        <tr><td colspan="13" class="kb-empty">没有找到相关景点，换个更短的关键词试试</td></tr>
+        {% endif %}
+    </tbody>
+</table>
+{% if not q %}
+<script>
+(function () {
+    var rows = document.querySelectorAll('[data-spot-row]');
+    var countEl = document.getElementById('spotCount');
+    var explorer = document.getElementById('spotMapExplorer');
+    explorer.addEventListener('citychange', function (e) {
+        var city = e.detail.city;
+        var shown = 0;
+        Array.prototype.forEach.call(rows, function (row) {
+            var on = (city === 'all' || row.dataset.city === city);
+            row.style.display = on ? '' : 'none';
+            if (on) shown++;
+        });
+        countEl.textContent = city === 'all'
+            ? '当前显示全部 ' + shown + ' 处景观'
+            : '当前显示 ' + city + ' 的 ' + shown + ' 处景观';
+    });
+})();
+</script>
+{% endif %}
+{% endblock %}

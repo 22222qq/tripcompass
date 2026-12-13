@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}同行人协商 - 行程罗盘{% endblock %}
+{% block head %}
+<style>
+  .col-wrap { max-width: 680px; margin: 4px auto 30px; }
+  .col-head h2 { font-size: 21px; line-height: 1.4; }
+  .col-head .sub { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.7; }
+  .col-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+              padding: 18px; margin-bottom: 14px; }
+  .col-card h3 { font-size: 13px; letter-spacing: .08em; color: var(--cyan); margin: 0 0 10px; }
+  .col-sum { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .col-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .col-date { font-size: 12px; padding: 3px 9px; border-radius: 999px;
+              border: 1px solid var(--line); color: var(--muted); }
+  .col-date.hit { border-color: rgba(99,240,184,.5); color: var(--ok); background: rgba(99,240,184,.08); }
+  .col-day { display: flex; flex-wrap: wrap; gap: 8px; }
+  .col-day label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+                   padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line);
+                   background: rgba(8,16,36,.55); color: var(--ink-2); cursor: pointer; }
+  .col-day input:checked + span { color: #fff; }
+  .col-field { display: block; margin-bottom: 14px; }
+  .col-field > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 7px; }
+  .col-field input[type=text] { width: 100%; box-sizing: border-box; background: rgba(8,16,36,.8);
+    border: 1px solid var(--line-strong); border-radius: 10px; padding: 11px 12px;
+    color: var(--ink); font-size: 16px; }
+  .col-vote { display: flex; flex-direction: column; gap: 8px; }
+  .col-vote label { display: flex; align-items: center; gap: 10px; font-size: 14px;
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(8,16,36,.55); color: var(--ink-2); cursor: pointer; }
+  .col-vote .vm { color: #fff; }
+  .col-vote .vt { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .col-table { width: 100%; font-size: 13px; }
+  .col-table th { text-align: left; color: var(--muted); font-weight: 400; padding: 6px 4px; }
+  .col-table td { padding: 6px 4px; border-top: 1px solid rgba(122,166,255,.12); color: var(--ink-2); }
+  .col-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .col-note { font-size: 12px; color: var(--muted); line-height: 1.8; margin-top: 10px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="col-wrap">
+  <div class="col-head">
+    <h2>👥 同行人协商：{{ result.meta.origin }} → {{ result.meta.dest }}</h2>
+    <p class="sub">{{ result.meta.start_date }} 起 · {{ result.meta.days }}天 · 预算 ¥{{ result.meta.budget }}/人
+      {% if updated_at %} · 最近更新 {{ updated_at }}{% endif %}</p>
+  </div>
+
+  <div class="col-card">
+    <h3>现在的意见汇总</h3>
+    <p class="col-sum">{{ summary.text }}</p>
+    {% if summary.common %}
+    <div class="col-dates">
+      {% for d in summary.common %}<span class="col-date hit">{{ date_labels.get(d, d) }}</span>{% endfor %}
+    </div>
+    {% else %}
+    <div class="col-dates">
+      {% for d in dates %}<span class="col-date">{{ date_labels.get(d, d) }}</span>{% endfor %}
+    </div>
+    {% endif %}
+    {% if summary.count %}
+    <p class="col-note">票数：
+      {% for k, v in summary.votes.items() %}{{ k }} {{ v }}{% if not loop.last %} · {% endif %}{% endfor %}
+      {% if summary.top %}（当前领先方案{{ summary.top }}{% if summary.top_name %} {{ summary.top_name }}{% endif %}）{% endif %}
+    </p>
+    {% endif %}
+  </div>
+
+  <form class="col-card" method="post" action="{{ url_for('trip_collab', token=token) }}">
+    <h3>填你的意见（不用注册，填个昵称就行）</h3>
+    <label class="col-field">
+      <span>昵称</span>
+      <input type="text" name="name" maxlength="12" placeholder="如：小林" required autocomplete="nickname">
+    </label>
+
+    <div class="col-field">
+      <span>哪几天能出发（可多选，同名重填以最后一次为准）</span>
+      <div class="col-day">
+        {% for d in dates %}
+        <label><input type="checkbox" name="dates" value="{{ d }}"><span>{{ date_labels.get(d, d) }}</span></label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="col-field">
+      <span>投哪个方案（单选，可不投）</span>
+      <div class="col-vote">
+        {% for p in plans %}
+        <label>
+          <input type="radio" name="vote" value="{{ p.key }}">
+          <span class="vm">方案{{ p.key }} · {{ p.name }}</span>
+          <span class="vt">人均 ¥{{ p.estimate.total }} · {{ p.days|length }}天</span>
+        </label>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="col-actions">
+      <button class="btn btn-primary" type="submit">提交我的意见</button>
+      <a class="btn" href="{{ url_for('trip', token=token) }}">查看完整行程</a>
+    </div>
+    <p class="col-note">提交只产生「意见」，不会改任何人的行程。真要改期或换方案，仍由行程主人确认后才生效——这是刻意留的一步。</p>
+  </form>
+
+  {% if summary.detail %}
+  <div class="col-card">
+    <h3>已参与（{{ summary.count }} 人）</h3>
+    <table class="col-table">
+      <thead><tr><th>昵称</th><th>可选天数</th><th>投票</th><th>提交时间</th></tr></thead>
+      <tbody>
+      {% for m in summary.detail %}
+      <tr>
+        <td>{{ m.name }}</td>
+        <td>{{ m.dates }} 天</td>
+        <td>{{ m.vote or '未投' }}</td>
+        <td>{{ m.at }}</td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    <p class="col-note">同名视为同一人，重填会覆盖上一次；没有账号体系，也就没有手机号、身份证这类信息可泄露。</p>
+  </div>
+  {% endif %}
+
+  <div class="col-card">
+    <h3>把这个页面发给同行人</h3>
+    <p class="col-sum" style="word-break:break-all">{{ request.url }}</p>
+    <div class="col-actions">
+      <button class="btn" type="button" id="copyCol">复制协商链接</button>
+    </div>
+    <p class="col-note">链接里只有这次行程的随机 token，不含任何个人信息。</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyCol');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var url = location.href;
+    function done() { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制协商链接'; }, 1600); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback() { prompt('复制这个链接发给同行人：', url); }
+  });
+})();
+</script>
+{% endblock %}

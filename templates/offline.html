@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}离线 - 行程罗盘{% endblock %}
+{% block head %}
+<style>
+  .off-wrap { max-width: 520px; margin: 40px auto; text-align: center; }
+  .off-emoji { font-size: 56px; line-height: 1; }
+  .off-wrap h2 { font-size: 20px; margin: 16px 0 8px; }
+  .off-wrap p { color: var(--muted); font-size: 14px; line-height: 1.9; }
+  .off-list { text-align: left; margin: 18px auto 0; max-width: 380px; color: var(--ink-2); font-size: 13.5px; line-height: 2; }
+  .off-actions { display: flex; gap: 10px; justify-content: center; margin-top: 22px; flex-wrap: wrap; }
+</style>
+{% endblock %}
+{% block content %}
+<div class="off-wrap">
+  <div class="off-emoji">🧭</div>
+  <h2>现在没网，罗盘还在</h2>
+  <p>行程和播报都存在你手机上，联网后自动恢复。景区信号差的时候，先看缓存里的这一页。</p>
+  <ul class="off-list">
+    <li>已看过的行程页可以直接返回查看（不刷新）</li>
+    <li>天气、变更提醒、追问需要联网，离线时不显示旧数据</li>
+    <li>接近 WiFi 或 4G 后重新打开即可</li>
+  </ul>
+  <div class="off-actions">
+    <button class="btn btn-primary" type="button" onclick="location.reload()">重新加载</button>
+    <a class="btn" href="{{ url_for('index') }}">回首页</a>
+  </div>
+</div>
+{% endblock %}

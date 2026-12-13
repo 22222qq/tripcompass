@@ -1,0 +1,15 @@
+# 镜像构建时排除：密钥、虚拟环境、运行时数据、生成物
+.env
+.env.local
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+.idea/
+.vscode/
+data/plans/
+data/user_prefs.json
+eval/report.md
+eval/results.json
+*.log

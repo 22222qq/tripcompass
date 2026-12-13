@@ -1,0 +1,148 @@
+/* ====================================================================
+   移动端可用性补丁（375~640px）
+   --------------------------------------------------------------------
+   只解决「主流程能不能点完」这一件事，不参与视觉风格：
+   - 不写颜色，避免覆盖 theme.css 的深色主题；
+   - 只在窄屏生效，桌面端零影响；
+   - 必须最后加载（base.html 中排在 theme.css 之后），否则会被 !important 压回去。
+
+   覆盖的四个真实故障点：
+   1. 表单控件字号 < 16px → iOS 聚焦时自动放大页面，一放大就找不回原位
+   2. 文字链/小按钮高度 20~30px → 手指点不准（业界下限 44px）
+   3. 天气条 flex:1 + min-width → 屏幕越窄单卡越扁，文字挤成两行
+   4. 长标题、长路线、表格 → 撑破容器，整页出现横向滚动
+   ==================================================================== */
+
+html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+}
+
+/* 装饰性元素（如海报右上角的模糊圆）超出视口时不产生横向滚动条。
+   用 clip 而非 hidden：clip 不新建滚动容器，不影响内部 sticky 与地图拖拽 */
+html, body {
+    overflow-x: clip;
+}
+
+img, svg {
+    max-width: 100%;
+}
+
+@media (max-width: 640px) {
+
+    /* ---- 1. 控件字号：低于 16px 会触发 iOS 自动缩放 ---- */
+    input, textarea, select {
+        font-size: 16px !important;
+    }
+
+    /* ---- 2. 点击区域 ---- */
+    .btn {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .btn-sm {
+        min-height: 40px;
+    }
+    .link-btn {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 8px 6px;
+    }
+    .nav-links a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+    }
+    .tab-btn {
+        min-height: 48px;
+    }
+
+    /* ---- 3. 预算卡：两列 → 保持两列但压缩内边距，避免金额换行 ---- */
+    .plan-summary {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 8px !important;
+    }
+    .ps-item {
+        padding: 10px 8px !important;
+    }
+    .ps-item b {
+        font-size: 16px !important;
+    }
+    .ps-item span {
+        font-size: 11px !important;
+    }
+
+    /* ---- 4. 天气条：固定卡宽 + 横滑，露出半张暗示还能滑 ---- */
+    .weather-strip {
+        -webkit-overflow-scrolling: touch;
+    }
+    .weather-day {
+        flex: 0 0 auto;
+        min-width: 118px !important;
+    }
+
+    /* ---- 5. 追问框：输入与按钮各占一行，窄屏不互相挤压 ---- */
+    .ask-row {
+        flex-wrap: wrap;
+    }
+    .ask-row input {
+        flex: 1 1 100%;
+    }
+    .ask-row .btn {
+        width: 100%;
+    }
+
+    /* ---- 6. 变更卡的操作按钮铺满，采纳/保留必须一指可点 ---- */
+    .alert-actions .btn,
+    .alert-actions .link-btn {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+    .alert-actions form {
+        width: 100%;
+        flex-wrap: wrap;
+    }
+
+    /* ---- 7. 表格横向滚动 + 惯性 ---- */
+    .data-table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+    .data-table .addr {
+        max-width: none;
+    }
+
+    /* ---- 8. 长文本不撑破容器 ---- */
+    .trip-head h2,
+    .day-route,
+    .spot-row,
+    .alert-detail,
+    .alert-impact,
+    .plan-brief {
+        word-break: break-word;
+    }
+}
+
+@media (max-width: 420px) {
+    .container {
+        padding: 0 12px !important;
+    }
+    .day-card {
+        padding: 14px 12px !important;
+    }
+    .checklist {
+        padding: 14px 16px !important;
+    }
+    /* 行程页顶部操作（复制分享、导出日历）在窄屏各占一行，避免挤成一堆小字 */
+    .trip-actions .btn {
+        flex: 1 1 100%;
+    }
+    .composer-actions {
+        flex-direction: column;
+    }
+}

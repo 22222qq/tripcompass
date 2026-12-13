@@ -1,0 +1,77 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+# 最小权限：CI 只需要读代码，不给写权限
+permissions:
+  contents: read
+
+# 同一分支连续提交时，取消上一次未完成的运行，省额度
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: 测试 Py${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # 3.12 覆盖主流云主机默认版本，3.13 与本机开发环境一致
+        python: ["3.12", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # 先拦密钥再跑测试：公开仓库一旦提交 .env，测试全绿也没意义
+      - name: 密钥与隐私守卫
+        run: |
+          set -e
+          if git ls-files | grep -qE '(^|/)\.env$'; then
+            echo "::error::检测到 .env 被提交，请 git rm --cached .env 并轮换其中的 Key"
+            exit 1
+          fi
+          if git ls-files | grep -qE '^data/plans/'; then
+            echo "::error::data/plans/ 含真实行程存档，不应入库"
+            exit 1
+          fi
+          echo "未发现被跟踪的密钥与行程存档"
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 语法检查
+        run: python -m compileall -q agent.py app.py config.py store.py guide_data.py data_source.py notify.py init_db.py tripcompass eval
+
+      - name: 单元测试（纯标准库 unittest，无需外网与任何 Key）
+        run: python -m unittest discover -s tests -v
+
+      - name: 量化评测（离线跑，输出 report.md）
+        run: python eval/run_eval.py
+
+      - name: 评测门禁（解析/规划/降级/防幻觉不能退步）
+        run: python eval/gate.py
+
+      - name: 上传评测报告
+        if: always() && matrix.python == '3.13'
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: |
+            eval/report.md
+            eval/results.json
+          if-no-files-found: warn

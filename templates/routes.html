@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}行程规划 - 行程罗盘{% endblock %}
+{% block content %}
+<div class="guide-head">
+    <h2 class="page-title">🧭 行程规划 <small class="muted">{{ route_lines|length }} 条主题线路 · 覆盖山西 11 市</small></h2>
+    <p class="guide-intro">不只古城：古建、石窟、太行山水、黄河古镇与晋南寻根都已成线。可以直接用一条成型线路生成行程，也可以只选一座城市，让智能体按你的时间与预算重新排。</p>
+    <div class="guide-actions">
+        <a class="btn btn-primary btn-sm" href="{{ url_for('planner') }}">自由规划 · 输入一句话生成行程</a>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('index') }}">← 返回首页海报</a>
+    </div>
+</div>
+
+<h3 class="guide-section-title">主题线路 <small class="muted">点按钮即按该线路生成行程，价格与时长可再改</small></h3>
+<div class="route-grid">
+    {% for r in route_lines %}
+    <article class="route-card">
+        <div class="route-top">
+            <h3>{{ r.title }}</h3>
+            <span class="tag tag-time">{{ r.days }} 天</span>
+        </div>
+        <p class="route-sub">{{ r.sub }} · 出发地太原 · 参考预算 ¥{{ r.budget }}/人</p>
+        <ol class="route-steps">
+            {% for s in r.spots %}<li>{{ s }}</li>{% endfor %}
+        </ol>
+        <p class="route-desc">{{ r.desc }}</p>
+        <form method="post" action="{{ url_for('plan') }}">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="{{ r.dest }}">
+            <input type="hidden" name="start_date" value="{{ tomorrow }}">
+            <input type="hidden" name="days" value="{{ r.days }}">
+            <input type="hidden" name="budget" value="{{ r.budget }}">
+            {% for p in r.prefs %}<input type="hidden" name="prefs" value="{{ p }}">{% endfor %}
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    {% endfor %}
+</div>
+
+<h3 class="guide-section-title">按城市规划 <small class="muted">山西 11 个地级市，每个市都有可直接出发的两三天</small></h3>
+<div class="city-plan-grid">
+    {% for c in plan_cities %}
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>{{ c.name }}</h4>
+            <span class="tag tag-type">{{ c.theme }}</span>
+        </div>
+        <p class="city-plan-spots">{{ c.spots|join(' · ') }}</p>
+        <p class="city-plan-desc">{{ c.desc }}</p>
+        <div class="city-plan-foot">
+            <span>{{ c.days }} 天 · 约 ¥{{ c.budget }}/人</span>
+            <form method="post" action="{{ url_for('plan') }}">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="{{ c.name }}">
+                <input type="hidden" name="start_date" value="{{ tomorrow }}">
+                <input type="hidden" name="days" value="{{ c.days }}">
+                <input type="hidden" name="budget" value="{{ c.budget }}">
+                {% for p in c.prefs %}<input type="hidden" name="prefs" value="{{ p }}">{% endfor %}
+                <button class="btn btn-primary btn-sm" type="submit">规划 {{ c.days }} 天 →</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</div>
+
+<h3 class="guide-section-title">古城古镇 <small class="muted">按知识库门票与时长整理，价格均为参考价</small></h3>
+<div class="guide-grid">
+    {% for t in towns %}
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>{{ t.name }}</h3>
+            <span class="tag tag-type">{{ t.city_short }}</span>
+        </div>
+        <p class="guide-meta">{{ t.spot_type }} · {{ t.ticket_desc }} · 建议 {{ t.duration_hours }} 小时</p>
+        <p class="guide-desc">{{ t.history[:78] }}{% if t.history|length > 78 %}…{% endif %}</p>
+        <a class="btn btn-ghost btn-sm" href="{{ url_for('planner', dest=t.city_short, days=2) }}">用 {{ t.city_short }} 规划 2 天 →</a>
+    </article>
+    {% endfor %}
+</div>
+{% endblock %}

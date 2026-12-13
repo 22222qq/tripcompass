@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}山西美食推荐 - 行程罗盘{% endblock %}
+{% block content %}
+{% include '_atlas_bg.html' %}
+<div class="guide-head">
+    <h2 class="page-title">🍜 山西美食推荐 <small class="muted">覆盖 11 市 · {{ foods|length }} 道代表味道</small></h2>
+    <p class="guide-intro">从雁北的莜面羊肉到晋南的羊肉泡与麻花，山西十一个地级市各有各的一口。先点地图上的城市，再找到行程里顺路的那道菜。</p>
+    <a class="btn btn-ghost btn-sm" href="{{ url_for('index') }}">← 返回首页海报</a>
+</div>
+
+{% include '_shanxi_map.html' %}
+
+<p class="filter-count" id="foodCount">当前显示全部 {{ foods|length }} 道美食</p>
+
+<div class="guide-grid" id="foodGrid">
+    {% for f in foods %}
+    <article class="guide-card" data-city="{{ f.city }}">
+        <div class="guide-top">
+            <h3>{{ f.name }}</h3>
+            <span class="tag tag-type">{{ f.city }}</span>
+        </div>
+        <p class="guide-desc">{{ f.desc }}</p>
+        <p class="guide-meta"><b>推荐去处</b>{{ f.where }}</p>
+    </article>
+    {% endfor %}
+</div>
+
+<script>
+(function () {
+    var cards = document.querySelectorAll('#foodGrid .guide-card');
+    var countEl = document.getElementById('foodCount');
+    var explorer = document.getElementById('foodMapExplorer');
+    explorer.addEventListener('citychange', function (e) {
+        var city = e.detail.city;
+        var shown = 0;
+        Array.prototype.forEach.call(cards, function (card) {
+            var on = (city === 'all' || card.dataset.city === city);
+            card.style.display = on ? '' : 'none';
+            if (on) shown++;
+        });
+        countEl.textContent = city === 'all'
+            ? '当前显示全部 ' + shown + ' 道美食'
+            : '当前显示 ' + city + ' 的 ' + shown + ' 道美食';
+    });
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{"id": "c01", "text": "周末从太原去平遥玩两天，预算1500，想看古镇和吃面食", "expect": {"origin": "太原", "dest": "晋中", "days": 2, "budget": 1500, "prefs": ["古镇"]}}
+{"id": "c02", "text": "下周三去大同，3天，人均2000，喜欢人文，不想爬山", "expect": {"dest": "大同", "days": 3, "budget": 2000, "prefs": ["人文"], "avoid": ["爬山"]}}
+{"id": "c03", "text": "明天去五台山两天，从太原出发，预算1200", "expect": {"origin": "太原", "dest": "忻州", "days": 2, "budget": 1200}}
+{"id": "c04", "text": "从北京去太原，四天三晚，预算3000，带父母，节奏轻松点", "expect": {"origin": "北京", "dest": "太原", "days": 4, "budget": 3000, "pace": "轻松", "companions": ["父母"]}}
+{"id": "c05", "text": "这周六去壶口瀑布，一天来回，预算500", "expect": {"dest": "临汾", "days": 1, "budget": 500}}
+{"id": "c06", "text": "去运城看关帝庙和盐湖，4天，预算2500", "expect": {"dest": "运城", "days": 4, "budget": 2500}}
+{"id": "c07", "text": "和朋友去晋城皇城相府，两天，人均800", "expect": {"dest": "晋城", "days": 2, "budget": 800}}
+{"id": "c08", "text": "下周去长治太行山大峡谷，3天，预算1600，喜欢山水", "expect": {"dest": "长治", "days": 3, "budget": 1600, "prefs": ["山水"]}}
+{"id": "c09", "text": "12月20日去临汾，3天，预算1300", "expect": {"dest": "临汾", "days": 3, "budget": 1300, "start_date": "2026-12-20"}}
+{"id": "c10", "text": "元旦去忻州五台山，三天，预算1800", "expect": {"dest": "忻州", "days": 3, "budget": 1800}}
+{"id": "c11", "text": "周末去介休绵山，2天，预算900", "expect": {"dest": "晋中", "days": 2, "budget": 900}}
+{"id": "c12", "text": "从太原出发去应县木塔，两天，预算一千", "expect": {"origin": "太原", "dest": "朔州", "days": 2, "budget": 1000}}
+{"id": "c13", "text": "去碛口古镇看看，两天，预算800", "expect": {"dest": "吕梁", "days": 2, "budget": 800, "prefs": ["古镇"]}}
+{"id": "c14", "text": "下周末去云冈石窟，2天，人均1200", "expect": {"dest": "大同", "days": 2, "budget": 1200}}
+{"id": "c15", "text": "太原去乔家大院，一天，预算300", "expect": {"origin": "太原", "dest": "晋中", "days": 1, "budget": 300}}
+{"id": "c16", "text": "带娃去大同方特，两天，预算1500", "expect": {"dest": "大同", "days": 2, "budget": 1500}}
+{"id": "c17", "text": "一个人去平遥，三天，预算2000", "expect": {"dest": "晋中", "days": 3, "budget": 2000}}
+{"id": "c18", "text": "11月28日去五台山两天，从太原出发，预算1200", "expect": {"origin": "太原", "dest": "忻州", "days": 2, "budget": 1200}}
+{"id": "c19", "text": "春节去运城，5天，预算4000", "expect": {"dest": "运城", "days": 5, "budget": 4000}}
+{"id": "c20", "text": "去壶口瀑布和洪洞大槐树，3天，预算1600", "expect": {"dest": "临汾", "days": 3, "budget": 1600}}
+{"id": "c21", "text": "从西安去大同，三天两晚，预算2200，喜欢古建", "expect": {"origin": "西安", "dest": "大同", "days": 3, "budget": 2200}}
+{"id": "c22", "text": "去晋中王家大院，两天，预算700", "expect": {"dest": "晋中", "days": 2, "budget": 700}}
+{"id": "c23", "text": "周末想爬山，去忻州芦芽山，2天，预算1000", "expect": {"dest": "忻州", "days": 2, "budget": 1000}}
+{"id": "c24", "text": "去阳泉娘子关，一天，预算400", "expect": {"dest": "阳泉", "days": 1, "budget": 400}}
+{"id": "c25", "text": "去朔州右玉看草原，两天，预算900", "expect": {"dest": "朔州", "days": 2, "budget": 900}}
+{"id": "c26", "text": "去晋城王莽岭，3天，预算1400", "expect": {"dest": "晋城", "days": 3, "budget": 1400}}
+{"id": "c27", "text": "从石家庄去太原，2天，预算1000", "expect": {"origin": "石家庄", "dest": "太原", "days": 2, "budget": 1000}}
+{"id": "c28", "text": "国庆去大同，4天，预算2800，带老人，节奏轻松", "expect": {"dest": "大同", "days": 4, "budget": 2800, "pace": "轻松"}}
+{"id": "c29", "text": "去平遥古城住两晚，预算1800", "expect": {"dest": "晋中", "budget": 1800}}
+{"id": "c30", "text": "下个月去长治，三天，预算1500", "expect": {"dest": "长治", "days": 3, "budget": 1500}}
+{"id": "c31", "text": "去吕梁碛口，两天，预算600，喜欢古镇", "expect": {"dest": "吕梁", "days": 2, "budget": 600, "prefs": ["古镇"]}}
+{"id": "c32", "text": "从太原去壶口瀑布，两天，预算1000", "expect": {"origin": "太原", "dest": "临汾", "days": 2, "budget": 1000}}
+{"id": "c33", "text": "想去山西看古建筑，5天，预算3500", "expect": {"days": 5, "budget": 3500}}
+{"id": "c34", "text": "去五台山，两天，预算1500，不想太累", "expect": {"dest": "忻州", "days": 2, "budget": 1500, "pace": "轻松"}}
+{"id": "c35", "text": "去忻州雁门关，一天，预算350", "expect": {"dest": "忻州", "days": 1, "budget": 350}}
+{"id": "c36", "text": "去运城盐湖，一天，预算300", "expect": {"dest": "运城", "days": 1, "budget": 300}}
+{"id": "c37", "text": "去临汾云丘山，两天，预算900", "expect": {"dest": "临汾", "days": 2, "budget": 900}}
+{"id": "c38", "text": "去大同悬空寺和恒山，两天，预算1100", "expect": {"dest": "大同", "days": 2, "budget": 1100}}
+{"id": "c39", "text": "去晋中介休，三天，预算1300", "expect": {"dest": "晋中", "days": 3, "budget": 1300}}
+{"id": "c40", "text": "从郑州去晋城，两天，预算1200", "expect": {"origin": "郑州", "dest": "晋城", "days": 2, "budget": 1200}}
+{"id": "c41", "text": "去太原晋祠，半天时间，预算200", "expect": {"dest": "太原", "budget": 200}}
+{"id": "c42", "text": "明天去平遥，预算一千五", "expect": {"dest": "晋中", "budget": 1500}}
+{"id": "c43", "text": "去长治八泉峡，3天，预算1900，喜欢山水", "expect": {"dest": "长治", "days": 3, "budget": 1900, "prefs": ["山水"]}}
+{"id": "c44", "text": "去大同古城，两天，预算800，想看石窟", "expect": {"dest": "大同", "days": 2, "budget": 800, "prefs": ["人文"]}}
+{"id": "c45", "text": "这个周末去忻州，两天，预算1200", "expect": {"dest": "忻州", "days": 2, "budget": 1200}}
+{"id": "c46", "text": "去运城永乐宫，两天，预算700", "expect": {"dest": "运城", "days": 2, "budget": 700}}
+{"id": "c47", "text": "从太原去应县，两天，预算950", "expect": {"origin": "太原", "dest": "朔州", "days": 2, "budget": 950}}
+{"id": "c48", "text": "去晋城司徒小镇，一天，预算250", "expect": {"dest": "晋城", "days": 1, "budget": 250}}
+{"id": "c49", "text": "去吕梁北武当山，两天，预算850", "expect": {"dest": "吕梁", "days": 2, "budget": 850}}
+{"id": "c50", "text": "下周去朔州，三天，预算1100，喜欢人文", "expect": {"dest": "朔州", "days": 3, "budget": 1100, "prefs": ["人文"]}}
