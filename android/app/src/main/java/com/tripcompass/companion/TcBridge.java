@@ -42,7 +42,7 @@ public class TcBridge {
     @JavascriptInterface
     public String serverUrl() {
         return activity.getSharedPreferences("tc_settings", Context.MODE_PRIVATE)
-                .getString("server_url", MainActivity.DEFAULT_URL);
+                .getString("server_url", MainActivity.PAGES_ENTRY);
     }
 
     @JavascriptInterface

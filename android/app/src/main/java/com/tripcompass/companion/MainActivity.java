@@ -26,7 +26,12 @@ import android.widget.Toast;
 /** WebView 外壳：承载现有 Web 应用，并暴露 TCBridge 原生能力。 */
 public class MainActivity extends Activity {
 
-    public static final String DEFAULT_URL = "https://1111ca9b.r66.cpolar.top";
+    /**
+     * 默认加载固定入口页，而不是直接写隧道域名。
+     * 隧道地址变了只要改入口页里的 TARGET，APK 不用重新打包。
+     * 入口页 1.6 秒后自动跳到当前隧道；入口页也支持手动填最新地址。
+     */
+    public static final String PAGES_ENTRY = "https://22222qq.github.io/tripcompass/";
 
     private WebView web;
     private ProgressBar progress;
@@ -116,7 +121,7 @@ public class MainActivity extends Activity {
 
     private String serverUrl() {
         return getSharedPreferences("tc_settings", Context.MODE_PRIVATE)
-                .getString("server_url", DEFAULT_URL);
+                .getString("server_url", PAGES_ENTRY);
     }
 
     @Override
