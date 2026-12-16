@@ -11,6 +11,8 @@ data/collab/
 data/user_prefs.json
 data/*.tmp
 data/tunnel_state.txt
+data/supervise.log
+data/supervise.log.1
 
 # ---- Python ----
 __pycache__/
