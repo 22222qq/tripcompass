@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>规划行程 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="active">规划行程</a>
+        <a href="spots.html" class="">景点库</a>
+        <a href="routes.html" class="">线路</a>
+        <a href="food.html" class="">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="planner-head">
+    <h2 class="page-title">🧭 规划一次山西周末行程</h2>
+    <p class="planner-sub">把聊天记录或一句话贴进来，系统会先理解你的需求，再给出三套可比较的方案。
+        <a href="home.html">← 返回首页海报</a></p>
+</div>
+
+<form id="planForm" method="post" action="javascript:void(0)">
+    <section class="composer">
+        <label class="composer-label" for="intentText"><span class="step-no">01</span>你想去哪儿？把原话直接贴进来</label>
+        <textarea id="intentText" rows="3"
+                  placeholder="例如：周末想和朋友去大同看古建，从太原出发，两天，人均800左右，别太累，少排队"></textarea>
+        <div class="sample-row">
+            <span>也可以直接导入：</span>
+            <button type="button" class="sample" id="importChat">导入聊天记录</button>
+            <button type="button" class="sample" id="importGuide">导入收藏的攻略</button>
+            <button type="button" class="sample sample-shot" id="importShot">📷 上传攻略截图</button>
+            <button type="button" class="sample" id="demoBtn">看示例</button>
+            <small class="sample-tip">支持 .txt / .md 文本；截图可直接上传，AI 会读出城市、天数、预算与偏好</small>
+        </div>
+        <input type="file" id="fileChat" accept=".txt,.md,text/plain" hidden>
+        <input type="file" id="fileGuide" accept=".txt,.md,text/plain" hidden>
+        <input type="file" id="fileShot" accept="image/jpeg,image/png,image/webp" hidden>
+        <p class="shot-note" id="shotNote" hidden></p>
+        <div class="composer-actions">
+            <button type="button" class="btn btn-primary" id="parseBtn">理解我的出行意图</button>
+            <button type="button" class="btn btn-ghost" id="manualBtn">手动填写</button>
+        </div>
+        <p class="privacy-note">只做需求解析，不会自动下单、支付或分享你的信息。任何替换、退订和行程分享都需要你确认。</p>
+    </section>
+
+    <section class="intent-panel" id="intentPanel" hidden>
+        <div class="intent-head">
+            <span class="intent-badge">AI 已理解</span>
+            <span class="intent-by" id="intentBy"></span>
+        </div>
+        <div class="intent-grid" id="intentGrid"></div>
+        <div class="intent-evidence" id="intentEvidence"></div>
+        <p class="intent-reason" id="intentReason"></p>
+        <div class="intent-missing" id="intentMissing" hidden></div>
+        <button type="submit" class="btn btn-primary" id="confirmBtn">按这个理解生成方案 →</button>
+        <p class="intent-hint">理解有偏差？展开下方「手动填写」改两笔即可。</p>
+    </section>
+
+    <details class="manual" id="manualBox" >
+        <summary>手动填写 / 修改具体信息</summary>
+        <div class="form-grid">
+            <div class="form-item">
+                <label>出发城市</label>
+                <input type="text" name="origin" id="fOrigin" list="cityList" placeholder="如：太原" value="">
+            </div>
+            <div class="form-item">
+                <label>目的地城市</label>
+                <input type="text" name="dest" id="fDest" list="cityList" placeholder="如：大同 / 晋中 / 忻州" value="">
+            </div>
+            <div class="form-item">
+                <label>出行起始日期</label>
+                <input type="date" name="start_date" id="fDate" value="2026-12-18">
+            </div>
+            <div class="form-item">
+                <label>出行天数（1~7天）</label>
+                <input type="number" name="days" id="fDays" min="1" max="7" value="3">
+            </div>
+            <div class="form-item">
+                <label>总预算（元/人）</label>
+                <input type="number" name="budget" id="fBudget" min="100" step="50" value="2000">
+            </div>
+            <div class="form-item">
+                <label>同行人数（含自己）</label>
+                <input type="number" name="people" id="fPeople" min="1" max="10" value="1">
+                <small class="muted">只影响合计与费用分摊，不改变人均预算口径</small>
+            </div>
+        </div>
+        <div class="pref-item">
+            <label>游玩偏好（可多选，也可交给上面的原话）</label>
+            <div class="pref-row">
+                <label class="checkbox"><input type="checkbox" name="prefs" value="人文"> 🏛 人文历史</label>
+                <label class="checkbox"><input type="checkbox" name="prefs" value="山水"> ⛰ 自然山水</label>
+                <label class="checkbox"><input type="checkbox" name="prefs" value="古镇"> 🏘 古镇古街</label>
+            </div>
+        </div>
+        <div class="form-item">
+            <label>补充说明（可选）</label>
+            <textarea name="nl_requirement" id="fNl" rows="2"
+                      placeholder="例如：带老人小孩，想看古建，行程轻松点，预算再省一些"></textarea>
+            <small class="muted">这段话会由大模型解析为偏好、节奏、避开项与预算调整，再经规则白名单校验后执行。</small>
+        </div>
+        <label class="remember">
+            <input type="checkbox" name="remember" value="1">
+            记住这次偏好，下次自动带上（只存本机，可随时清除）
+        </label>
+        <input type="hidden" name="companions" id="fCompanions">
+    </details>
+
+    
+
+    <datalist id="cityList">
+        <option value="太原"><option value="大同"><option value="朔州"><option value="忻州"><option value="晋中"><option value="阳泉"><option value="吕梁"><option value="长治"><option value="晋城"><option value="临汾"><option value="运城">
+    </datalist>
+</form>
+<form id="clearMemory" method="post" action="javascript:void(0)"></form>
+
+<section class="steps">
+    <article>
+        <span>01</span>
+        <h3>读懂意图</h3>
+        <p>从聊天、收藏或截图文字中抽取城市、日期、天数、预算、同行人与偏好，缺信息会主动问你。</p>
+    </article>
+    <article>
+        <span>02</span>
+        <h3>给出可比方案</h3>
+        <p>经典全览、经济实惠、深度精选三套方案并列，价格、路线与耗时都可横向比较。</p>
+    </article>
+    <article>
+        <span>03</span>
+        <h3>变化时再介入</h3>
+        <p>天气突变、周一闭馆、路程过远才提醒，附影响分析与两个替代选项，由你确认是否替换。</p>
+    </article>
+</section>
+
+<script>
+const F = {
+    origin: document.getElementById('fOrigin'),
+    dest: document.getElementById('fDest'),
+    date: document.getElementById('fDate'),
+    days: document.getElementById('fDays'),
+    budget: document.getElementById('fBudget'),
+    nl: document.getElementById('fNl'),
+    companions: document.getElementById('fCompanions')
+};
+const ta = document.getElementById('intentText');
+const panel = document.getElementById('intentPanel');
+const parseBtn = document.getElementById('parseBtn');
+const prefsBoxes = Array.from(document.querySelectorAll('input[name="prefs"]'));
+
+const DEMO_TEXT = '周末想去大同看古建，从太原出发，两天，人均800左右，朋友四个，别太累，最好少排队';
+const fileChat = document.getElementById('fileChat');
+const fileGuide = document.getElementById('fileGuide');
+
+function pickFile(input) {
+    input.value = '';
+    input.click();
+}
+
+document.getElementById('importChat').addEventListener('click', () => pickFile(fileChat));
+document.getElementById('importGuide').addEventListener('click', () => pickFile(fileGuide));
+
+document.getElementById('demoBtn').addEventListener('click', () => {
+    ta.value = DEMO_TEXT;
+    parseIntent();
+});
+
+function loadText(input) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    f.text().then(txt => {
+        const text = (txt || '').trim();
+        if (text.length < 4) {
+            alert('这个文件里没有可读文字，请换成 .txt / .md 文本，或直接把文字粘贴到输入框。');
+            return;
+        }
+        ta.value = text.slice(-4000);
+        parseIntent();
+    }).catch(() => alert('读取文件失败，请直接把文字粘贴到输入框。'));
+}
+fileChat.addEventListener('change', () => loadText(fileChat));
+fileGuide.addEventListener('change', () => loadText(fileGuide));
+
+// ===== 截图灵感：上传图片 → 视觉模型读图 → 回填表单（不自动生成，交给用户确认）=====
+const fileShot = document.getElementById('fileShot');
+const shotNote = document.getElementById('shotNote');
+document.getElementById('importShot').addEventListener('click', () => pickFile(fileShot));
+fileShot.addEventListener('change', () => handleShot(fileShot));
+
+function shotMsg(text, isError) {
+    shotNote.hidden = false;
+    shotNote.textContent = text;
+    shotNote.classList.toggle('is-error', !!isError);
+}
+
+async function handleShot(input) {
+    const f = input.files && input.files[0];
+    if (!f) return;
+    if (f.size > 4 * 1024 * 1024) {
+        shotMsg('图片超过 4MB，请压缩后再上传。', true);
+        input.value = '';
+        return;
+    }
+    shotMsg('正在读图，大约 5 秒…');
+    const fd = new FormData();
+    fd.append('image', f);
+    try {
+        const resp = await fetch('/api/inspiration', {method: 'POST', body: fd});
+        const data = await resp.json().catch(() => ({ok: false, error: '返回格式异常'}));
+        if (!data.ok) {
+            shotMsg('识别失败：' + (data.error || '未知原因'), true);
+        } else {
+            applyShot(data.intent);
+        }
+    } catch (e) {
+        shotMsg('上传失败，请检查网络后重试。', true);
+    } finally {
+        input.value = '';
+    }
+}
+
+function applyShot(it) {
+    const bits = [];
+    if (it.dest) { F.dest.value = it.dest; bits.push('城市 ' + it.dest); }
+    if (it.days) { F.days.value = it.days; bits.push('天数 ' + it.days); }
+    if (it.budget) { F.budget.value = it.budget; bits.push('人均 ¥' + it.budget); }
+    if (it.prefs && it.prefs.length) {
+        prefsBoxes.forEach(b => { if (it.prefs.indexOf(b.value) >= 0) b.checked = true; });
+        bits.push('偏好 ' + it.prefs.join('、'));
+    }
+    if (it.places && it.places.length) {
+        F.nl.value = '想去：' + it.places.join('、') + (it.note ? '（' + it.note + '）' : '');
+        bits.push('景点 ' + it.places.join('、'));
+    }
+    document.getElementById('manualBox').open = true;
+    if (bits.length) {
+        shotMsg('已从截图读出并填入下方表单：' + bits.join('；') + '。请核对后点「按这个理解生成方案」。');
+    } else {
+        shotMsg('读到了图片，但没有提取到城市/天数/预算，请手动补两笔。', true);
+    }
+}
+
+document.getElementById('manualBtn').addEventListener('click', () => {
+    document.getElementById('manualBox').open = true;
+    F.dest.focus();
+    document.getElementById('manualBox').scrollIntoView({behavior: 'smooth', block: 'center'});
+});
+
+function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => (
+        {'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+}
+
+function renderIntent(it, rawText) {
+    F.origin.value = it.origin || '';
+    F.dest.value = it.dest || '';
+    F.date.value = it.start_date || '2026-12-18';
+    F.days.value = it.days || 3;
+    F.budget.value = it.budget || 2000;
+    F.nl.value = rawText;
+    F.companions.value = (it.companions || []).join(',');
+    prefsBoxes.forEach(b => { b.checked = (it.prefs || []).includes(b.value); });
+
+    const items = [
+        ['目的地', it.dest || '待补充'],
+        ['出发城市', it.origin || '待补充'],
+        ['出发日期', it.start_date || '未识别，按默认日期'],
+        ['天数', (it.days || 3) + ' 天'],
+        ['预算', '¥' + (it.budget || 2000) + '/人'],
+        ['偏好', (it.prefs && it.prefs.length) ? it.prefs.join('、') : '无特别偏好'],
+        ['节奏', it.pace || '适中'],
+        ['同行人', (it.companions && it.companions.length) ? it.companions.join('、') : '未提及']
+    ];
+    if (it.avoid && it.avoid.length) items.push(['希望避开', it.avoid.join('、')]);
+    if (it.must_have && it.must_have.length) items.push(['想安排', it.must_have.join('、')]);
+
+    document.getElementById('intentGrid').innerHTML = items.map(
+        ([k, v]) => `<div class="intent-item"><span>${esc(k)}</span><b>${esc(v)}</b></div>`
+    ).join('');
+
+    const ev = (it.evidence || []).filter(Boolean);
+    document.getElementById('intentEvidence').innerHTML = ev.length
+        ? '<b>原文依据</b>' + ev.map(x => `<q>${esc(x)}</q>`).join('')
+        : '';
+    document.getElementById('intentReason').textContent = it.reason || '';
+    document.getElementById('intentBy').textContent =
+        (it.parsed_by === 'llm' ? '大模型理解' : '规则理解（未配置或调用大模型失败）');
+
+    const missing = it.missing || [];
+    const assumed = it.assumed || [];
+    const box = document.getElementById('intentMissing');
+    if (missing.length || assumed.length) {
+        box.hidden = false;
+        box.innerHTML = [
+            missing.length ? `还需要确认：<b>${esc(missing.join('、'))}</b>。补在下方手动填写里，或直接按当前理解生成。` : '',
+            assumed.length ? `以下为默认值：<b>${esc(assumed.join('、'))}</b>，可在手动填写里修改。` : ''
+        ].filter(Boolean).join('<br>');
+        if (missing.length) document.getElementById('manualBox').open = true;
+    } else {
+        box.hidden = true;
+    }
+    panel.hidden = false;
+    panel.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+async function parseIntent() {
+    const text = ta.value.trim();
+    if (text.length < 4) {
+        ta.focus();
+        ta.style.borderColor = '#c0392b';
+        setTimeout(() => { ta.style.borderColor = ''; }, 1200);
+        return;
+    }
+    parseBtn.disabled = true;
+    parseBtn.textContent = '正在理解…';
+    try {
+        const r = await fetch("/api/intent", {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({text})
+        });
+        const d = await r.json();
+        if (d.ok) {
+            renderIntent(d.intent, text);
+        } else {
+            alert(d.error || '暂时无法理解，请手动填写');
+        }
+    } catch (e) {
+        alert('理解服务暂时不可用，请手动填写下方表单。');
+        document.getElementById('manualBox').open = true;
+    }
+    parseBtn.disabled = false;
+    parseBtn.textContent = '理解我的出行意图';
+}
+
+parseBtn.addEventListener('click', parseIntent);
+
+document.getElementById('planForm').addEventListener('submit', e => {
+    if (!F.origin.value.trim() || !F.dest.value.trim()) {
+        e.preventDefault();
+        document.getElementById('manualBox').open = true;
+        (F.dest.value.trim() ? F.origin : F.dest).focus();
+        alert('请先填写出发城市和目的地城市');
+    }
+});
+</script>
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>

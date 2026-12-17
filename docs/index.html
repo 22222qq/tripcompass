@@ -3,190 +3,242 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>行程罗盘 · 入口</title>
+<title>行程罗盘 · 从一句话到可执行行程的旅行智能体</title>
+<meta name="description" content="行程罗盘：面向移动端的 AI 文旅行程规划智能体。理解群聊与截图灵感、生成可比较的三套方案、出发后主动播报、变化时给出替代并交由用户确认。">
 <style>
   :root {
     --bg: #070c18;
-    --card: rgba(13, 21, 45, .86);
+    --card: rgba(13, 21, 45, .82);
     --line: rgba(122, 166, 255, .22);
     --ink: #eaf0ff;
     --muted: #93a3c4;
     --gold: #ffd166;
     --cyan: #5fe8ff;
+    --green: #5fe8a8;
   }
   * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
   body {
-    margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
-    background: radial-gradient(1200px 600px at 50% -10%, #12224a 0%, var(--bg) 60%, #04070f 100%);
-    color: var(--ink); font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
-    padding: 24px 16px;
+    margin: 0;
+    background: radial-gradient(1100px 560px at 50% -8%, #142652 0%, var(--bg) 58%, #04070f 100%) fixed;
+    color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.7;
   }
-  .card {
-    width: 100%; max-width: 420px; background: var(--card); border: 1px solid var(--line);
-    border-radius: 20px; padding: 30px 26px 24px; text-align: center;
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .45); backdrop-filter: blur(10px);
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { width: 100%; max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header.top {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 18px 0; flex-wrap: wrap;
   }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 18px; color: var(--ink); }
   .mark {
-    width: 52px; height: 52px; margin: 0 auto 16px; border-radius: 14px;
-    border: 1.5px solid rgba(255, 209, 102, .5); position: relative;
+    width: 34px; height: 34px; border-radius: 10px; position: relative; flex: none;
+    border: 1.5px solid rgba(255, 209, 102, .55); background: rgba(255, 209, 102, .08);
   }
-  .mark::before, .mark::after {
-    content: ""; position: absolute; background: var(--gold);
+  .mark::before, .mark::after { content: ""; position: absolute; background: var(--gold); }
+  .mark::before { left: 50%; top: 6px; bottom: 6px; width: 1.5px; transform: translateX(-50%); }
+  .mark::after { top: 50%; left: 6px; right: 6px; height: 1.5px; transform: translateY(-50%); }
+  .nav { display: flex; gap: 18px; font-size: 14px; flex-wrap: wrap; }
+  .nav a { color: var(--muted); }
+  .nav a:hover { color: var(--ink); }
+
+  .hero { padding: 44px 0 30px; text-align: center; }
+  .hero h1 {
+    margin: 0 0 10px; font-size: clamp(30px, 6vw, 46px); letter-spacing: 1px;
+    background: linear-gradient(100deg, #fff 10%, var(--gold) 55%, var(--cyan) 95%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
   }
-  .mark::before { left: 50%; top: 8px; bottom: 8px; width: 1.5px; transform: translateX(-50%); }
-  .mark::after { top: 50%; left: 8px; right: 8px; height: 1.5px; transform: translateY(-50%); }
-  h1 { margin: 0; font-size: 21px; letter-spacing: .5px; }
-  .sub { margin: 6px 0 20px; font-size: 13px; color: var(--muted); }
+  .hero .tag { margin: 0 auto 14px; max-width: 640px; color: #c7d3ee; font-size: 16px; }
+  .hero .sub { margin: 0 auto 24px; max-width: 660px; color: var(--muted); font-size: 14px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 26px; }
+  .badge {
+    font-size: 12.5px; padding: 4px 12px; border-radius: 999px; color: #cfe0ff;
+    border: 1px solid var(--line); background: rgba(122, 166, 255, .08);
+  }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
   .btn {
-    display: block; width: 100%; padding: 13px; border-radius: 12px; text-decoration: none;
-    background: linear-gradient(180deg, #ffd166, #e8b23c); color: #1a1205;
-    font-weight: 700; font-size: 15px; border: none;
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 13px 22px; border-radius: 14px; font-size: 15px; font-weight: 600;
+    border: 1px solid transparent; transition: transform .15s ease, box-shadow .15s ease;
   }
-  .btn:active { transform: translateY(1px); }
-  .status { margin: 14px 0 0; font-size: 12.5px; color: var(--muted); min-height: 18px; }
-  .status.warn { color: #ff9a9c; }
-  .qr { margin: 18px 0 6px; display: none; }
-  .qr img { width: 148px; height: 148px; border-radius: 10px; background: #fff; padding: 6px; }
-  .qr p { margin: 6px 0 0; font-size: 11.5px; color: var(--muted); }
-  .addr { margin: 14px 0 0; font-size: 11.5px; color: var(--muted); word-break: break-all; }
-  .addr code { color: var(--cyan); font-size: 11.5px; }
-  details { margin-top: 18px; text-align: left; border-top: 1px solid var(--line); padding-top: 14px; }
-  summary { cursor: pointer; font-size: 12.5px; color: var(--muted); }
-  .manual { margin-top: 10px; display: flex; gap: 8px; }
-  .manual input {
-    flex: 1; min-width: 0; padding: 9px 10px; border-radius: 9px; font-size: 13px;
-    background: rgba(8, 16, 36, .8); border: 1px solid var(--line); color: var(--ink);
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary {
+    color: #1a1300; background: linear-gradient(135deg, #ffe08a, #ffc247);
+    box-shadow: 0 12px 30px rgba(255, 194, 71, .25);
   }
-  .manual button {
-    padding: 9px 12px; border-radius: 9px; font-size: 13px; cursor: pointer;
-    background: rgba(95, 232, 255, .12); border: 1px solid rgba(95, 232, 255, .4); color: var(--cyan);
+  .btn-ghost { color: var(--ink); border-color: var(--line); background: rgba(13, 21, 45, .7); }
+  .btn-ghost:hover { border-color: rgba(122, 166, 255, .5); }
+  .hint { margin: 16px auto 0; max-width: 640px; font-size: 12.5px; color: #7f8fb0; }
+
+  section { padding: 34px 0; }
+  h2 { font-size: 21px; margin: 0 0 16px; display: flex; align-items: center; gap: 10px; }
+  h2::before { content: ""; width: 4px; height: 20px; border-radius: 2px; background: linear-gradient(var(--gold), var(--cyan)); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 16px;
   }
-  .foot { margin: 18px 0 0; font-size: 11px; color: #6f7d99; line-height: 1.7; }
+  .card h3 { margin: 0 0 6px; font-size: 15.5px; color: var(--gold); }
+  .card p { margin: 0; font-size: 13.5px; color: #b9c6e2; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th, td { padding: 10px 12px; border-bottom: 1px solid rgba(122, 166, 255, .14); text-align: left; vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; white-space: nowrap; }
+  td:first-child { color: #dbe6ff; width: 30%; }
+  .ok { color: var(--green); font-weight: 600; white-space: nowrap; }
+  .table-box { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 6px 14px; overflow-x: auto; }
+
+  .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+  .step .no {
+    display: inline-flex; width: 26px; height: 26px; border-radius: 8px; align-items: center; justify-content: center;
+    background: rgba(255, 209, 102, .14); color: var(--gold); font-weight: 700; font-size: 13px; margin-bottom: 8px;
+  }
+  .step h3 { margin: 0 0 6px; font-size: 15.5px; }
+  .step p { margin: 0 0 10px; font-size: 13.5px; color: #b9c6e2; }
+  pre {
+    margin: 10px 0 0; padding: 12px 14px; border-radius: 12px; overflow-x: auto;
+    background: #081022; border: 1px solid rgba(122, 166, 255, .18);
+    font-size: 12.5px; line-height: 1.65; color: #cfe0ff;
+    font-family: Consolas, "SFMono-Regular", Menlo, monospace;
+  }
+  pre .c { color: #7f8fb0; }
+  footer { padding: 30px 0 44px; color: #7f8fb0; font-size: 12.5px; text-align: center; }
+  footer a { color: #9fb4dd; }
+  @media (max-width: 560px) {
+    .hero { padding-top: 28px; }
+    .btn { width: 100%; }
+  }
 </style>
 </head>
 <body>
-<div class="card">
-  <div class="mark"></div>
-  <h1>行程罗盘</h1>
-  <p class="sub">山西周末短途旅行智能体</p>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#top"><span class="mark"></span>行程罗盘</a>
+    <nav class="nav">
+      <a href="#features">功能</a>
+      <a href="#align">赛题对照</a>
+      <a href="#run">怎么打开</a>
+      <a href="https://github.com/22222qq/tripcompass" target="_blank" rel="noopener">源码仓库</a>
+    </nav>
+  </header>
 
-  <a class="btn" id="go" href="#">立即进入</a>
-  <p class="status" id="status">正在打开最新版本…</p>
+  <main id="top">
+    <section class="hero">
+      <h1>行程罗盘</h1>
+      <p class="tag">从一句话到可执行行程的旅行智能体 —— 把群聊和攻略截图里的灵感，变成三套可比较、可分享、会主动提醒的出行方案。</p>
+      <p class="sub">面向移动终端的 Web 应用（响应式 + PWA）。不接支付、不代下单；行程变更、费用与订单都交由你确认。</p>
+      <div class="badges">
+        <span class="badge">手机浏览器直接可用</span>
+        <span class="badge">无 API Key 自动规则降级</span>
+        <span class="badge">204 项自动化测试</span>
+        <span class="badge">GitHub Actions 持续集成</span>
+        <span class="badge">静态演示 · 无需联网</span>
+      </div>
+      <div class="cta">
+        <a class="btn btn-primary" href="demo/home.html">▶ 打开静态演示（免安装、随时可看）</a>
+        <a class="btn btn-ghost" id="onlineLink" href="#">在线体验（AI 实时生成）</a>
+        <a class="btn btn-ghost" href="https://github.com/22222qq/tripcompass" target="_blank" rel="noopener">查看源码</a>
+      </div>
+      <p class="hint">静态演示为预置样例数据，只读浏览全部功能页；「在线体验」指向演示机的公网隧道，若打不开说明演示机离线，请使用静态演示或按下方方式本地运行。</p>
+    </section>
 
-  <div class="qr" id="qrBox">
-    <img id="qr" alt="手机扫码进入">
-    <p>手机扫码直接打开</p>
-  </div>
+    <section id="features">
+      <h2>核心能力</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>① 从聊天与截图整理灵感</h3>
+          <p>粘贴群聊原文即可识别出发地、目的地、天数、预算与偏好，并把结论回指到原句；上传攻略截图走多模态提取，纯色/无关图片在前置校验就被挡下。</p>
+        </div>
+        <div class="card">
+          <h3>② 三套可比较的方案</h3>
+          <p>每次生成「最省 / 车程最短 / 景点最多」三套方案，票价、时长、覆盖景点数、是否超预算横向对比，可切换查看逐日行程、路线与地图。</p>
+        </div>
+        <div class="card">
+          <h3>③ 变化时分析影响并给替代</h3>
+          <p>天气突变或景点风险会触发变更卡：说明影响了哪一天、哪个景点、多花多少钱，并给出可选替代；是否采纳由你确认，AI 不偷偷改行程。</p>
+        </div>
+        <div class="card">
+          <h3>④ 共享与同行人协商</h3>
+          <p>只读分享链接给同行人；协商页收集每人可出行日期与方案投票，汇总日期交集与领先方案；垫付记账自动算清费用分担。</p>
+        </div>
+        <div class="card">
+          <h3>⑤ 出发后主动播报</h3>
+          <p>每日播报页汇总当天行程、天气与待办，可复制转发；一键导出日历（.ics），每天 07:30 提醒；预约状态可回填，播报跟着更新。</p>
+        </div>
+        <div class="card">
+          <h3>⑥ 订单台账与可解释边界</h3>
+          <p>在别处订好的门票/住宿回来记一笔，出发前核对凭证与未核销项。明确不做票务直连与支付——不造数据，边界写进文档。</p>
+        </div>
+      </div>
+    </section>
 
-  <p class="addr">当前入口：<code id="addr"></code></p>
+    <section id="align">
+      <h2>赛题七项要求对照</h2>
+      <div class="table-box">
+        <table>
+          <thead><tr><th>赛题要求</th><th>本作品实现</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr><td>从聊天 / 收藏 / 截图整理灵感</td><td>群聊原文解析并展示原句证据；攻略截图多模态提取（含图像前置校验）</td><td class="ok">已实现</td></tr>
+            <tr><td>结合成员时间、预算、偏好</td><td>同行人协商页（可出行日期交集、方案投票）+ 预算/偏好/人数设置 + 可选长期偏好记忆</td><td class="ok">已实现</td></tr>
+            <tr><td>生成可比较的方案</td><td>A/B/C 三方案横向对比表：总价、车程、景点数、是否超预算</td><td class="ok">已实现</td></tr>
+            <tr><td>连接地图 / 天气 / 票务 / 日历 / 订单</td><td>地图与路线、天气、日历与每日提醒；票务为「预约待办 + 状态回填」，订单为手工台账（明确不接购票接口）</td><td class="ok">可解释降级</td></tr>
+            <tr><td>转化为可执行、可共享行程</td><td>只读分享链接、逐日路线、出行清单、.ics 导出、费用分担结算</td><td class="ok">已实现</td></tr>
+            <tr><td>变化时分析影响、给替代、同步信息</td><td>变更影响分析与替代方案 + 播报页 / 日历提醒 / 定时播报脚本</td><td class="ok">已实现</td></tr>
+            <tr><td>支付 / 退订 / 共享需明确确认</td><td>不代下单支付；变更与费用均需主人确认；协商页只收集意见、不改行程</td><td class="ok">已实现</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <details id="adv">
-    <summary>打不开？手动填最新地址</summary>
-    <div class="manual">
-      <input id="manual" placeholder="https://xxxx.cpolar.top" autocomplete="off">
-      <button id="save" type="button">用这个</button>
-    </div>
-  </details>
+    <section id="run">
+      <h2>怎么打开这个作品</h2>
+      <div class="steps">
+        <div class="step">
+          <span class="no">A</span>
+          <h3>直接点开静态演示（推荐，0 安装）</h3>
+          <p>预置了一份「太原→大同 2 天」的样例行程，首页、规划页、三方案结果页、播报页、协商页、景点/美食/线路库全部预渲染，点开即看。</p>
+          <pre><span class="c"># 点这里即可</span>
+<a href="demo/home.html">demo/home.html</a></pre>
+        </div>
+        <div class="step">
+          <span class="no">B</span>
+          <h3>本地运行源码（完整可交互）</h3>
+          <p>解压源码包后：Windows 双击 <b>运行作品.bat</b>；或命令行三行。不需要配置任何密钥，规则引擎会自动接管全部流程；想启用大模型与截图识别，再按 <b>.env.example</b> 填 Key。</p>
+          <pre>python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python app.py</pre>
+        </div>
+        <div class="step">
+          <span class="no">C</span>
+          <h3>在线体验（AI 实时生成）</h3>
+          <p>演示机开机时可用，走真实的大模型解析与方案生成。演示机离线或隧道断开时请用 A 或 B，作品不依赖它也能完整查看。</p>
+          <pre><span class="c"># 当前在线地址（自动跟随隧道）</span>
+<a id="onlineLinkText" href="#">打开在线版</a></pre>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  <p class="foot">
-    本页只是入口，应用运行在另一台电脑上。<br>
-    若提示无法访问，说明那台电脑的隧道没开，请联系发起人。
-  </p>
+  <footer>
+    行程罗盘 · 第二十届软件创新大赛参赛作品 ·
+    <a href="https://github.com/22222qq/tripcompass" target="_blank" rel="noopener">GitHub 源码</a> ·
+    <a href="demo/home.html">静态演示</a><br>
+    景点与价格信息来自知识库与公开资料，行程与费用估算仅供参考。
+  </footer>
 </div>
 
 <script>
-/* ============================================================
-   唯一需要修改的地方：
-   每次隧道地址变化后，把下面 TARGET 换成新的 https 地址即可。
-   （在 GitHub 网页上直接编辑这个文件，改完点 Commit 就生效）
-   ============================================================ */
+// 由守护脚本自动改写的在线隧道地址（不要删除这一行）
 const TARGET = "https://3edb0c77.r66.cpolar.top";
-
-const KEY = "tc_entry_url";
-const statusEl = document.getElementById("status");
-const goBtn = document.getElementById("go");
-const addrEl = document.getElementById("addr");
-const qrBox = document.getElementById("qrBox");
-const qrImg = document.getElementById("qr");
-const adv = document.getElementById("adv");
-
-let autoTimer = null;
-
-function resolveUrl() {
-  const saved = (localStorage.getItem(KEY) || "").trim();
-  if (saved && /^https?:\/\//i.test(saved)) return saved;
-  return TARGET.trim();
-}
-
-function normUrl(v) {
-  v = (v || "").trim();
-  if (!v) return "";
-  if (!/^https?:\/\//i.test(v)) v = "https://" + v;
-  return v.replace(/\/+$/, "");
-}
-
-/* 二维码走三家备选：境内网络对境外服务时常超时，
-   任何一个失败就自动换下一个，全挂了就隐藏二维码只留文字地址。 */
-const QR_SOURCES = [
-  u => "https://api.qrserver.com/v1/create-qr-code/?size=160x160&margin=0&data=" + encodeURIComponent(u),
-  u => "https://quickchart.io/qr?size=160&text=" + encodeURIComponent(u),
-  u => "https://api.qrserver.com/v1/create-qr-code/?size=320x320&margin=8&data=" + encodeURIComponent(u)
-];
-let qrUrl = "";
-let qrIdx = 0;
-
-function loadQr(url) {
-  qrUrl = url;
-  qrIdx = 0;
-  tryQr();
-}
-
-function tryQr() {
-  if (qrIdx >= QR_SOURCES.length) { qrBox.style.display = "none"; return; }
-  qrImg.src = QR_SOURCES[qrIdx++](qrUrl);
-}
-
-qrImg.addEventListener("error", tryQr);
-
-function render() {
-  const url = resolveUrl();
-  goBtn.href = url;
-  addrEl.textContent = url;
-  qrBox.style.display = "block";
-  loadQr(url);
-
-  clearTimeout(autoTimer);
-  statusEl.className = "status";
-  statusEl.textContent = "正在打开最新版本…";
-  // 本地预览/调试时加 ?noauto 可阻止自动跳转
-  if (!/noauto/.test(location.search)) {
-    autoTimer = setTimeout(() => { window.location.href = url; }, 1600);
-  } else {
-    statusEl.textContent = "预览模式（?noauto）：点按钮才会跳转。";
-  }
-}
-
-// 用户展开「手动填地址」时，取消自动跳转，否则根本来不及操作
-adv.addEventListener("toggle", () => {
-  if (adv.open) {
-    clearTimeout(autoTimer);
-    statusEl.textContent = "已暂停自动跳转，填好地址后点「用这个」。";
-  }
-});
-
-document.getElementById("save").addEventListener("click", () => {
-  const v = normUrl(document.getElementById("manual").value);
-  if (!v) {
-    statusEl.className = "status warn";
-    statusEl.textContent = "请先填写一个地址，例如 https://abcd.cpolar.top";
-    return;
-  }
-  localStorage.setItem(KEY, v);
-  render();
-  adv.open = false;
-});
-
-render();
+(function () {
+  var url = TARGET + "/";
+  var a = document.getElementById("onlineLink");
+  var b = document.getElementById("onlineLinkText");
+  if (a) a.href = url;
+  if (b) b.href = url;
+})();
 </script>
 </body>
 </html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>山西美食推荐 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="">规划行程</a>
+        <a href="spots.html" class="">景点库</a>
+        <a href="routes.html" class="">线路</a>
+        <a href="food.html" class="active">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="atlas-bg" aria-hidden="true">
+    <span class="atlas-bg-moon"></span>
+    <span class="atlas-bg-cloud c1"></span>
+    <span class="atlas-bg-cloud c2"></span>
+    <span class="atlas-bg-mist m1"></span>
+    <span class="atlas-bg-mist m2"></span>
+    <svg class="atlas-bg-ridge far" viewBox="0 0 1440 460" preserveAspectRatio="none">
+        <path d="M0 460V298c46-28 88-4 134-30s72-72 118-64 74 54 120 46 78-58 124-52 70 44 116 38 82-52 128-44 84 56 130 50 92-44 138-30 86 62 130 56 64-32 102-40v232z"
+              fill="#122a40"/>
+        <path d="M0 460V354c52-18 96 12 148-14s76-46 128-38 82 40 134 34 82-42 134-34 84 40 136 34 86-38 138-30 92 40 144 34 90-34 138-26v148z"
+              fill="#0c1e30"/>
+    </svg>
+    <svg class="atlas-bg-ridge mid" viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <path d="M0 360V250c54 4 96-48 150-40s84 50 138 42 92-56 146-48 88 54 142 46 90-50 144-42 92 52 146 44 94-52 148-44 92 48 146 40 88-34 130-26v136z"
+              fill="#081524"/>
+        <path d="M0 250c54 4 96-48 150-40s84 50 138 42 92-56 146-48 88 54 142 46 90-50 144-42 92 52 146 44 94-52 148-44 92 48 146 40 88-34 130-26"
+              fill="none" stroke="rgba(214,183,122,.16)" stroke-width="1.4"/>
+    </svg>
+    <svg class="atlas-bg-ridge near" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <path d="M0 300V206c54 6 96-44 150-38s84 46 138 40 92-52 146-46 88 50 142 44 90-46 144-40 92 48 146 42 94-48 148-42 92 44 146 38 88-30 130-22v74z"
+              fill="#04080f"/>
+    </svg>
+</div>
+<div class="guide-head">
+    <h2 class="page-title">🍜 山西美食推荐 <small class="muted">覆盖 11 市 · 53 道代表味道</small></h2>
+    <p class="guide-intro">从雁北的莜面羊肉到晋南的羊肉泡与麻花，山西十一个地级市各有各的一口。先点地图上的城市，再找到行程里顺路的那道菜。</p>
+    <a class="btn btn-ghost btn-sm" href="home.html">← 返回首页海报</a>
+</div>
+
+<section class="map-explorer" id="foodMapExplorer" data-map-explorer
+         data-map-id="foodMap" data-theme="food"
+         data-unit="道" data-noun="美食"
+         data-marks='{"\u4e34\u6c7e": ["\u4e38", "\u725b\u8089\u4e38\u5b50\u9762"], "\u5415\u6881": ["\u7897", "\u67f3\u6797\u7897\u56e2"], "\u5927\u540c": ["\u9ea6", "\u767e\u82b1\u70e7\u9ea6"], "\u592a\u539f": ["\u5200", "\u5200\u524a\u9762"], "\u5ffb\u5dde": ["\u6833", "\u839c\u9762\u6832\u6833\u6833"], "\u664b\u4e2d": ["\u725b", "\u5e73\u9065\u725b\u8089"], "\u664b\u57ce": ["\u8150", "\u9ad8\u5e73\u70e7\u8c46\u8150"], "\u6714\u5dde": ["\u7f8a", "\u53f3\u7389\u7f8a\u8089"], "\u8fd0\u57ce": ["\u6ce1", "\u89e3\u5dde\u7f8a\u8089\u6ce1"], "\u957f\u6cbb": ["\u6c64", "\u58f6\u5173\u7f8a\u6c64"], "\u9633\u6cc9": ["\u62bf", "\u6f02\u62bf\u66f2"]}' data-pins='[{"city": "\u5ffb\u5dde", "img": "food-helao.jpg", "name": "\u839c\u9762\u6832\u6833\u6833", "note": "\u7b3c\u5c49\u73b0\u84b8 \u00b7 \u8638\u7f8a\u8089\u6c64", "slot": "l1"}, {"city": "\u592a\u539f", "img": "food-noodle.jpg", "name": "\u5200\u524a\u9762", "note": "\u67f3\u53f6\u9762\u7247 \u00b7 \u756a\u8304\u5364", "slot": "r1"}, {"city": "\u664b\u4e2d", "img": "food-beef.jpg", "name": "\u5e73\u9065\u725b\u8089", "note": "\u8584\u5207\u5982\u7eb8 \u00b7 \u914d\u9648\u918b", "slot": "l2"}, {"city": "\u8fd0\u57ce", "img": "food-paomo.jpg", "name": "\u89e3\u5dde\u7f8a\u8089\u6ce1", "note": "\u6d53\u6c64\u6ce1\u998d \u00b7 \u4e00\u52fa\u8fa3\u6cb9", "slot": "r2"}]'
+         data-pin-base="../static/img/food/">
+    <div class="atlas-top">
+        <span class="atlas-kicker">SHANXI  FLAVORS</span>
+        <div class="atlas-title-row">
+            <svg class="atlas-orn" viewBox="0 0 92 30" fill="none" aria-hidden="true">
+                <path d="M92 15H54" stroke="#c8a768" stroke-opacity=".5"/>
+                <path d="M54 15c-5.5 0-9-3.6-9-8 0-4 3.2-6.6 6.6-6.6 3.3 0 5.6 2.2 5.6 5 0 2.6-2 4.4-4.4 4.4-1.9 0-3.4-1.3-3.4-3.1"
+                      stroke="#c8a768" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="40" cy="15" r="1.6" fill="#d8b87a" fill-opacity=".9"/>
+                <path d="M36 15H25" stroke="#c8a768" stroke-opacity=".42"/>
+                <path d="M21 10.5l4.5 4.5-4.5 4.5L16.5 15 21 10.5z" stroke="#c8a768" stroke-opacity=".55"/>
+            </svg>
+            <h3>山西省美食地图</h3>
+            <svg class="atlas-orn flip" viewBox="0 0 92 30" fill="none" aria-hidden="true">
+                <path d="M92 15H54" stroke="#c8a768" stroke-opacity=".5"/>
+                <path d="M54 15c-5.5 0-9-3.6-9-8 0-4 3.2-6.6 6.6-6.6 3.3 0 5.6 2.2 5.6 5 0 2.6-2 4.4-4.4 4.4-1.9 0-3.4-1.3-3.4-3.1"
+                      stroke="#c8a768" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="40" cy="15" r="1.6" fill="#d8b87a" fill-opacity=".9"/>
+                <path d="M36 15H25" stroke="#c8a768" stroke-opacity=".42"/>
+                <path d="M21 10.5l4.5 4.5-4.5 4.5L16.5 15 21 10.5z" stroke="#c8a768" stroke-opacity=".55"/>
+            </svg>
+        </div>
+        <span class="atlas-sub">一城一味 · 三晋千里</span>
+        <ul class="atlas-legend">
+            <li>面食为骨</li><li>羊肉为魂</li><li>醋香为韵</li>
+        </ul>
+    </div>
+
+    <button class="map-reset active" type="button" data-map-reset>
+        <span>查看全省</span><em>53</em>
+    </button>
+
+    <div class="map-explorer-body">
+        <div class="map-canvas-shell">
+            <svg class="atlas-scene" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0a1c30"/>
+                        <stop offset="52%" stop-color="#061322"/>
+                        <stop offset="100%" stop-color="#030a14"/>
+                    </linearGradient>
+                    <linearGradient id="farGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#356a8c"/>
+                        <stop offset="55%" stop-color="#1c4762"/>
+                        <stop offset="100%" stop-color="#10293d"/>
+                    </linearGradient>
+                    <linearGradient id="midGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1a4763"/>
+                        <stop offset="100%" stop-color="#0a2335"/>
+                    </linearGradient>
+                    <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#123850" stop-opacity="0"/>
+                        <stop offset="42%" stop-color="#123850" stop-opacity=".5"/>
+                        <stop offset="100%" stop-color="#0a1c30" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#96c3d6" stop-opacity="0"/>
+                        <stop offset="46%" stop-color="#96c3d6" stop-opacity=".10"/>
+                        <stop offset="100%" stop-color="#96c3d6" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f6e8c4" stop-opacity=".22"/>
+                        <stop offset="45%" stop-color="#e6d3a4" stop-opacity=".08"/>
+                        <stop offset="100%" stop-color="#e6d3a4" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#f0d9a8" stop-opacity=".05"/>
+                        <stop offset="55%" stop-color="#f0d9a8" stop-opacity=".38"/>
+                        <stop offset="100%" stop-color="#f0d9a8" stop-opacity=".05"/>
+                    </linearGradient>
+                    <filter id="softBlur"><feGaussianBlur stdDeviation="3.2"/></filter>
+                    <filter id="ridgeBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
+                </defs>
+                <rect width="900" height="520" fill="url(#skyGrad)"/>
+                <circle cx="744" cy="92" r="168" fill="url(#moonGrad)"/>
+                <circle cx="744" cy="92" r="26" fill="#f7ecd2" opacity=".82"/>
+                <circle cx="744" cy="92" r="34" fill="url(#moonGrad)" opacity=".7"/>
+                <g fill="#ffe9c0">
+                    <circle cx="118" cy="66" r="1.6" opacity=".5"/>
+                    <circle cx="196" cy="128" r="1.1" opacity=".3"/>
+                    <circle cx="262" cy="58" r="1.3" opacity=".42"/>
+                    <circle cx="330" cy="112" r="1" opacity=".26"/>
+                    <circle cx="398" cy="52" r="1.7" opacity=".5"/>
+                    <circle cx="452" cy="146" r="1.1" opacity=".28"/>
+                    <circle cx="520" cy="70" r="1.4" opacity=".4"/>
+                    <circle cx="578" cy="128" r="1" opacity=".24"/>
+                    <circle cx="646" cy="48" r="1.5" opacity=".45"/>
+                    <circle cx="700" cy="176" r="1" opacity=".25"/>
+                    <circle cx="836" cy="66" r="1.3" opacity=".38"/>
+                    <circle cx="872" cy="150" r="1" opacity=".24"/>
+                    <circle cx="64" cy="180" r="1" opacity=".22"/>
+                    <circle cx="300" cy="200" r="1.1" opacity=".22"/>
+                </g>
+                <path d="M-40 328.6 L-3.5 269.1 L2.5 264 L8.5 269.1 L27.1 331.9 L65.1 234 L71.1 228.9 L77.1 234 L172.7 333.4 L235.3 236.3 L241.3 231.2 L247.3 236.3 L296.3 315.2 L371.7 274.8 L377.7 269.7 L383.7 274.8 L427.4 330.1 L486.2 260.4 L492.2 255.3 L498.2 260.4 L547.9 337.5 L577.7 231.9 L583.7 226.8 L589.7 231.9 L620 316.3 L658.4 277.1 L664.4 272 L670.4 277.1 L688.3 328 L712.5 270.6 L718.5 265.5 L724.5 270.6 L751.2 325.4 L782.2 199.8 L788.2 194.7 L794.2 199.8 L853.9 302.8 L882.8 294.7 L888.8 289.6 L894.8 294.7 L960 334.1 L940 338 L940 560 L-40 560 Z"
+                      fill="url(#farGrad)" opacity=".72" stroke="rgba(216,186,126,.18)" stroke-width="1.1" filter="url(#ridgeBlur)"/>
+                <rect x="0" y="200" width="900" height="260" fill="url(#hazeGrad)"/>
+                <path d="M-40 410.2 L6.4 354.9 L12.4 349.8 L18.4 354.9 L38.8 403.8 L134.2 360.6 L140.2 355.5 L146.2 360.6 L242.3 409.7 L277.9 309.2 L283.9 304.1 L289.9 309.2 L317.4 386.5 L355.3 348 L361.3 342.9 L367.3 348 L430.9 396.2 L465.3 320.5 L471.3 315.4 L477.3 320.5 L554.9 385.1 L594 292.5 L600 287.4 L606 292.5 L683 407.6 L697.4 315.2 L703.4 310.1 L709.4 315.2 L742.7 404.8 L780.4 281.6 L786.4 276.5 L792.4 281.6 L842.6 384.1 L891.7 317.4 L897.7 312.3 L903.7 317.4 L938.7 390.3 L960.9 365.6 L966.9 360.5 L972.9 365.6 L1007.9 396.2 L940 412 L940 560 L-40 560 Z"
+                      fill="url(#midGrad)" stroke="rgba(216,186,126,.12)" stroke-width="1" filter="url(#ridgeBlur)"/>
+                <rect x="0" y="330" width="900" height="190" fill="url(#mistGrad)"/>
+                <path d="M138 476c92 30 214 28 322 8s214-56 300-118"
+                      fill="none" stroke="url(#arcGrad)" stroke-width="2.4" filter="url(#softBlur)"/>
+                <path d="M-40 471.5 L23.6 426.4 L29.6 421.3 L35.6 426.4 L57.9 460.2 L98.4 371.6 L104.4 366.5 L110.4 371.6 L139.7 465.2 L195.4 400.1 L201.4 395 L207.4 400.1 L273.5 448.8 L303.6 443.6 L309.6 438.5 L315.6 443.6 L325.7 467.9 L369.2 418.2 L375.2 413.1 L381.2 418.2 L431.7 468 L476.6 432.5 L482.6 427.4 L488.6 432.5 L508.4 471.6 L543 439 L549 433.9 L555 439 L628 461.4 L652.1 422.1 L658.1 417 L664.1 422.1 L698.9 471.6 L746.4 396.3 L752.4 391.2 L758.4 396.3 L788.7 451.6 L817.3 423.8 L823.3 418.7 L829.3 423.8 L855.8 464.3 L922.3 414.4 L928.3 409.3 L934.3 414.4 L1001.7 470.8 L940 472 L940 560 L-40 560 Z"
+                      fill="#0a1d2e" filter="url(#ridgeBlur)"/>
+                <path d="M-40 515.1 L19.8 500.4 L25.8 495.3 L31.8 500.4 L138 509.8 L296.1 491.8 L302.1 486.7 L308.1 491.8 L384.8 506.7 L422.5 490.5 L428.5 485.4 L434.5 490.5 L506.7 515.9 L528.3 501.1 L534.3 496 L540.3 501.1 L573.1 511.1 L679.5 475 L685.5 469.9 L691.5 475 L789.9 506.4 L809.7 473.4 L815.7 468.3 L821.7 473.4 L842.1 505.3 L894.5 488 L900.5 482.9 L906.5 488 L942.2 506 L940 516 L940 560 L-40 560 Z"
+                      fill="#040a13" filter="url(#ridgeBlur)"/>
+                <circle cx="252" cy="446" r="3" fill="#ffedc9" opacity=".55" filter="url(#softBlur)"/>
+                <circle cx="612" cy="472" r="2.6" fill="#ffedc9" opacity=".45" filter="url(#softBlur)"/>
+                <circle cx="806" cy="404" r="2.2" fill="#ffedc9" opacity=".4" filter="url(#softBlur)"/>
+            </svg>
+            <span class="atlas-halo" aria-hidden="true"></span>
+            <span class="map-wash" aria-hidden="true"></span>
+            <svg class="atlas-birds" viewBox="0 0 74 26" fill="none" aria-hidden="true">
+                <path d="M4 14c4-5 8-5 12 0M18 10c4-5 8-5 12 0M48 17c3.5-4 7-4 10.5 0"
+                      stroke="#d8c49a" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+
+            
+            <svg class="theme-orn orn-food" viewBox="0 0 300 210" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="steamG" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#f0a768" stop-opacity=".38"/>
+                        <stop offset="55%" stop-color="#f0a768" stop-opacity=".13"/>
+                        <stop offset="100%" stop-color="#f0a768" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path d="M58 206c-20-30 16-42-4-72-16-26 14-38 2-64" stroke="url(#steamG)"
+                      stroke-width="10" stroke-linecap="round"/>
+                <path d="M138 206c-24-34 18-48-4-80-18-30 16-44 2-72" stroke="url(#steamG)"
+                      stroke-width="8" stroke-linecap="round"/>
+                <path d="M214 206c-14-22 12-32-2-54-10-16 6-24 0-38" stroke="url(#steamG)"
+                      stroke-width="6" stroke-linecap="round"/>
+                <path d="M18 196c42-14 90-14 132 0" stroke="#f3c08a" stroke-opacity=".16" stroke-width="2"/>
+            </svg>
+
+            <svg class="theme-orn orn-product" viewBox="0 0 120 260" fill="none" aria-hidden="true">
+                <rect x="22" y="20" width="76" height="212" rx="10"
+                      stroke="#e2bd7e" stroke-opacity=".34" stroke-width="1.2"/>
+                <path d="M22 44h76M22 208h76" stroke="#e2bd7e" stroke-opacity=".22" stroke-width="1"/>
+                <text x="60" y="112" text-anchor="middle" fill="#e8c88c" fill-opacity=".42"
+                      font-family="'Noto Serif SC', 'Songti SC', serif" font-size="38" letter-spacing="2">晋</text>
+                <text x="60" y="168" text-anchor="middle" fill="#e8c88c" fill-opacity=".42"
+                      font-family="'Noto Serif SC', 'Songti SC', serif" font-size="38" letter-spacing="2">物</text>
+            </svg>
+
+            <svg class="theme-orn orn-spot" viewBox="0 0 220 240" aria-hidden="true">
+                <g fill="#030811" fill-opacity=".62" stroke="#8fc3c4" stroke-opacity=".16" stroke-width="1">
+                    <path d="M110 16 L86 54 H134 Z"/>
+                    <rect x="92" y="54" width="36" height="20"/>
+                    <path d="M110 46 L76 90 H144 Z"/>
+                    <rect x="84" y="90" width="52" height="22"/>
+                    <path d="M110 82 L68 128 H152 Z"/>
+                    <rect x="76" y="128" width="68" height="24"/>
+                    <path d="M110 118 L58 168 H162 Z"/>
+                    <rect x="66" y="168" width="88" height="26"/>
+                    <path d="M110 156 L48 210 H172 Z"/>
+                    <rect x="54" y="210" width="112" height="26"/>
+                </g>
+            </svg>
+
+            <div class="map-canvas" id="foodMap" role="img" aria-label="可点击的山西省十一市美食地图"></div>
+            <svg class="map-links" data-map-links aria-hidden="true"></svg>
+            <div class="map-pins" data-map-pins aria-label="代表美食"></div>
+            <span class="map-wm">FLAVOR</span>
+            <span class="atlas-seal" aria-hidden="true">山西</span>
+            <span class="map-compass" aria-hidden="true">北<i>↑</i></span>
+            <p class="map-status" data-map-status>正在展开山西美食地图…</p>
+        </div>
+        <aside class="map-city-panel">
+            <div class="map-current">
+                <span>当前导览</span>
+                <h4 data-current-city>山西全省</h4>
+                <p data-current-count>共 53 道美食</p>
+                <b class="map-current-mark" data-current-mark hidden></b>
+            </div>
+            <div class="map-city-list" aria-label="按城市查看">
+                
+                <button type="button" data-map-city="太原" data-count="6">
+                    <span>太原</span><em>6</em>
+                </button>
+                
+                <button type="button" data-map-city="大同" data-count="6">
+                    <span>大同</span><em>6</em>
+                </button>
+                
+                <button type="button" data-map-city="朔州" data-count="4">
+                    <span>朔州</span><em>4</em>
+                </button>
+                
+                <button type="button" data-map-city="忻州" data-count="6">
+                    <span>忻州</span><em>6</em>
+                </button>
+                
+                <button type="button" data-map-city="晋中" data-count="5">
+                    <span>晋中</span><em>5</em>
+                </button>
+                
+                <button type="button" data-map-city="阳泉" data-count="4">
+                    <span>阳泉</span><em>4</em>
+                </button>
+                
+                <button type="button" data-map-city="吕梁" data-count="4">
+                    <span>吕梁</span><em>4</em>
+                </button>
+                
+                <button type="button" data-map-city="长治" data-count="5">
+                    <span>长治</span><em>5</em>
+                </button>
+                
+                <button type="button" data-map-city="晋城" data-count="5">
+                    <span>晋城</span><em>5</em>
+                </button>
+                
+                <button type="button" data-map-city="临汾" data-count="4">
+                    <span>临汾</span><em>4</em>
+                </button>
+                
+                <button type="button" data-map-city="运城" data-count="4">
+                    <span>运城</span><em>4</em>
+                </button>
+                
+            </div>
+            <p class="map-panel-tip">点城市看当地味道 · 图钉为四道代表作。也可从列表选择，下方内容会同步更新。</p>
+        </aside>
+    </div>
+</section>
+<script src="../static/js/echarts.min.js"></script>
+<script src="../static/js/shanxi-guide-map.js?v=9"></script>
+
+<p class="filter-count" id="foodCount">当前显示全部 53 道美食</p>
+
+<div class="guide-grid" id="foodGrid">
+    
+    <article class="guide-card" data-city="太原">
+        <div class="guide-top">
+            <h3>刀削面</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-desc">面团托在手上，用弧形刀片削入沸水，中厚边薄、形似柳叶，浇番茄鸡蛋卤或肉臊子，是山西面食的门面。</p>
+        <p class="guide-meta"><b>推荐去处</b>太原、大同街巷面馆</p>
+    </article>
+    
+    <article class="guide-card" data-city="太原">
+        <div class="guide-top">
+            <h3>太原头脑</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-desc">傅山为母亲调养所配的药膳汤，羊肉、山药、莲藕与黄芪黄酒同煨，清晨配帽盒与腌韭菜。</p>
+        <p class="guide-meta"><b>推荐去处</b>太原清和元</p>
+    </article>
+    
+    <article class="guide-card" data-city="太原">
+        <div class="guide-top">
+            <h3>过油肉</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-desc">里脊肉片滑油后与木耳、蒜薹、冬笋同炒，起锅前烹醋，酸香突出，是山西菜的代表。</p>
+        <p class="guide-meta"><b>推荐去处</b>太原老字号晋菜馆</p>
+    </article>
+    
+    <article class="guide-card" data-city="太原">
+        <div class="guide-top">
+            <h3>羊杂割</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-desc">羊骨熬汤，下羊心、肝、肚、肺等杂碎，撒香菜、淋辣椒油，配烧饼一起下肚。</p>
+        <p class="guide-meta"><b>推荐去处</b>太原鼓楼羊杂割、大同老店</p>
+    </article>
+    
+    <article class="guide-card" data-city="太原">
+        <div class="guide-top">
+            <h3>老鼠窟元宵</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-desc">江米面滚制，馅心用青红丝、桂花与糖，煮后软糯流心，是太原人正月十五的老味道。</p>
+        <p class="guide-meta"><b>推荐去处</b>太原钟楼街老鼠窟</p>
+    </article>
+    
+    <article class="guide-card" data-city="太原">
+        <div class="guide-top">
+            <h3>认一力羊肉蒸饺</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-desc">清真老字号，羊肉馅调花椒水打上劲，皮薄馅大、一咬出汤，蘸醋更香。</p>
+        <p class="guide-meta"><b>推荐去处</b>太原认一力饭庄</p>
+    </article>
+    
+    <article class="guide-card" data-city="大同">
+        <div class="guide-top">
+            <h3>大同百花烧麦</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-desc">皮薄如纸、收口似花，一笼九种馅，曾是明清大同府的宴客点心。</p>
+        <p class="guide-meta"><b>推荐去处</b>大同凤临阁</p>
+    </article>
+    
+    <article class="guide-card" data-city="大同">
+        <div class="guide-top">
+            <h3>浑源凉粉</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-desc">土豆淀粉熬制凝成粉坨，切条后浇醋与辣油，配豆腐干、酥蚕豆，夏季消暑。</p>
+        <p class="guide-meta"><b>推荐去处</b>大同浑源县城</p>
+    </article>
+    
+    <article class="guide-card" data-city="大同">
+        <div class="guide-top">
+            <h3>大同羊杂</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-desc">羊骨老汤打底，羊杂切细下锅，汤色乳白、辣油红亮，配油饼最实在。</p>
+        <p class="guide-meta"><b>推荐去处</b>大同街头老店</p>
+    </article>
+    
+    <article class="guide-card" data-city="大同">
+        <div class="guide-top">
+            <h3>广灵豆腐干</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-desc">豆浆点卤后压成干坯，再用花椒盐水卤煮，筋道咸香，可凉拌也可下酒。</p>
+        <p class="guide-meta"><b>推荐去处</b>大同广灵县</p>
+    </article>
+    
+    <article class="guide-card" data-city="大同">
+        <div class="guide-top">
+            <h3>大同黄糕</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-desc">黍子面蒸成金黄糕体，切块蘸羊肉汤或炒着吃，黏糯顶饱，是雁北家常主食。</p>
+        <p class="guide-meta"><b>推荐去处</b>大同、朔州农家菜馆</p>
+    </article>
+    
+    <article class="guide-card" data-city="大同">
+        <div class="guide-top">
+            <h3>大同铜火锅</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-desc">铜锅炭火，一层酸菜一层丸子一层烧肉码得满满当当，越煮越入味。</p>
+        <p class="guide-meta"><b>推荐去处</b>大同老字号火锅店</p>
+    </article>
+    
+    <article class="guide-card" data-city="朔州">
+        <div class="guide-top">
+            <h3>右玉炖羊肉</h3>
+            <span class="tag tag-type">朔州</span>
+        </div>
+        <p class="guide-desc">右玉羊肉膻味轻，带骨下锅清炖，只放葱姜与盐，汤清肉烂，冬天最暖。</p>
+        <p class="guide-meta"><b>推荐去处</b>朔州右玉县</p>
+    </article>
+    
+    <article class="guide-card" data-city="朔州">
+        <div class="guide-top">
+            <h3>应县凉粉</h3>
+            <span class="tag tag-type">朔州</span>
+        </div>
+        <p class="guide-desc">土豆淀粉打芡凝粉，擦成细条，浇蒜醋、辣椒油与芥末，滑溜爽口。</p>
+        <p class="guide-meta"><b>推荐去处</b>朔州应县</p>
+    </article>
+    
+    <article class="guide-card" data-city="朔州">
+        <div class="guide-top">
+            <h3>朔州油糕</h3>
+            <span class="tag tag-type">朔州</span>
+        </div>
+        <p class="guide-desc">黍米面烫熟包豆沙或糖馅，下油锅炸至金黄起泡，外脆内软，过年必备。</p>
+        <p class="guide-meta"><b>推荐去处</b>朔州、大同街市</p>
+    </article>
+    
+    <article class="guide-card" data-city="朔州">
+        <div class="guide-top">
+            <h3>怀仁糖干炉</h3>
+            <span class="tag tag-type">朔州</span>
+        </div>
+        <p class="guide-desc">面坯包糖馅烤制，炉壁烘出的壳酥脆，内里甜软，是怀仁的老式点心。</p>
+        <p class="guide-meta"><b>推荐去处</b>朔州怀仁</p>
+    </article>
+    
+    <article class="guide-card" data-city="忻州">
+        <div class="guide-top">
+            <h3>莜面栲栳栳</h3>
+            <span class="tag tag-type">忻州</span>
+        </div>
+        <p class="guide-desc">莜麦面推成薄片再卷成筒状，竖立蒸熟，蘸羊肉蘑菇汤或酸辣汁，是晋北待客的主食。</p>
+        <p class="guide-meta"><b>推荐去处</b>忻州、大同、朔州农家菜馆</p>
+    </article>
+    
+    <article class="guide-card" data-city="忻州">
+        <div class="guide-top">
+            <h3>定襄蒸肉</h3>
+            <span class="tag tag-type">忻州</span>
+        </div>
+        <p class="guide-desc">猪肉切条拌粉面与调料，装碗上笼久蒸，肉香混着面香，切片即食。</p>
+        <p class="guide-meta"><b>推荐去处</b>忻州定襄</p>
+    </article>
+    
+    <article class="guide-card" data-city="忻州">
+        <div class="guide-top">
+            <h3>原平锅魁</h3>
+            <span class="tag tag-type">忻州</span>
+        </div>
+        <p class="guide-desc">面饼包糖或肉馅，先烙后烤，外壳焦脆、层次分明，耐放好带。</p>
+        <p class="guide-meta"><b>推荐去处</b>忻州原平</p>
+    </article>
+    
+    <article class="guide-card" data-city="忻州">
+        <div class="guide-top">
+            <h3>忻州瓦酥</h3>
+            <span class="tag tag-type">忻州</span>
+        </div>
+        <p class="guide-desc">形似瓦片，面坯油炸后挂糖浆，酥脆掉渣、甜而不腻，配茶正好。</p>
+        <p class="guide-meta"><b>推荐去处</b>忻州老字号糕点铺</p>
+    </article>
+    
+    <article class="guide-card" data-city="忻州">
+        <div class="guide-top">
+            <h3>河曲酸粥</h3>
+            <span class="tag tag-type">忻州</span>
+        </div>
+        <p class="guide-desc">小米发酵后熬煮，微酸开胃，配腌菜与油糕，是晋西北的早食。</p>
+        <p class="guide-meta"><b>推荐去处</b>忻州河曲</p>
+    </article>
+    
+    <article class="guide-card" data-city="忻州">
+        <div class="guide-top">
+            <h3>五台山素斋</h3>
+            <span class="tag tag-type">忻州</span>
+        </div>
+        <p class="guide-desc">以台蘑、豆腐、山野菜入菜，不用荤腥却鲜味足，寺院与山脚餐馆都能吃到。</p>
+        <p class="guide-meta"><b>推荐去处</b>忻州五台山</p>
+    </article>
+    
+    <article class="guide-card" data-city="阳泉">
+        <div class="guide-top">
+            <h3>漂抿曲</h3>
+            <span class="tag tag-type">阳泉</span>
+        </div>
+        <p class="guide-desc">豆面与白面调糊，用抿床压入锅中成细条，浇酸菜卤或羊肉卤，滑溜筋道。</p>
+        <p class="guide-meta"><b>推荐去处</b>阳泉平定、盂县</p>
+    </article>
+    
+    <article class="guide-card" data-city="阳泉">
+        <div class="guide-top">
+            <h3>平定过油肉</h3>
+            <span class="tag tag-type">阳泉</span>
+        </div>
+        <p class="guide-desc">平定做法讲究肉片薄、火候急，配木耳蒜薹快炒，出锅前淋醋，酸香下饭。</p>
+        <p class="guide-meta"><b>推荐去处</b>阳泉平定</p>
+    </article>
+    
+    <article class="guide-card" data-city="阳泉">
+        <div class="guide-top">
+            <h3>糊嘟</h3>
+            <span class="tag tag-type">阳泉</span>
+        </div>
+        <p class="guide-desc">玉米面加水搅成稠糊，边煮边搅至熟，配酸菜或小菜，是太行山里的家常饭。</p>
+        <p class="guide-meta"><b>推荐去处</b>阳泉农家</p>
+    </article>
+    
+    <article class="guide-card" data-city="阳泉">
+        <div class="guide-top">
+            <h3>平定黄瓜干</h3>
+            <span class="tag tag-type">阳泉</span>
+        </div>
+        <p class="guide-desc">黄瓜剖条晾晒后腌渍，脆韧咸鲜，凉拌或炒肉都合适，是当地待客小菜。</p>
+        <p class="guide-meta"><b>推荐去处</b>阳泉平定</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋中">
+        <div class="guide-top">
+            <h3>平遥牛肉</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-desc">选黄牛肉经腌、煮、焖多道工序，色泽红润、肉质紧实，明清时即为贡品。</p>
+        <p class="guide-meta"><b>推荐去处</b>平遥古城内老字号</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋中">
+        <div class="guide-top">
+            <h3>太谷饼</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-desc">面饼烤制，表皮酥脆、内里绵软，久放不坏，曾是晋商远行随身带的干粮。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋中太谷</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋中">
+        <div class="guide-top">
+            <h3>平遥碗脱</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-desc">荞面调糊蒸成薄片，晾凉切条，浇蒜醋辣油，筋道爽口，古城街边随处可见。</p>
+        <p class="guide-meta"><b>推荐去处</b>平遥古城</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋中">
+        <div class="guide-top">
+            <h3>榆次灌肠</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-desc">荞面灌入肠衣蒸熟，切片后浇卤汁与辣油，面香浓、口感弹。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋中榆次</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋中">
+        <div class="guide-top">
+            <h3>介休蘸片子</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-desc">面团擀薄切片，煮熟后蘸西红柿鸡蛋卤或肉卤，简单却最见面食功底。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋中介休</p>
+    </article>
+    
+    <article class="guide-card" data-city="吕梁">
+        <div class="guide-top">
+            <h3>柳林碗团</h3>
+            <span class="tag tag-type">吕梁</span>
+        </div>
+        <p class="guide-desc">荞麦面糊蒸成薄片，卷起切条，浇蒜醋辣油，口感筋道，柳林碗团最有名。</p>
+        <p class="guide-meta"><b>推荐去处</b>吕梁柳林</p>
+    </article>
+    
+    <article class="guide-card" data-city="吕梁">
+        <div class="guide-top">
+            <h3>孝义火烧</h3>
+            <span class="tag tag-type">吕梁</span>
+        </div>
+        <p class="guide-desc">面坯包馅擀圆，先烙后烤，外皮酥脆、内馅咸香，配羊汤是标准吃法。</p>
+        <p class="guide-meta"><b>推荐去处</b>吕梁孝义</p>
+    </article>
+    
+    <article class="guide-card" data-city="吕梁">
+        <div class="guide-top">
+            <h3>岚县莜面</h3>
+            <span class="tag tag-type">吕梁</span>
+        </div>
+        <p class="guide-desc">莜面搓成鱼鱼或窝窝，蒸熟后蘸羊肉汤，粗粮细作，是吕梁山区的日常主食。</p>
+        <p class="guide-meta"><b>推荐去处</b>吕梁岚县</p>
+    </article>
+    
+    <article class="guide-card" data-city="吕梁">
+        <div class="guide-top">
+            <h3>临县大烩菜</h3>
+            <span class="tag tag-type">吕梁</span>
+        </div>
+        <p class="guide-desc">土豆、粉条、豆腐、白菜与肉片一锅烩，汤浓味厚，配黄米油糕最地道。</p>
+        <p class="guide-meta"><b>推荐去处</b>吕梁临县</p>
+    </article>
+    
+    <article class="guide-card" data-city="长治">
+        <div class="guide-top">
+            <h3>壶关羊汤</h3>
+            <span class="tag tag-type">长治</span>
+        </div>
+        <p class="guide-desc">太行山羊骨与羊肉长时间熬煮，汤色乳白，配烧饼或饼丝，冬天最暖。</p>
+        <p class="guide-meta"><b>推荐去处</b>长治壶关</p>
+    </article>
+    
+    <article class="guide-card" data-city="长治">
+        <div class="guide-top">
+            <h3>潞城甩饼</h3>
+            <span class="tag tag-type">长治</span>
+        </div>
+        <p class="guide-desc">面团在案上甩成薄饼，烙至起花，卷驴肉或大葱吃，饼薄如纸、筋道耐嚼。</p>
+        <p class="guide-meta"><b>推荐去处</b>长治潞城</p>
+    </article>
+    
+    <article class="guide-card" data-city="长治">
+        <div class="guide-top">
+            <h3>长子炒饼</h3>
+            <span class="tag tag-type">长治</span>
+        </div>
+        <p class="guide-desc">烙饼切丝与豆芽、粉条、肉丝同炒，饼丝吸汁不烂，是上党人家的家常味。</p>
+        <p class="guide-meta"><b>推荐去处</b>长治长子</p>
+    </article>
+    
+    <article class="guide-card" data-city="长治">
+        <div class="guide-top">
+            <h3>上党腊驴肉</h3>
+            <span class="tag tag-type">长治</span>
+        </div>
+        <p class="guide-desc">驴肉以老汤卤煮后风干，切片色红味浓，夹火烧或下酒都合适。</p>
+        <p class="guide-meta"><b>推荐去处</b>长治上党区</p>
+    </article>
+    
+    <article class="guide-card" data-city="长治">
+        <div class="guide-top">
+            <h3>沁州黄小米粥</h3>
+            <span class="tag tag-type">长治</span>
+        </div>
+        <p class="guide-desc">沁县黄小米熬出的粥米油厚、入口回甘，清代曾为贡米，早餐来一碗最舒服。</p>
+        <p class="guide-meta"><b>推荐去处</b>长治沁县</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋城">
+        <div class="guide-top">
+            <h3>高平烧豆腐</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-desc">豆腐切块烤至外皮焦黄，浇蒜汁辣酱，相传与长平之战的白起有关。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋城高平</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋城">
+        <div class="guide-top">
+            <h3>阳城烧肝</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-desc">猪肝裹面糊油炸后浇汁，外酥里嫩、肝香浓郁，是阳城宴席的招牌。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋城阳城</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋城">
+        <div class="guide-top">
+            <h3>阳城肉罐肉</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-desc">猪肉切块装陶罐，加调料慢火焖至酥烂，开罐香气扑鼻，配米饭极下饭。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋城阳城</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋城">
+        <div class="guide-top">
+            <h3>巴公烧大葱</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-desc">泽州巴公镇的大葱葱白长、辣味轻，整段烧制后甜香软糯，是当地名菜。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋城泽州巴公</p>
+    </article>
+    
+    <article class="guide-card" data-city="晋城">
+        <div class="guide-top">
+            <h3>李圪抓</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-desc">荞面或白面糊摊在鏊上，打入鸡蛋、撒韭菜卷起，外焦里嫩，是晋城的街头早餐。</p>
+        <p class="guide-meta"><b>推荐去处</b>晋城城区</p>
+    </article>
+    
+    <article class="guide-card" data-city="临汾">
+        <div class="guide-top">
+            <h3>牛肉丸子面</h3>
+            <span class="tag tag-type">临汾</span>
+        </div>
+        <p class="guide-desc">牛肉汤打底，下碱水面、牛肉片与炸丸子，辣油一浇，是临汾人从小吃到大的味道。</p>
+        <p class="guide-meta"><b>推荐去处</b>临汾城区老店</p>
+    </article>
+    
+    <article class="guide-card" data-city="临汾">
+        <div class="guide-top">
+            <h3>霍州年馍</h3>
+            <span class="tag tag-type">临汾</span>
+        </div>
+        <p class="guide-desc">面团捏成花鸟鱼兔等造型上笼蒸，既是年节主食也是面塑手艺。</p>
+        <p class="guide-meta"><b>推荐去处</b>临汾霍州</p>
+    </article>
+    
+    <article class="guide-card" data-city="临汾">
+        <div class="guide-top">
+            <h3>曲沃羊汤</h3>
+            <span class="tag tag-type">临汾</span>
+        </div>
+        <p class="guide-desc">羊骨羊肉同熬，汤白味厚，配饼丝或麻花，晋南冬日的暖身早饭。</p>
+        <p class="guide-meta"><b>推荐去处</b>临汾曲沃</p>
+    </article>
+    
+    <article class="guide-card" data-city="临汾">
+        <div class="guide-top">
+            <h3>隰县玉露香梨</h3>
+            <span class="tag tag-type">临汾</span>
+        </div>
+        <p class="guide-desc">皮薄核小、汁多脆甜，秋季上市，饭后切一盘最清爽。</p>
+        <p class="guide-meta"><b>推荐去处</b>临汾隰县</p>
+    </article>
+    
+    <article class="guide-card" data-city="运城">
+        <div class="guide-top">
+            <h3>闻喜煮饼</h3>
+            <span class="tag tag-type">运城</span>
+        </div>
+        <p class="guide-desc">面饼油炸后裹糖浆、滚芝麻，外酥内软，甜而不腻，已有三百多年历史。</p>
+        <p class="guide-meta"><b>推荐去处</b>运城闻喜</p>
+    </article>
+    
+    <article class="guide-card" data-city="运城">
+        <div class="guide-top">
+            <h3>解州羊肉泡</h3>
+            <span class="tag tag-type">运城</span>
+        </div>
+        <p class="guide-desc">羊肉汤配掰碎的饦饦馍，煮至馍软汤浓，就着糖蒜吃，是关公故里的早饭。</p>
+        <p class="guide-meta"><b>推荐去处</b>运城解州</p>
+    </article>
+    
+    <article class="guide-card" data-city="运城">
+        <div class="guide-top">
+            <h3>稷山麻花</h3>
+            <span class="tag tag-type">运城</span>
+        </div>
+        <p class="guide-desc">面团搓条盘绕成型，油炸至金黄，酥脆咸香，可当零食也可泡汤。</p>
+        <p class="guide-meta"><b>推荐去处</b>运城稷山</p>
+    </article>
+    
+    <article class="guide-card" data-city="运城">
+        <div class="guide-top">
+            <h3>芮城麻片</h3>
+            <span class="tag tag-type">运城</span>
+        </div>
+        <p class="guide-desc">薄如纸的芝麻糖片，入口即化、甜香酥脆，是晋南老式茶点。</p>
+        <p class="guide-meta"><b>推荐去处</b>运城芮城</p>
+    </article>
+    
+</div>
+
+<script>
+(function () {
+    var cards = document.querySelectorAll('#foodGrid .guide-card');
+    var countEl = document.getElementById('foodCount');
+    var explorer = document.getElementById('foodMapExplorer');
+    explorer.addEventListener('citychange', function (e) {
+        var city = e.detail.city;
+        var shown = 0;
+        Array.prototype.forEach.call(cards, function (card) {
+            var on = (city === 'all' || card.dataset.city === city);
+            card.style.display = on ? '' : 'none';
+            if (on) shown++;
+        });
+        countEl.textContent = city === 'all'
+            ? '当前显示全部 ' + shown + ' 道美食'
+            : '当前显示 ' + city + ' 的 ' + shown + ' 道美食';
+    });
+})();
+</script>
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>

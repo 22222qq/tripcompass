@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>出发播报 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<style>
+  .brief-wrap { max-width: 620px; margin: 4px auto 30px; }
+  .brief-head { margin-bottom: 14px; }
+  .brief-head h2 { font-size: 22px; line-height: 1.4; }
+  .brief-head .sub { color: var(--muted, #718096); font-size: 13px; margin-top: 6px; line-height: 1.7; }
+  .brief-card {
+    background: var(--panel, #fff); border: 1px solid var(--line, #e3ddd0);
+    border-radius: 16px; padding: 18px; margin-bottom: 14px;
+  }
+  .brief-card h3 { font-size: 13px; letter-spacing: .08em; color: var(--cyan, #0891b2); margin-bottom: 10px; }
+  .brief-spots { display: flex; flex-direction: column; gap: 10px; }
+  .brief-spot { display: flex; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.6; }
+  .brief-spot .idx { flex: 0 0 auto; width: 22px; height: 22px; border-radius: 50%;
+    background: rgba(8,145,178,.16); color: var(--cyan, #0891b2); font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; }
+  .brief-weather { font-size: 17px; line-height: 1.6; }
+  .brief-alert { border-left: 3px solid #c9a227; padding: 8px 0 8px 12px; margin-bottom: 12px; font-size: 14px; line-height: 1.7; }
+  .brief-alert b { display: block; margin-bottom: 2px; }
+  .brief-alert .opt { color: var(--muted, #718096); font-size: 13px; }
+  .brief-text {
+    white-space: pre-wrap; font-size: 13px; line-height: 1.9;
+    background: rgba(122,166,255,.06); border: 1px solid var(--line, #e3ddd0);
+    border-radius: 10px; padding: 12px; font-family: var(--font-mono, monospace);
+    color: var(--ink-2, #4a5568);
+  }
+  .brief-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .brief-actions .btn { flex: 1 1 46%; }
+  .brief-note { font-size: 12px; color: var(--muted, #718096); line-height: 1.8; margin-top: 10px; }
+  .phase-badge { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px;
+    background: rgba(8,145,178,.16); color: var(--cyan, #0891b2); margin-bottom: 8px; }
+</style>
+
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="">规划行程</a>
+        <a href="spots.html" class="">景点库</a>
+        <a href="routes.html" class="">线路</a>
+        <a href="food.html" class="">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="brief-wrap">
+  <div class="brief-head">
+    <span class="phase-badge">
+      当日播报
+      
+    </span>
+    <h2>太原 → 大同 · 12月17日 周四</h2>
+    <p class="sub">方案A 经典全览 · 2天 · 执行预算 ¥1500/人</p>
+  </div>
+
+  
+
+  
+  <div class="brief-card">
+    <h3>今天安排</h3>
+    <div class="brief-spots">
+      
+      <div class="brief-spot"><span class="idx">1</span><span>华严寺</span></div>
+      
+      <div class="brief-spot"><span class="idx">2</span><span>云冈石窟</span></div>
+      
+    </div>
+  </div>
+  
+
+  
+  <div class="brief-card">
+    <h3>天气</h3>
+    <p class="brief-weather">☁ 阴
+      <span style="font-size:14px;color:var(--muted,#718096)">-15~-7℃</span></p>
+  </div>
+  
+
+  
+  <div class="brief-card">
+    <h3>需要你确认的提醒</h3>
+    
+    <div class="brief-alert">
+      <b>部分景点当前不是最佳游览季</b>
+      不影响出行，但可据此调整期待或换点
+      
+    </div>
+    
+    <p class="brief-note">提醒只做告知，不会改动你的行程。要换景点，回完整行程页确认后才会生效。</p>
+  </div>
+  
+
+  <div class="brief-card">
+    <h3>直接转发给同行人</h3>
+    <div class="brief-text" id="briefText">【行程罗盘·当日播报】第 1 天 · 12月17日 周四
+目的地：大同（方案A 经典全览）
+今天安排：华严寺（约3.0小时） → 云冈石窟（约3.5小时）
+天气：☁ 阴 -15~-7℃
+提醒：部分景点当前不是最佳游览季；不影响出行，但可据此调整期待或换点
+今日门票参考：¥170</div>
+    <div class="brief-actions">
+      <button class="btn" type="button" id="copyBrief">复制播报</button>
+      <a class="btn" href="files/brief-reminder.ics">每日提醒加进日历</a>
+      <a class="btn" href="share.html">查看完整行程</a>
+      <button class="btn tc-only" type="button" id="pushNotify">推送到手机通知</button>
+      <button class="btn tc-only" type="button" id="sysCalendar">写入系统日历</button>
+      <button class="btn tc-only" type="button" id="sysShare">系统分享给同行人</button>
+    </div>
+    <p class="brief-note">加进日历后，行程期间每天早上 7:30 会收到一条播报，不需要你主动打开网页。下面三个按钮只在 Android App 内出现。</p>
+  </div>
+  
+</div>
+
+<script>
+(function () {
+    var btn = document.getElementById('copyBrief');
+    var box = document.getElementById('briefText');
+    if (!btn || !box) return;
+    btn.addEventListener('click', function () {
+        var text = box.textContent;
+        function done() { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制播报'; }, 1600); }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(done).catch(fallback);
+        } else { fallback(); }
+        function fallback() {
+            var ta = document.createElement('textarea');
+            ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '请长按文字复制'; }
+            document.body.removeChild(ta);
+        }
+    });
+
+    function flashText(el, okText) {
+        if (!el) return;
+        var old = el.getAttribute('data-label') || el.textContent;
+        el.setAttribute('data-label', old);
+        el.textContent = okText;
+        setTimeout(function () { el.textContent = old; }, 1800);
+    }
+    if (window.TC && TC.available()) {
+        var pushBtn = document.getElementById('pushNotify');
+        var calBtn = document.getElementById('sysCalendar');
+        var shareBtn = document.getElementById('sysShare');
+        if (pushBtn) {
+            pushBtn.addEventListener('click', function () {
+                var ok = TC.notify('行程罗盘 · 当日播报', box.textContent);
+                flashText(pushBtn, ok ? '已推送到手机' : '推送失败');
+            });
+        }
+        if (calBtn) {
+            calBtn.addEventListener('click', function () {
+                var now = new Date();
+                var start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 7, 30, 0).getTime();
+                TC.calendar('行程罗盘 · 当日播报', '大同',
+                            start, start + 30 * 60 * 1000, box.textContent);
+            });
+        }
+        if (shareBtn) {
+            shareBtn.addEventListener('click', function () {
+                TC.share(box.textContent);
+            });
+        }
+    }
+})();
+</script>
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>

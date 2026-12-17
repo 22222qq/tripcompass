@@ -1,0 +1,21 @@
+{
+  "name": "行程罗盘 · 山西旅行智能体",
+  "short_name": "行程罗盘",
+  "description": "从一句话到可执行行程：理解需求、生成可比较方案、出发后主动播报并支持变更确认。",
+  "lang": "zh-CN",
+  "start_url": "/planner",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1526",
+  "theme_color": "#0b1526",
+  "icons": [
+    { "src": "/static/img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/static/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/static/img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "规划行程", "url": "/planner" },
+    { "name": "景点库", "url": "/spots" }
+  ]
+}

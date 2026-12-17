@@ -20,7 +20,10 @@
 """
 import os
 import re
+import sys
+import threading
 import uuid
+import webbrowser
 from datetime import date, datetime, timedelta
 from functools import wraps
 from urllib.parse import quote
@@ -732,10 +735,14 @@ if __name__ == "__main__":
     print(f"  本机访问:   http://127.0.0.1:{config.PORT}")
     print(f"  局域网访问: http://<本机IP>:{config.PORT}（手机连同一WiFi）")
     print(f"  数据库: {'已配置密码,MySQL优先' if config.DB_ENABLED else '未配置密码,使用本地CSV离线库'}")
-    print(f"  大模型: {config.LLM_MODEL if config.LLM_API_KEY else '未配置Key,全部规则降级'}")
+    print(f"  大模型: {config.LLM_MODEL if config.LLM_API_KEY else '未配置Key,全部规则降级（功能仍完整可用）'}")
     print(f"  高德Key: {'已配置' if config.AMAP_KEY else '未配置,使用内置坐标缓存'}")
     print(f"  接口限流: {'已开启' if config.RATE_LIMIT_ENABLED else '已关闭(TC_RATE_LIMIT=0)'}")
-    print("=" * 60)
+    print("  关闭本窗口即停止服务" if "--open" in sys.argv else "  按 Ctrl+C 停止服务")
+    print("=" * 60, flush=True)
+    if "--open" in sys.argv:
+        url = f"http://127.0.0.1:{config.PORT}/"
+        threading.Timer(1.5, lambda: webbrowser.open(url)).start()
     try:
         from waitress import serve
         serve(app, host=config.HOST, port=config.PORT, threads=8)

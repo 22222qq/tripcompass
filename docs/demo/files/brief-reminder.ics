@@ -1,0 +1,33 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//TravelCompass//Brief//CN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:行程罗盘 · 大同 每日播报
+BEGIN:VEVENT
+UID:demotrip2026sample000000000001-brief-20261217@travel-compass
+DTSTAMP:20261217T140546Z
+DTSTART:20261217T073000
+DTEND:20261217T075000
+SUMMARY:【行程罗盘·当日播报】第 1 天 · 12月17日 周四
+DESCRIPTION:【行程罗盘·当日播报】第 1 天 · 12月17日 周四\n目的地：大同（方案A 经典全览）\n今天安排：华严寺（约3.0小时） → 云冈石窟（约3.5小时）\n天气：☁ 阴 -15~-7℃\n提醒：部分景点当前不是最佳游览季；不影响出行，但可据此调整期待或换点\n今日门票参考：¥170
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT5M
+DESCRIPTION:【行程罗盘·当日播报】第 1 天 · 12月17日 周四
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:demotrip2026sample000000000001-brief-20261218@travel-compass
+DTSTAMP:20261217T140546Z
+DTSTART:20261218T073000
+DTEND:20261218T075000
+SUMMARY:【行程罗盘·当日播报】第 2 天 · 12月18日 周五
+DESCRIPTION:【行程罗盘·当日播报】第 2 天 · 12月18日 周五\n目的地：大同（方案A 经典全览）\n今天安排：善化寺（约2.0小时） → 九龙壁（约1.0小时） → 大同古城墙（约3.0小时）\n天气：☁ 阴 -17~-8℃\n提醒：部分景点当前不是最佳游览季；不影响出行，但可据此调整期待或换点\n今日门票参考：¥60
+BEGIN:VALARM
+ACTION:DISPLAY
+TRIGGER:-PT5M
+DESCRIPTION:【行程罗盘·当日播报】第 2 天 · 12月18日 周五
+END:VALARM
+END:VEVENT
+END:VCALENDAR

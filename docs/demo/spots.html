@@ -1,0 +1,3215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>景点知识库 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="">规划行程</a>
+        <a href="spots.html" class="active">景点库</a>
+        <a href="routes.html" class="">线路</a>
+        <a href="food.html" class="">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="atlas-bg" aria-hidden="true">
+    <span class="atlas-bg-moon"></span>
+    <span class="atlas-bg-cloud c1"></span>
+    <span class="atlas-bg-cloud c2"></span>
+    <span class="atlas-bg-mist m1"></span>
+    <span class="atlas-bg-mist m2"></span>
+    <svg class="atlas-bg-ridge far" viewBox="0 0 1440 460" preserveAspectRatio="none">
+        <path d="M0 460V298c46-28 88-4 134-30s72-72 118-64 74 54 120 46 78-58 124-52 70 44 116 38 82-52 128-44 84 56 130 50 92-44 138-30 86 62 130 56 64-32 102-40v232z"
+              fill="#122a40"/>
+        <path d="M0 460V354c52-18 96 12 148-14s76-46 128-38 82 40 134 34 82-42 134-34 84 40 136 34 86-38 138-30 92 40 144 34 90-34 138-26v148z"
+              fill="#0c1e30"/>
+    </svg>
+    <svg class="atlas-bg-ridge mid" viewBox="0 0 1440 360" preserveAspectRatio="none">
+        <path d="M0 360V250c54 4 96-48 150-40s84 50 138 42 92-56 146-48 88 54 142 46 90-50 144-42 92 52 146 44 94-52 148-44 92 48 146 40 88-34 130-26v136z"
+              fill="#081524"/>
+        <path d="M0 250c54 4 96-48 150-40s84 50 138 42 92-56 146-48 88 54 142 46 90-50 144-42 92 52 146 44 94-52 148-44 92 48 146 40 88-34 130-26"
+              fill="none" stroke="rgba(214,183,122,.16)" stroke-width="1.4"/>
+    </svg>
+    <svg class="atlas-bg-ridge near" viewBox="0 0 1440 300" preserveAspectRatio="none">
+        <path d="M0 300V206c54 6 96-44 150-38s84 46 138 40 92-52 146-46 88 50 142 44 90-46 144-40 92 48 146 42 94-48 148-42 92 44 146 38 88-30 130-22v74z"
+              fill="#04080f"/>
+    </svg>
+</div>
+<h2 class="page-title">📚 景点知识库 <small class="muted">山西周末短途 · 11 市 · 共 165 条 · 按景区评分从高到低（价格均为参考价）</small></h2>
+
+
+<section class="map-explorer" id="spotMapExplorer" data-map-explorer
+         data-map-id="spotMap" data-theme="spot"
+         data-unit="处" data-noun="景观"
+         data-marks='{"\u4e34\u6c7e": ["\u7011", "\u58f6\u53e3\u7011\u5e03"], "\u5415\u6881": ["\u789b", "\u789b\u53e3\u53e4\u9547"], "\u5927\u540c": ["\u7a9f", "\u4e91\u5188\u77f3\u7a9f"], "\u592a\u539f": ["\u7960", "\u664b\u7960"], "\u5ffb\u5dde": ["\u53f0", "\u4e94\u53f0\u5c71"], "\u664b\u4e2d": ["\u9065", "\u5e73\u9065\u53e4\u57ce"], "\u664b\u57ce": ["\u5e9c", "\u7687\u57ce\u76f8\u5e9c"], "\u6714\u5dde": ["\u5854", "\u5e94\u53bf\u6728\u5854"], "\u8fd0\u57ce": ["\u5e1d", "\u89e3\u5dde\u5173\u5e1d\u5e99"], "\u957f\u6cbb": ["\u5ce1", "\u592a\u884c\u5927\u5ce1\u8c37"], "\u9633\u6cc9": ["\u5173", "\u5a18\u5b50\u5173"]}' data-pins='[{"city": "\u5ffb\u5dde", "img": "spot-wutai.jpg", "name": "\u4e94\u53f0\u5c71", "note": "\u53f0\u6000\u9547 \u00b7 \u6e05\u51c9\u5723\u5883", "slot": "l1"}, {"city": "\u4e34\u6c7e", "img": "spot-hukou.jpg", "name": "\u58f6\u53e3\u7011\u5e03", "note": "\u5409\u53bf \u00b7 \u9ec4\u6cb3\u6012\u543c", "slot": "l2"}, {"city": "\u5927\u540c", "img": "spot-yungang.jpg", "name": "\u4e91\u5188\u77f3\u7a9f", "note": "\u6b66\u5468\u5c71 \u00b7 \u5317\u9b4f\u9020\u50cf", "slot": "r1"}, {"city": "\u664b\u4e2d", "img": "spot-pingyao.jpg", "name": "\u5e73\u9065\u53e4\u57ce", "note": "\u53e4\u57ce\u5899 \u00b7 \u660e\u6e05\u8857\u5df7", "slot": "r2"}]'
+         data-pin-base="../static/img/spot/">
+    <div class="atlas-top">
+        <span class="atlas-kicker">SHANXI  LANDSCAPE</span>
+        <div class="atlas-title-row">
+            <svg class="atlas-orn" viewBox="0 0 92 30" fill="none" aria-hidden="true">
+                <path d="M92 15H54" stroke="#c8a768" stroke-opacity=".5"/>
+                <path d="M54 15c-5.5 0-9-3.6-9-8 0-4 3.2-6.6 6.6-6.6 3.3 0 5.6 2.2 5.6 5 0 2.6-2 4.4-4.4 4.4-1.9 0-3.4-1.3-3.4-3.1"
+                      stroke="#c8a768" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="40" cy="15" r="1.6" fill="#d8b87a" fill-opacity=".9"/>
+                <path d="M36 15H25" stroke="#c8a768" stroke-opacity=".42"/>
+                <path d="M21 10.5l4.5 4.5-4.5 4.5L16.5 15 21 10.5z" stroke="#c8a768" stroke-opacity=".55"/>
+            </svg>
+            <h3>山西省景观地图</h3>
+            <svg class="atlas-orn flip" viewBox="0 0 92 30" fill="none" aria-hidden="true">
+                <path d="M92 15H54" stroke="#c8a768" stroke-opacity=".5"/>
+                <path d="M54 15c-5.5 0-9-3.6-9-8 0-4 3.2-6.6 6.6-6.6 3.3 0 5.6 2.2 5.6 5 0 2.6-2 4.4-4.4 4.4-1.9 0-3.4-1.3-3.4-3.1"
+                      stroke="#c8a768" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
+                <circle cx="40" cy="15" r="1.6" fill="#d8b87a" fill-opacity=".9"/>
+                <path d="M36 15H25" stroke="#c8a768" stroke-opacity=".42"/>
+                <path d="M21 10.5l4.5 4.5-4.5 4.5L16.5 15 21 10.5z" stroke="#c8a768" stroke-opacity=".55"/>
+            </svg>
+        </div>
+        <span class="atlas-sub">一城一景 · 表里山河</span>
+        <ul class="atlas-legend">
+            <li>石窟古建</li><li>黄河奔涌</li><li>圣山梵音</li>
+        </ul>
+    </div>
+
+    <button class="map-reset active" type="button" data-map-reset>
+        <span>查看全省</span><em>165</em>
+    </button>
+
+    <div class="map-explorer-body">
+        <div class="map-canvas-shell">
+            <svg class="atlas-scene" viewBox="0 0 900 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <defs>
+                    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#0a1c30"/>
+                        <stop offset="52%" stop-color="#061322"/>
+                        <stop offset="100%" stop-color="#030a14"/>
+                    </linearGradient>
+                    <linearGradient id="farGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#356a8c"/>
+                        <stop offset="55%" stop-color="#1c4762"/>
+                        <stop offset="100%" stop-color="#10293d"/>
+                    </linearGradient>
+                    <linearGradient id="midGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#1a4763"/>
+                        <stop offset="100%" stop-color="#0a2335"/>
+                    </linearGradient>
+                    <linearGradient id="hazeGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#123850" stop-opacity="0"/>
+                        <stop offset="42%" stop-color="#123850" stop-opacity=".5"/>
+                        <stop offset="100%" stop-color="#0a1c30" stop-opacity="0"/>
+                    </linearGradient>
+                    <linearGradient id="mistGrad" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#96c3d6" stop-opacity="0"/>
+                        <stop offset="46%" stop-color="#96c3d6" stop-opacity=".10"/>
+                        <stop offset="100%" stop-color="#96c3d6" stop-opacity="0"/>
+                    </linearGradient>
+                    <radialGradient id="moonGrad" cx="50%" cy="50%" r="50%">
+                        <stop offset="0%" stop-color="#f6e8c4" stop-opacity=".22"/>
+                        <stop offset="45%" stop-color="#e6d3a4" stop-opacity=".08"/>
+                        <stop offset="100%" stop-color="#e6d3a4" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="arcGrad" x1="0" y1="1" x2="1" y2="0">
+                        <stop offset="0%" stop-color="#f0d9a8" stop-opacity=".05"/>
+                        <stop offset="55%" stop-color="#f0d9a8" stop-opacity=".38"/>
+                        <stop offset="100%" stop-color="#f0d9a8" stop-opacity=".05"/>
+                    </linearGradient>
+                    <filter id="softBlur"><feGaussianBlur stdDeviation="3.2"/></filter>
+                    <filter id="ridgeBlur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.5"/></filter>
+                </defs>
+                <rect width="900" height="520" fill="url(#skyGrad)"/>
+                <circle cx="744" cy="92" r="168" fill="url(#moonGrad)"/>
+                <circle cx="744" cy="92" r="26" fill="#f7ecd2" opacity=".82"/>
+                <circle cx="744" cy="92" r="34" fill="url(#moonGrad)" opacity=".7"/>
+                <g fill="#ffe9c0">
+                    <circle cx="118" cy="66" r="1.6" opacity=".5"/>
+                    <circle cx="196" cy="128" r="1.1" opacity=".3"/>
+                    <circle cx="262" cy="58" r="1.3" opacity=".42"/>
+                    <circle cx="330" cy="112" r="1" opacity=".26"/>
+                    <circle cx="398" cy="52" r="1.7" opacity=".5"/>
+                    <circle cx="452" cy="146" r="1.1" opacity=".28"/>
+                    <circle cx="520" cy="70" r="1.4" opacity=".4"/>
+                    <circle cx="578" cy="128" r="1" opacity=".24"/>
+                    <circle cx="646" cy="48" r="1.5" opacity=".45"/>
+                    <circle cx="700" cy="176" r="1" opacity=".25"/>
+                    <circle cx="836" cy="66" r="1.3" opacity=".38"/>
+                    <circle cx="872" cy="150" r="1" opacity=".24"/>
+                    <circle cx="64" cy="180" r="1" opacity=".22"/>
+                    <circle cx="300" cy="200" r="1.1" opacity=".22"/>
+                </g>
+                <path d="M-40 328.6 L-3.5 269.1 L2.5 264 L8.5 269.1 L27.1 331.9 L65.1 234 L71.1 228.9 L77.1 234 L172.7 333.4 L235.3 236.3 L241.3 231.2 L247.3 236.3 L296.3 315.2 L371.7 274.8 L377.7 269.7 L383.7 274.8 L427.4 330.1 L486.2 260.4 L492.2 255.3 L498.2 260.4 L547.9 337.5 L577.7 231.9 L583.7 226.8 L589.7 231.9 L620 316.3 L658.4 277.1 L664.4 272 L670.4 277.1 L688.3 328 L712.5 270.6 L718.5 265.5 L724.5 270.6 L751.2 325.4 L782.2 199.8 L788.2 194.7 L794.2 199.8 L853.9 302.8 L882.8 294.7 L888.8 289.6 L894.8 294.7 L960 334.1 L940 338 L940 560 L-40 560 Z"
+                      fill="url(#farGrad)" opacity=".72" stroke="rgba(216,186,126,.18)" stroke-width="1.1" filter="url(#ridgeBlur)"/>
+                <rect x="0" y="200" width="900" height="260" fill="url(#hazeGrad)"/>
+                <path d="M-40 410.2 L6.4 354.9 L12.4 349.8 L18.4 354.9 L38.8 403.8 L134.2 360.6 L140.2 355.5 L146.2 360.6 L242.3 409.7 L277.9 309.2 L283.9 304.1 L289.9 309.2 L317.4 386.5 L355.3 348 L361.3 342.9 L367.3 348 L430.9 396.2 L465.3 320.5 L471.3 315.4 L477.3 320.5 L554.9 385.1 L594 292.5 L600 287.4 L606 292.5 L683 407.6 L697.4 315.2 L703.4 310.1 L709.4 315.2 L742.7 404.8 L780.4 281.6 L786.4 276.5 L792.4 281.6 L842.6 384.1 L891.7 317.4 L897.7 312.3 L903.7 317.4 L938.7 390.3 L960.9 365.6 L966.9 360.5 L972.9 365.6 L1007.9 396.2 L940 412 L940 560 L-40 560 Z"
+                      fill="url(#midGrad)" stroke="rgba(216,186,126,.12)" stroke-width="1" filter="url(#ridgeBlur)"/>
+                <rect x="0" y="330" width="900" height="190" fill="url(#mistGrad)"/>
+                <path d="M138 476c92 30 214 28 322 8s214-56 300-118"
+                      fill="none" stroke="url(#arcGrad)" stroke-width="2.4" filter="url(#softBlur)"/>
+                <path d="M-40 471.5 L23.6 426.4 L29.6 421.3 L35.6 426.4 L57.9 460.2 L98.4 371.6 L104.4 366.5 L110.4 371.6 L139.7 465.2 L195.4 400.1 L201.4 395 L207.4 400.1 L273.5 448.8 L303.6 443.6 L309.6 438.5 L315.6 443.6 L325.7 467.9 L369.2 418.2 L375.2 413.1 L381.2 418.2 L431.7 468 L476.6 432.5 L482.6 427.4 L488.6 432.5 L508.4 471.6 L543 439 L549 433.9 L555 439 L628 461.4 L652.1 422.1 L658.1 417 L664.1 422.1 L698.9 471.6 L746.4 396.3 L752.4 391.2 L758.4 396.3 L788.7 451.6 L817.3 423.8 L823.3 418.7 L829.3 423.8 L855.8 464.3 L922.3 414.4 L928.3 409.3 L934.3 414.4 L1001.7 470.8 L940 472 L940 560 L-40 560 Z"
+                      fill="#0a1d2e" filter="url(#ridgeBlur)"/>
+                <path d="M-40 515.1 L19.8 500.4 L25.8 495.3 L31.8 500.4 L138 509.8 L296.1 491.8 L302.1 486.7 L308.1 491.8 L384.8 506.7 L422.5 490.5 L428.5 485.4 L434.5 490.5 L506.7 515.9 L528.3 501.1 L534.3 496 L540.3 501.1 L573.1 511.1 L679.5 475 L685.5 469.9 L691.5 475 L789.9 506.4 L809.7 473.4 L815.7 468.3 L821.7 473.4 L842.1 505.3 L894.5 488 L900.5 482.9 L906.5 488 L942.2 506 L940 516 L940 560 L-40 560 Z"
+                      fill="#040a13" filter="url(#ridgeBlur)"/>
+                <circle cx="252" cy="446" r="3" fill="#ffedc9" opacity=".55" filter="url(#softBlur)"/>
+                <circle cx="612" cy="472" r="2.6" fill="#ffedc9" opacity=".45" filter="url(#softBlur)"/>
+                <circle cx="806" cy="404" r="2.2" fill="#ffedc9" opacity=".4" filter="url(#softBlur)"/>
+            </svg>
+            <span class="atlas-halo" aria-hidden="true"></span>
+            <span class="map-wash" aria-hidden="true"></span>
+            <svg class="atlas-birds" viewBox="0 0 74 26" fill="none" aria-hidden="true">
+                <path d="M4 14c4-5 8-5 12 0M18 10c4-5 8-5 12 0M48 17c3.5-4 7-4 10.5 0"
+                      stroke="#d8c49a" stroke-opacity=".8" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+
+            
+            <svg class="theme-orn orn-food" viewBox="0 0 300 210" fill="none" aria-hidden="true">
+                <defs>
+                    <linearGradient id="steamG" x1="0" y1="1" x2="0" y2="0">
+                        <stop offset="0%" stop-color="#f0a768" stop-opacity=".38"/>
+                        <stop offset="55%" stop-color="#f0a768" stop-opacity=".13"/>
+                        <stop offset="100%" stop-color="#f0a768" stop-opacity="0"/>
+                    </linearGradient>
+                </defs>
+                <path d="M58 206c-20-30 16-42-4-72-16-26 14-38 2-64" stroke="url(#steamG)"
+                      stroke-width="10" stroke-linecap="round"/>
+                <path d="M138 206c-24-34 18-48-4-80-18-30 16-44 2-72" stroke="url(#steamG)"
+                      stroke-width="8" stroke-linecap="round"/>
+                <path d="M214 206c-14-22 12-32-2-54-10-16 6-24 0-38" stroke="url(#steamG)"
+                      stroke-width="6" stroke-linecap="round"/>
+                <path d="M18 196c42-14 90-14 132 0" stroke="#f3c08a" stroke-opacity=".16" stroke-width="2"/>
+            </svg>
+
+            <svg class="theme-orn orn-product" viewBox="0 0 120 260" fill="none" aria-hidden="true">
+                <rect x="22" y="20" width="76" height="212" rx="10"
+                      stroke="#e2bd7e" stroke-opacity=".34" stroke-width="1.2"/>
+                <path d="M22 44h76M22 208h76" stroke="#e2bd7e" stroke-opacity=".22" stroke-width="1"/>
+                <text x="60" y="112" text-anchor="middle" fill="#e8c88c" fill-opacity=".42"
+                      font-family="'Noto Serif SC', 'Songti SC', serif" font-size="38" letter-spacing="2">晋</text>
+                <text x="60" y="168" text-anchor="middle" fill="#e8c88c" fill-opacity=".42"
+                      font-family="'Noto Serif SC', 'Songti SC', serif" font-size="38" letter-spacing="2">物</text>
+            </svg>
+
+            <svg class="theme-orn orn-spot" viewBox="0 0 220 240" aria-hidden="true">
+                <g fill="#030811" fill-opacity=".62" stroke="#8fc3c4" stroke-opacity=".16" stroke-width="1">
+                    <path d="M110 16 L86 54 H134 Z"/>
+                    <rect x="92" y="54" width="36" height="20"/>
+                    <path d="M110 46 L76 90 H144 Z"/>
+                    <rect x="84" y="90" width="52" height="22"/>
+                    <path d="M110 82 L68 128 H152 Z"/>
+                    <rect x="76" y="128" width="68" height="24"/>
+                    <path d="M110 118 L58 168 H162 Z"/>
+                    <rect x="66" y="168" width="88" height="26"/>
+                    <path d="M110 156 L48 210 H172 Z"/>
+                    <rect x="54" y="210" width="112" height="26"/>
+                </g>
+            </svg>
+
+            <div class="map-canvas" id="spotMap" role="img" aria-label="可点击的山西省十一市景观地图"></div>
+            <svg class="map-links" data-map-links aria-hidden="true"></svg>
+            <div class="map-pins" data-map-pins aria-label="代表景观"></div>
+            <span class="map-wm">SHANXI</span>
+            <span class="atlas-seal" aria-hidden="true">山西</span>
+            <span class="map-compass" aria-hidden="true">北<i>↑</i></span>
+            <p class="map-status" data-map-status>正在展开山西景观地图…</p>
+        </div>
+        <aside class="map-city-panel">
+            <div class="map-current">
+                <span>当前导览</span>
+                <h4 data-current-city>山西全省</h4>
+                <p data-current-count>共 165 处景观</p>
+                <b class="map-current-mark" data-current-mark hidden></b>
+            </div>
+            <div class="map-city-list" aria-label="按城市查看">
+                
+                <button type="button" data-map-city="太原" data-count="15">
+                    <span>太原</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="大同" data-count="15">
+                    <span>大同</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="朔州" data-count="15">
+                    <span>朔州</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="忻州" data-count="15">
+                    <span>忻州</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="晋中" data-count="15">
+                    <span>晋中</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="阳泉" data-count="15">
+                    <span>阳泉</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="吕梁" data-count="15">
+                    <span>吕梁</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="长治" data-count="15">
+                    <span>长治</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="晋城" data-count="15">
+                    <span>晋城</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="临汾" data-count="15">
+                    <span>临汾</span><em>15</em>
+                </button>
+                
+                <button type="button" data-map-city="运城" data-count="15">
+                    <span>运城</span><em>15</em>
+                </button>
+                
+            </div>
+            <p class="map-panel-tip">点城市看当地景观 · 图钉为四处地标。也可从列表选择，下方内容会同步更新。</p>
+        </aside>
+    </div>
+</section>
+<script src="../static/js/echarts.min.js"></script>
+<script src="../static/js/shanxi-guide-map.js?v=9"></script>
+
+
+<form class="kb-search" method="get" action="spots.html">
+    <input type="search" name="q" value="" autocomplete="off"
+           placeholder="搜索城市、景点、类型或美食，如：大同、古建、刀削面">
+    <button class="btn btn-primary" type="submit">搜索</button>
+    
+</form>
+
+<p class="filter-count" id="spotCount">当前显示全部 165 处景观</p>
+
+
+<table class="data-table">
+    <thead>
+        <tr>
+            <th>ID</th><th>景点名称</th><th>所在城市</th><th>评分</th><th>时长(h)</th><th>门票(参考)</th>
+            <th>消费等级</th><th>类型</th><th>最佳季节</th><th>历史文化</th><th>当地特色美食及由来</th><th>出行方式</th><th>附近酒店参考</th>
+        </tr>
+    </thead>
+    <tbody>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>1</td>
+            <td class="strong">刘胡兰纪念馆</td>
+            <td>吕梁</td>
+            <td class="small">5.0</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于文水县云周西村，纪念1947年牺牲的少年英雄刘胡兰；馆内陈列其生平与革命文物。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>3</td>
+            <td class="strong">华严寺</td>
+            <td>大同</td>
+            <td class="small">4.9</td>
+            <td>3.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">辽代皇家祖庙，建于辽重熙七年(1038年)，分上、下华严寺；薄伽教藏殿存辽代塑像31尊与“天宫楼阁”壁藏，被梁思成誉为“海内孤品”，大雄宝殿为金代重建、中国现存最大佛殿之一。</td>
+            <td class="small addr">大同刀削面与羊杂：刀削面以弧形刀片削面入锅、配肉臊子；羊杂以羊下水煮汤，为大同早点硬核搭配。</td>
+            <td class="small addr">大同站乘4路公交至华严寺站</td>
+            <td class="small addr">大同古城华严寺客栈(约¥280起)、大同云冈建国宾馆(约¥450起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>2</td>
+            <td class="strong">山西博物院</td>
+            <td>太原</td>
+            <td class="small">4.9</td>
+            <td>2.5</td>
+            <td class="small">免费(预约)</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">国家一级博物馆，“晋魂”陈列从晋侯鸟尊、侯马盟书到北齐娄睿墓壁画，系统呈现晋国霸业与北朝民族融合，文物50万件，地上文物看山西的总入口。</td>
+            <td class="small addr">头脑：傅山为母配膳的药膳汤，羊肉山药黄酒煨制，清晨就腌韭喝，太原独有的养生早点。</td>
+            <td class="small addr">滨河西路北段，公交6/865路至省博物院站</td>
+            <td class="small addr">漪汾街酒店(约¥240起)、柳巷商圈快捷酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>4</td>
+            <td class="strong">应县木塔</td>
+            <td>朔州(应县)</td>
+            <td class="small">4.9</td>
+            <td>1.5</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">建于辽清宁二年(1056年)，高67.31米，是世界现存最古老、最高大的纯木结构楼阁式建筑，全塔无钉无铆、54种斗拱咬合，与埃菲尔铁塔、比萨斜塔并称“世界三大奇塔”。</td>
+            <td class="small addr">应县凉粉：以土豆淀粉制成的凉粉，筋道爽滑，佐辣椒油与豆腐干，为朔州人消夏名吃。</td>
+            <td class="small addr">大同南站乘班车至应县约1小时</td>
+            <td class="small addr">应县快捷酒店(约¥120起)、大同市内酒店(约¥300起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>6</td>
+            <td class="strong">云冈石窟</td>
+            <td>大同</td>
+            <td class="small">4.8</td>
+            <td>3.5</td>
+            <td class="small">120元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">北魏皇家石窟，文成帝和平年间(460年)由高僧昙曜主持开凿，现存主要洞窟45个、造像5.9万余尊，气势雄浑，2001年入选世遗。</td>
+            <td class="small addr">大同刀削面：山西面食代表，相传元代大同民间以铁片削面而生，一手托面一手快削，面叶中厚边薄、形似柳叶。</td>
+            <td class="small addr">大同公交603路至云冈石窟站，或乘旅游专线</td>
+            <td class="small addr">大同云冈建国宾馆(约¥350起)、云冈景区附近窑洞民宿(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>10</td>
+            <td class="strong">五台山<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="五台山佛乐" data-ich-info="国家级非遗·五台山佛乐：约1小时，随景区门票，五台山寺庙群（法会时段以寺院公告为准）"
+                data-ich-desc="五台山佛乐分青庙（汉传）与黄庙（藏传）两派，以笙、管、笛、铙、钹合奏，曲调庄严悠远，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich02.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="五台山" data-ich-city="忻州(五台)">五台山佛乐</button></td>
+            <td>忻州(五台)</td>
+            <td class="small">4.8</td>
+            <td>6.0</td>
+            <td class="small">135元(进山费，寺院香券另计)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">中国四大佛教名山之首、文殊菩萨道场，东汉永平年间始建寺庙，显通寺为开山之寺，现存唐代以来寺庙建筑群，2009年入选世遗(文化景观)。</td>
+            <td class="small addr">五台山素斋：台山寺院素食传统，以台蘑炖豆腐最为有名，山珍与禅意兼具。</td>
+            <td class="small addr">太原/忻州乘大巴，或高铁至五台山站转车</td>
+            <td class="small addr">台怀镇宾馆(约¥200起)、山下民宿(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>11</td>
+            <td class="strong">佛光寺</td>
+            <td>忻州</td>
+            <td class="small">4.8</td>
+            <td>2.5</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于北魏，唐代重建；东大殿为唐大中十一年（857年）遗构，梁思成称其为“中国第一国宝”，殿内唐代彩塑与壁画并存。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>13</td>
+            <td class="strong">双林寺</td>
+            <td>晋中</td>
+            <td class="small">4.8</td>
+            <td>2.0</td>
+            <td class="small">35元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">双林寺位于平遥古城西南，始建年代不详，北齐武平二年重修，现存殿宇多为明清遗构。寺内保存宋元明清彩塑两千余尊，被誉为东方彩塑艺术宝库，1997年随平遥古城列入世界遗产。</td>
+            <td class="small addr">平遥牛肉与碗托：牛肉沿明清腌、卤、焖古法制作，肉色红润、肥而不腻；碗托以荞面蒸制切条，浇陈醋蒜汁与辣椒油，是平遥街头经典小吃。</td>
+            <td class="small addr">平遥古城乘公交或打车至双林寺，约6公里</td>
+            <td class="small addr">平遥古城客栈(约¥260起)、双林寺民俗客栈(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>7</td>
+            <td class="strong">善化寺</td>
+            <td>大同</td>
+            <td class="small">4.8</td>
+            <td>2.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">善化寺俗称南寺，始建于唐开元年间，辽金时期重建，是中国现存规模最大、最完整的辽金寺院建筑群。大雄宝殿为辽代原构，寺内保存辽金塑像与碑刻，1961年列为首批全国重点文保。</td>
+            <td class="small addr">大同羊杂与黄糕：羊杂以羊骨汤烩煮内脏，佐辣椒油；黄糕用黍子面蒸制、包豆沙油炸，寓意步步高，是晋北婚宴与年节的食品。</td>
+            <td class="small addr">大同市区乘17路、35路公交至善化寺站</td>
+            <td class="small addr">大同鼓楼快捷酒店(约¥200起)、大同花园大饭店(约¥500起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>16</td>
+            <td class="strong">壶口瀑布<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="壶口斗鼓" data-ich-info="省级非遗·壶口斗鼓：约30分钟，参考价¥40起，吉县壶口景区民俗演出（以场次为准）"
+                data-ich-desc="壶口斗鼓流传于吉县黄河岸边，鼓手赤膊列阵、边击边舞，鼓点急如黄河涛吼，是山西省级非遗。"
+                data-ich-img="../static/img/heritage/ich04.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="壶口瀑布" data-ich-city="临汾(吉县)">壶口斗鼓</button></td>
+            <td>临汾(吉县)</td>
+            <td class="small">4.8</td>
+            <td>2.5</td>
+            <td class="small">90元(山西侧)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-5月、9-10月</td>
+            <td class="small addr">黄河中游晋陕大峡谷中世界上最大的黄色瀑布，“千里黄河一壶收”，1938年诗人光未然渡河至此，写下《黄河大合唱》词章。</td>
+            <td class="small addr">牛肉丸子面：临汾特色小吃，牛肉丸子配辣油汤面，香辣过瘾，为临汾人的城市味觉记忆。</td>
+            <td class="small addr">临汾西站乘班车约2小时，或自驾</td>
+            <td class="small addr">壶口景区宾馆(约¥250起)、吉县快捷酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>17</td>
+            <td class="strong">小西天</td>
+            <td>临汾</td>
+            <td class="small">4.8</td>
+            <td>2.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">小西天原名千佛庵，位于隰县城西凤凰山，明崇祯七年由东明禅师创建。大雄宝殿内悬塑满堂，彩塑千余尊层叠而上、金碧辉煌，被誉为中国悬塑艺术绝唱，为全国重点文保。</td>
+            <td class="small addr">隰县玉露香梨与莜面：玉露香梨皮薄多汁、清甜少渣，为当地名产；莜面搓成鱼鱼蒸熟，蘸羊肉酸菜卤，是隰县山区家常主食。</td>
+            <td class="small addr">自驾至隰县城西凤凰山，或乘临汾至隰县班车</td>
+            <td class="small addr">隰县凤凰山客栈(约¥150起)、隰州宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>14</td>
+            <td class="strong">平遥古城<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="推光漆器髹饰技艺" data-ich-info="国家级非遗·推光漆器髹饰技艺体验：约1.5小时，参考价¥80起，平遥古城内漆器工坊（多家可预约）"
+                data-ich-desc="平遥推光漆器以天然大漆为料，经裱布、刮灰、髹漆、描金、推光等数十道工序，最后用手掌推磨出镜面光泽，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich03.jpg"
+                data-ich-credit="图：Gisling · CC BY-SA 3.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Piingyao_lacquer_screen.JPG"
+                data-ich-spot="平遥古城" data-ich-city="晋中(平遥)">推光漆器髹饰技艺</button></td>
+            <td>晋中(平遥)</td>
+            <td class="small">4.8</td>
+            <td>6.0</td>
+            <td class="small">通票125元(3日有效，古城免费进城)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>古镇</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">中国境内保存最完整的明清古县城，1997年整座古城入选世遗，为晋商发源地之一，清道光三年(1823年)诞生的日昇昌票号是中国第一家票号，以“汇通天下”闻名。</td>
+            <td class="small addr">平遥牛肉：明清时期随晋商商路声名远播，以“相、屠、腌、卤、晾”古法工艺制作，肉质红润、肥而不腻。</td>
+            <td class="small addr">平遥古城站(高铁)乘公交约20分钟，或平遥站(普速)步行可达</td>
+            <td class="small addr">平遥会馆(明清院落式，约¥400起)、古城内晋商老宅民宿(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>18</td>
+            <td class="strong">广胜寺</td>
+            <td>临汾(洪洞)</td>
+            <td class="small">4.8</td>
+            <td>3.0</td>
+            <td class="small">70元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于东汉建和元年(147年)，分上寺、下寺与水神庙；上寺飞虹塔为明嘉靖六年(1527年)重建的琉璃塔，高47.31米，是中国现存最大最完整的琉璃塔，塔内曾藏金代《赵城金藏》。</td>
+            <td class="small addr">洪洞蒸饭与酥肉面：以软米、红枣蒸成甜饭；酥肉面以挂糊炸酥肉配手擀面，源于晋南婚丧宴席“八大碗”。</td>
+            <td class="small addr">洪洞站乘广胜寺专线约30分钟</td>
+            <td class="small addr">广胜寺景区宾馆(约¥200起)、洪洞东方国际酒店(约¥260起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>9</td>
+            <td class="strong">应县净土寺</td>
+            <td>朔州</td>
+            <td class="small">4.8</td>
+            <td>2.0</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于金代，大雄宝殿内保存金代藻井与天宫楼阁小木作，工艺精绝，为全国重点文保。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>8</td>
+            <td class="strong">悬空寺</td>
+            <td>大同(浑源)</td>
+            <td class="small">4.8</td>
+            <td>2.0</td>
+            <td class="small">门票15元(登临费100元)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">北魏后期始建于恒山金龙峡翠屏峰峭壁，半插飞梁为基、巧借岩石暗托，1500年来楼阁悬于50米高空，诗仙李白题“壮观”，徐霞客叹为“天下巨观”。</td>
+            <td class="small addr">浑源凉粉：土豆淀粉凉粉拌莲花豆豆腐干辣椒油，恒山脚下消暑小吃，传为北魏僧道素食。</td>
+            <td class="small addr">大同汽车站乘浑源班车/打车约1.5小时，可与恒山同日</td>
+            <td class="small addr">浑源县城酒店(约¥150起)、大同古城酒店(约¥240起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>5</td>
+            <td class="strong">晋祠博物馆<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="晋祠庙会" data-ich-info="国家级非遗·晋祠庙会：约1小时，参考价¥30起，晋祠景区/晋源区民俗展演，农历七月初二前后最盛（以公告为准）"
+                data-ich-desc="晋祠庙会源于祭祀唐叔虞与圣母邑姜的赛社活动，农历七月初二前后举行，戏曲、社火、商贸汇聚，延续千年，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich01.jpg"
+                data-ich-credit="图：xiquinhosilva · CC BY 2.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Jinci_Temple_74037-Taiyuan_(49222877402).jpg"
+                data-ich-spot="晋祠博物馆" data-ich-city="太原">晋祠庙会</button></td>
+            <td>太原</td>
+            <td class="small">4.8</td>
+            <td>3.0</td>
+            <td class="small">80元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">中国现存最早的皇家祭祀园林，为纪念周初唐国诸侯唐叔虞及其母邑姜而建，圣母殿、鱼沼飞梁、献殿为国宝建筑，难老泉、宋塑侍女像、周柏并称“晋祠三绝”。</td>
+            <td class="small addr">太原头脑：明末清初思想家傅山为其母创制的滋补药膳“八珍汤”，以羊肉、山药、莲藕、黄酒同煮，晨食配帽盒饼，是太原独有的早点。</td>
+            <td class="small addr">太原公交308、856路至晋祠公园站，步行约10分钟</td>
+            <td class="small addr">晋祠宾馆(园林式国宾馆，约¥500起)、晋祠镇快捷酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>15</td>
+            <td class="strong">王家大院</td>
+            <td>晋中(灵石)</td>
+            <td class="small">4.8</td>
+            <td>4.0</td>
+            <td class="small">55元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">静升王氏家族经明清两代历300余年建成，总面积25万平方米，现存高家崖、红门堡两组建筑群，被誉为“华夏民居第一宅”“中国民间故宫”。</td>
+            <td class="small addr">灵石摊黄儿：以小米面或玉米面调糊，用鏊子摊成薄饼，源于晋中农家摊煎饼习俗，薄软微酸、卷菜而食。</td>
+            <td class="small addr">大运高速灵石出口下，或乘灵石—静升公交至王家大院站</td>
+            <td class="small addr">静升古镇客栈(约¥180起)、灵石天星酒店(约¥260起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>12</td>
+            <td class="strong">雁门关</td>
+            <td>忻州(代县)</td>
+            <td class="small">4.8</td>
+            <td>3.0</td>
+            <td class="small">90元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">“天下九塞，雁门为首”，长城重要关隘，战国李牧驻守、昭君出塞经此，杨家将镇守三关的故事千古流传，为长城防御体系的经典。</td>
+            <td class="small addr">代县黄酒：以黍米为原料的传统黄酒，酿造技艺列入省级非遗，温热醇香。</td>
+            <td class="small addr">忻州站/代县站转公交或出租车</td>
+            <td class="small addr">代县快捷酒店(约¥150起)、雁门关景区民宿(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>19</td>
+            <td class="strong">飞云楼</td>
+            <td>运城</td>
+            <td class="small">4.8</td>
+            <td>1.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于万荣县东岳庙内，始建于明，纯木结构，斗拱层叠如云，与应县木塔并称“南楼北塔”。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>39</td>
+            <td class="strong">乔家大院<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="祁太秧歌" data-ich-info="国家级非遗·祁太秧歌：约40分钟，参考价含于景区或¥30起，乔家大院民俗演出（以当日场次为准）"
+                data-ich-desc="祁太秧歌源于祁县、太谷一带，以方言演唱生活故事，曲调婉转、载歌载舞，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich09.jpg"
+                data-ich-credit="图：Jen Simon · CC BY 2.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Chinese_Opera_Singers_(29520595063).jpg"
+                data-ich-spot="乔家大院" data-ich-city="晋中(祁县)">祁太秧歌</button></td>
+            <td>晋中(祁县)</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">115元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">清代晋商乔致庸家族宅院，始建于乾隆年间，呈双“喜”字型布局，6个大院、313间房屋，砖木石三雕精美，2006年列为全国重点文物保护单位，为《大红灯笼高高挂》取景地。</td>
+            <td class="small addr">祁县八碗八碟：晋商宴客规制，八碗以烧肉、酥肉、丸子等扣碗为主，八碟为凉菜，讲究“四荤四素”，源于清代乔家待客宴席。</td>
+            <td class="small addr">太原南站乘动车至祁县东站约30分钟转景区专线，或自驾走京昆高速祁县出口</td>
+            <td class="small addr">乔家客栈(景区旁，约¥200起)、祁县东方国际酒店(约¥280起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>27</td>
+            <td class="strong">九龙壁</td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>1.0</td>
+            <td class="small">10元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">大同九龙壁建于明洪武二十五年，原为明太祖第十三子代王朱桂府前照壁，长四十五米余、高八米，以四百余块琉璃构件拼砌九条巨龙，是中国现存规模最大、历史最久的琉璃九龙壁。</td>
+            <td class="small addr">大同刀削面：相传源于元代，因朝廷禁民间用刀，百姓以铁片削面入锅，面叶中厚边薄、形似柳叶，配猪肉臊子与老陈醋，被誉为“面食之王”。</td>
+            <td class="small addr">大同市区乘4路、17路公交至九龙壁站</td>
+            <td class="small addr">大同云冈国际酒店(约¥380起)、锦江之星(鼓楼店，约¥210起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>52</td>
+            <td class="strong">云丘山</td>
+            <td>临汾(乡宁)</td>
+            <td class="small">4.7</td>
+            <td>5.0</td>
+            <td class="small">90元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于吕梁山南端，最高峰玉皇顶海拔1629米，为中和文化发源地，山中有千年古村落塔尔坡，保留石砌窑洞与婚俗，2019年列为省级非遗聚集区。</td>
+            <td class="small addr">乡宁油糕与饸饹面：油糕以黄米面裹糖油炸；饸饹面以荞麦面压条煮食、浇羊肉臊子，为晋南山区主食。</td>
+            <td class="small addr">临汾乘乡宁班车约1.5小时，转云丘山景区专车</td>
+            <td class="small addr">云丘山塔尔坡民宿(约¥300起)、乡宁宾馆(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>36</td>
+            <td class="strong">代县边靖楼</td>
+            <td>忻州</td>
+            <td class="small">4.7</td>
+            <td>1.0</td>
+            <td class="small">20元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">边靖楼俗称代州鼓楼，始建于明洪武七年，高约四十米，为三层四檐歇山顶木构楼阁。楼上悬声闻四达、威镇三关巨匾，是长城沿线现存最大的鼓楼，为代州古城的标志。</td>
+            <td class="small addr">代县熬鱼与莜面：滹沱河鲤鱼以醋、酱慢火熬炖，骨酥肉烂、酸香浓郁；莜面栲栳栳蘸羊肉汤，是代州古城的家常风味。</td>
+            <td class="small addr">代县县城内步行可达，或乘代县公交至鼓楼</td>
+            <td class="small addr">代县雁门宾馆(约¥200起)、代州古城客栈(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>37</td>
+            <td class="strong">代县阿育王塔</td>
+            <td>忻州</td>
+            <td class="small">4.7</td>
+            <td>1.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于隋，元代重建为砖塔，是代州古城的重要地标；塔身覆钵式，为全国重点文保。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>38</td>
+            <td class="strong">南禅寺</td>
+            <td>忻州</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">重建于唐建中三年（782年），是中国现存最早的唐代木构建筑；大殿内保存唐代彩塑，为全国重点文保。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>20</td>
+            <td class="strong">双塔寺(永祚寺)</td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">30元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">永祚寺始建于明万历二十七年，因寺内双塔并峙而俗称双塔寺，两塔高五十余米，为太原现存最高的古建筑。寺内砖构无梁殿与明代牡丹“紫霞仙”闻名，是太原的城市地标。</td>
+            <td class="small addr">太原头脑：明末清初傅山为奉养母亲所创的滋补早点，以羊肉、山药、莲藕、黄芪配黄酒面糊熬制，佐腌韭菜与帽盒同食，是老太原秋冬清晨的经典味道。</td>
+            <td class="small addr">太原市区乘812路、820路公交至双塔寺站</td>
+            <td class="small addr">锦江之星(双塔寺店，约¥200起)、太原湖滨国际大酒店(约¥500起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>28</td>
+            <td class="strong">大同古城墙<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="大同铜器制作技艺" data-ich-info="国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）"
+                data-ich-desc="大同铜器以铜片锤揲、焊接、錾刻成型，铜火锅、铜壶为代表，明清时大同铜匠行销塞外，2014年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich06.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="大同古城墙" data-ich-city="大同">大同铜器制作技艺</button></td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">明洪武五年大将军徐达在旧城基础上增筑，城墙高约14米，设四门与瓮城；现为大同古城标志。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>29</td>
+            <td class="strong">大同市博物馆<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="广灵剪纸" data-ich-info="国家级非遗·广灵剪纸：约1小时，参考价¥40起，大同市博物馆文创区可看展陈；深度体验在广灵县剪纸艺术博物馆（以公告为准）"
+                data-ich-desc="广灵剪纸以刀刻为主，一次可刻数十层，再手工点染着色，色彩明快，题材多取戏曲与民俗，2009年作为中国剪纸组成部分入选人类非遗。"
+                data-ich-img="../static/img/heritage/ich07.jpg"
+                data-ich-credit="同类题材示意 · 图：ProjectManhattan · CC BY-SA 3.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Chinese_paper_cuttings.jpg"
+                data-ich-spot="大同市博物馆" data-ich-city="大同">广灵剪纸</button></td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">国家一级博物馆，以“魏都平城”为主题，展出北魏平城时期文物与司马金龙墓出土俑阵。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>30</td>
+            <td class="strong">大同鼓楼</td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>1.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">建于明代，位于大同古城十字街中心，是古城内现存的重要楼阁式建筑。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>21</td>
+            <td class="strong">太原博物馆</td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于长风文化商务区，以晋阳文化为主题，展出太原盆地考古发现与城市变迁。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>22</td>
+            <td class="strong">太原古县城<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="太原莲花落" data-ich-info="国家级非遗·太原莲花落：约40分钟，参考价¥30起，太原古县城/市区曲艺剧场（以场次为准）"
+                data-ich-desc="太原莲花落以太原方言说唱，手持竹板击节，一人多角、即兴逗趣，多演市井故事，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich05.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="太原古县城" data-ich-city="太原">太原莲花落</button></td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">免费(城墙与景点另计)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>古镇</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">明洪武八年(1375年)在晋阳古城遗址上建成的县城，城墙周长4.5公里、设四门，十字街格局保存完整，2021年修复开放，为电影《满江红》取景地。</td>
+            <td class="small addr">太原头脑与稍梅：头脑为傅山为母调养的羊肉药膳“八珍汤”，配黄酒、腌韭菜；稍梅即烧麦，皮薄如梅。</td>
+            <td class="small addr">地铁2号线至古城营西站转公交，或乘804路至太原古县城</td>
+            <td class="small addr">太原古县城晋阳客栈(约¥260起)、晋源区精品民宿(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>46</td>
+            <td class="strong">太行山大峡谷</td>
+            <td>长治</td>
+            <td class="small">4.7</td>
+            <td>8.0</td>
+            <td class="small">通票约100元(各景区另计)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于壶关县东南太行山腹地，由八泉峡、红豆峡、黑龙潭等景区组成，峡谷深切、绝壁如削，森林覆盖率极高，有“太行第一雄峡”之称，为国家地质公园与国家森林公园。</td>
+            <td class="small addr">壶关羊汤：壶关地处太行山口，古为商旅歇脚地，以全羊下锅久熬成乳白汤，配烧饼泡食，暖身驱寒，是当地秋冬名吃。</td>
+            <td class="small addr">长治东站乘壶关方向班车至县城，转景区旅游专线</td>
+            <td class="small addr">八泉峡景区度假酒店(约¥300起)、壶关县城快捷酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>43</td>
+            <td class="strong">娘子关<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="平定武迓鼓" data-ich-info="国家级非遗·平定武迓鼓：约40分钟，参考价¥30起，娘子关景区/平定县民俗演出（以当日场次为准）"
+                data-ich-desc="平定武迓鼓源于宋代军阵鼓乐，鼓手着戏装、按阵式边击边舞，鼓点雄浑整齐，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich10.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="娘子关" data-ich-city="阳泉">平定武迓鼓</button></td>
+            <td>阳泉</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">旺季60元/淡季40元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于平定县东北太行山隘口，为晋冀要冲，相传唐初平阳公主率娘子军驻守于此得名，现存关城、长城及水帘洞瀑布，素有“天下第九关”之称，是长城沿线著名关隘。</td>
+            <td class="small addr">平定压饼：相传为娘子关守军行军干粮，以面粉调糊摊烙成薄饼，脆香耐存；当地还用娘子关泉水做豆腐，泉水清冽、豆香醇厚。</td>
+            <td class="small addr">阳泉北站乘娘子关方向班车约1小时，或自驾走太旧高速</td>
+            <td class="small addr">娘子关景区农家客栈(约¥150起)、平定县城酒店(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>23</td>
+            <td class="strong">山西青铜博物馆</td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">国内首座省级青铜专题博物馆，展出山西出土商周青铜器，与山西博物院一体运营。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>35</td>
+            <td class="strong">崇福寺<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="朔州秧歌戏" data-ich-info="国家级非遗·朔州秧歌戏：约1小时，参考价¥30起，崇福寺周边剧场/朔州老城戏台（以当日场次为准）"
+                data-ich-desc="朔州秧歌戏由民歌小调与民间舞蹈融合发展，唱腔质朴、表演诙谐，多演生活小戏，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich08.jpg"
+                data-ich-credit="配图来源：公开网络，仅作演示" data-ich-credit-url=""
+                data-ich-spot="崇福寺" data-ich-city="朔州">朔州秧歌戏</button></td>
+            <td>朔州</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">30元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">始建于唐麟德二年(665年)，辽代曾为林太师府署，金代扩建为净土宗道场；弥陀殿为金皇统三年(1143年)原构，殿内塑像、壁画、琉璃与棂花门窗并称“金代五绝”。</td>
+            <td class="small addr">朔州烫面饺子与羊杂：烫面饺以开水和面、羊肉胡萝卜为馅；羊杂割以羊骨熬汤，为雁北冬日早点。</td>
+            <td class="small addr">朔州站乘2路公交至崇福寺站，步行5分钟</td>
+            <td class="small addr">朔州华昱大酒店(约¥300起)、崇福寺附近快捷酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>24</td>
+            <td class="strong">崛围山</td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">太原西北名山，秋日红叶为并州一景；山间多福寺始建于唐，明代壁画保存较好。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>47</td>
+            <td class="strong">平顺龙门寺</td>
+            <td>长治</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于北齐，集五代、宋、金、元、明、清六代木构于一寺，被誉为“中国古代建筑博物馆”。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>31</td>
+            <td class="strong">恒山</td>
+            <td>大同(浑源)</td>
+            <td class="small">4.7</td>
+            <td>5.0</td>
+            <td class="small">55元(悬空寺另计)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">五岳中的北岳，主峰天峰岭海拔2016.8米，自古为道教圣地，山中有北岳庙、会仙府等，与悬空寺同处恒山景区；秦始皇、汉武帝均曾来此祭祀。</td>
+            <td class="small addr">浑源凉粉：以土豆淀粉熬制成冻，切条浇醋、辣油与豆腐干，相传源于清代浑源街头，为恒山脚下消暑名吃。</td>
+            <td class="small addr">大同乘浑源班车约1.5小时，转恒山景区车</td>
+            <td class="small addr">浑源恒山宾馆(约¥220起)、浑源悬空寺客栈(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>32</td>
+            <td class="strong">文瀛湖</td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">文瀛湖古称文莺湖，是大同古城东侧的天然湖泊，北魏时曾为皇家园林鹿苑的一部分。2010年起实施生态修复，建成环湖绿道与湿地公园，成为大同新城的生态客厅。</td>
+            <td class="small addr">大同铜火锅：以铜质炭火锅涮煮羊肉、粉条、豆腐与酸菜，源自北方游牧与中原饮食的融合，冬日围炉而食，汤鲜肉嫩，蘸麻酱韭花更添风味。</td>
+            <td class="small addr">大同市区乘64路、68路公交至文瀛湖生态公园</td>
+            <td class="small addr">大同文瀛湖大酒店(约¥360起)、御东新区如家(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>55</td>
+            <td class="strong">李家大院<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="万荣花鼓" data-ich-info="国家级非遗·万荣花鼓：约30分钟，参考价含于景区或¥30起，李家大院节庆演出（以当日场次为准）"
+                data-ich-desc="万荣花鼓集鼓、舞、唱于一体，鼓手击鼓腾跃、队形多变，节奏热烈欢快，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich14.jpg"
+                data-ich-credit="配图来源：公开网络，仅作演示" data-ich-credit-url=""
+                data-ich-spot="李家大院" data-ich-city="运城">万荣花鼓</button></td>
+            <td>运城</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">李家大院位于万荣县阎景村，为清代至民国晋南富商李子用的宅院，现存院落十余座，砖雕、木雕、石雕精美，并融合徽式与哥特式建筑元素，为晋商大院代表之一，以善文化著称。</td>
+            <td class="small addr">万荣凉粉与蒸菜：凉粉以红薯淀粉熬制，切条浇醋蒜辣椒油，爽滑酸辣；蒸菜以野菜拌面蒸熟，蘸蒜汁食用，是万荣一带的乡土吃法。</td>
+            <td class="small addr">自驾至万荣县阎景村，或乘运城至万荣班车</td>
+            <td class="small addr">李家大院民俗客栈(约¥160起)、万荣宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>40</td>
+            <td class="strong">榆次老城</td>
+            <td>晋中</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>古镇</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">榆次老城始建于隋开皇二年，现存城隍庙、县衙、文庙、凤鸣书院等古建群，街巷格局保留明清风貌。城隍庙为全国重点文保，玄鉴楼藻井与琉璃构件精美，是晋商故里的历史街区。</td>
+            <td class="small addr">榆次头脑与打卤面：头脑以羊肉、黄芪、山药熬糊，清晨佐黄酒食用；打卤面以黄花、木耳、鸡蛋勾卤浇面，是晋中婚寿宴席必备主食。</td>
+            <td class="small addr">晋中市区乘1路、5路公交至榆次老城</td>
+            <td class="small addr">榆次老城客栈(约¥200起)、晋中万达嘉华酒店(约¥450起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>56</td>
+            <td class="strong">永乐宫</td>
+            <td>运城</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">旺季60元/淡季50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">元代全真教宫观，原名大纯阳万寿宫，1247年始建，为纪念吕洞宾而建，与北京白云观、陕西重阳宫并称全真教三大祖庭；殿内《朝元图》壁画近千平方米、人物二百八十余身，是我国元代壁画巅峰之作。</td>
+            <td class="small addr">芮城麻片：清康熙年间芮城人创制，以芝麻、饴糖、小米熬制压片，薄如纸、色如琥珀、甜脆酥香，曾为贡品，是晋南传统名点。</td>
+            <td class="small addr">运城乘班车至芮城县城，北行3公里，或自驾走运宝高速</td>
+            <td class="small addr">芮城大酒店(约¥220起)、永乐宫景区周边民宿(约¥140起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>53</td>
+            <td class="strong">汾城古城景区</td>
+            <td>临汾</td>
+            <td class="small">4.7</td>
+            <td>2.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于襄汾县，保存有明清县衙、文庙、城隍庙等古建筑群，是晋南县级古城的完整样本。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>25</td>
+            <td class="strong">汾河景区</td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">汾河是山西的母亲河，太原段古称“汾隰”。1998年起实施城区段生态治理，建成纵贯南北的滨水公园，形成湖面、绿带与湿地的景观长廊，是市民休闲与龙舟赛事的场所。</td>
+            <td class="small addr">太原羊杂割：元代随回族商旅传入，以羊骨熬汤、下入羊肚羊肝等杂碎，配粉条与油酥饼，撒香菜辣椒，汤浓味厚，是太原冬日暖身的名吃。</td>
+            <td class="small addr">地铁2号线至汾河站，或乘汾河景区观光巴士</td>
+            <td class="small addr">太原汾河湾大酒店(约¥450起)、汉庭酒店(漪汾街店，约¥230起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>44</td>
+            <td class="strong">汾阳太符观</td>
+            <td>吕梁</td>
+            <td class="small">4.7</td>
+            <td>1.5</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于金代，现存昊天玉皇上帝殿为金代木构，殿内明代悬塑与壁画保存较好。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>48</td>
+            <td class="strong">法兴寺</td>
+            <td>长治</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于长子县，始建于北魏，现存唐代舍利塔、燃灯塔与宋代十二圆觉彩塑，为全国重点文保。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>33</td>
+            <td class="strong">法华寺</td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于明代，因藏有《法华经》得名；寺内白塔为元代遗构，是大同古城内少见的覆钵式塔。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>54</td>
+            <td class="strong">洪洞大槐树<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="大槐树祭祖习俗" data-ich-info="国家级非遗·大槐树祭祖习俗：约1小时，随景区门票，洪洞大槐树寻根祭祖园（祭祖仪式以公告为准）"
+                data-ich-desc="明初大规模移民以洪洞大槐树为集散地，后裔以祭祖大典追念先人，形成寻根祭祖习俗，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich13.jpg"
+                data-ich-credit="配图来源：公开网络，仅作演示" data-ich-credit-url=""
+                data-ich-spot="洪洞大槐树" data-ich-city="临汾(洪洞)">大槐树祭祖习俗</button></td>
+            <td>临汾(洪洞)</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">80元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">明洪武至永乐年间18次大规模移民以洪洞大槐树为集散地，迁民遍及18省500余县，民谣“问我祖先在何处，山西洪洞大槐树”流传至今，现为寻根祭祖圣地。</td>
+            <td class="small addr">洪洞饽糕与羊杂割：饽糕以黄米面裹枣蒸制；羊杂割以羊下水熬汤配粉条，源于元代回民饮食，为晋南早点。</td>
+            <td class="small addr">临汾西站乘洪洞班车约40分钟，转大槐树景区公交</td>
+            <td class="small addr">洪洞大槐树寻根酒店(约¥260起)、临汾金都花园大酒店(约¥380起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>51</td>
+            <td class="strong">皇城相府<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="上党梆子" data-ich-info="国家级非遗·上党梆子：约1小时，参考价¥30起，皇城相府景区戏台（以当日场次为准）"
+                data-ich-desc="上党梆子为晋东南梆子声腔代表，兼唱昆、梆、罗、卷、黄五腔，唱腔高亢激越，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich12.jpg"
+                data-ich-credit="图：Augustohai · CC BY-SA 4.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E8%A1%8C%E5%A8%98%E4%BA%B2201518.jpg"
+                data-ich-spot="皇城相府" data-ich-city="晋城">上党梆子</button></td>
+            <td>晋城</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">旺季120元/淡季80元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于阳城县北留镇，是清康熙朝文渊阁大学士、《康熙字典》总阅官陈廷敬的故居，明清城堡式官宅群，分内城斗筑居与外城，有河山楼、御书楼等，被誉为“中国北方第一文化巨族之宅”。</td>
+            <td class="small addr">阳城烧大葱：相传陈廷敬家宴以本地大葱切段油炸、浇糖醋汁而成，外焦里嫩、甜酸适口，后传入民间，成为阳城传统名菜。</td>
+            <td class="small addr">晋城东站乘阳城方向班车至北留镇，转景区专线</td>
+            <td class="small addr">皇城相府景区客栈(约¥220起)、北留镇商务酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>45</td>
+            <td class="strong">碛口古镇<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="临县伞头秧歌" data-ich-info="国家级非遗·临县伞头秧歌：约40分钟，参考价¥30起，碛口古镇/临县民俗演出（以当日场次为准）"
+                data-ich-desc="临县伞头秧歌以持伞的“伞头”领队，即兴编唱、锣鼓相伴，舞队随伞头走位变换阵形，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich11.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="碛口古镇" data-ich-city="吕梁">临县伞头秧歌</button></td>
+            <td>吕梁</td>
+            <td class="small">4.7</td>
+            <td>4.0</td>
+            <td class="small">免费(部分院落另收费)</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于临县黄河东岸，明清至民国为晋商水旱码头，黄河船运与陆路驼队在此交汇，鼎盛时商号林立，现存货栈、票号、民居数百处，被誉为“九曲黄河第一镇”，为中国历史文化名镇。</td>
+            <td class="small addr">碛口红枣与黄河鲤鱼：沿黄滩地盛产红枣，明清商船常载枣外销；船工以黄河鲤鱼红烧待客，肉嫩味鲜，是码头传下的河鲜吃法。</td>
+            <td class="small addr">吕梁乘班车至临县，转碛口镇班车约1小时，或自驾沿黄公路</td>
+            <td class="small addr">碛口古镇客栈(约¥160起)、临县县城酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>34</td>
+            <td class="strong">纯阳宫</td>
+            <td>大同</td>
+            <td class="small">4.7</td>
+            <td>1.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">大同保存较完整的道教宫观，始建于金代、明代重修，供奉吕洞宾；殿宇紧凑，是古城内清静的访古处。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>41</td>
+            <td class="strong">绵山</td>
+            <td>晋中(介休)</td>
+            <td class="small">4.7</td>
+            <td>6.0</td>
+            <td class="small">110元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">春秋时期介子推携母隐居并被焚于此，晋文公为纪念他设寒食节，为寒食清明文化发源地；山中抱腹岩内建寺、可容万人，大罗宫依崖而筑。</td>
+            <td class="small addr">介休担担面：面条细长筋道，配肉臊子与陈醋调食，源于清代介休挑担叫卖的小吃，故称“担担面”。</td>
+            <td class="small addr">介休东站乘公交至绵山景区，或自驾走大运高速介休出口转绵山专线</td>
+            <td class="small addr">绵山云峰墅苑(约¥500起)、介休宾馆(约¥260起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>26</td>
+            <td class="strong">蒙山大佛</td>
+            <td>太原</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">70元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">北齐天保年间开凿，高63米，为世界第二大石佛(仅次于乐山大佛)，唐代曾建大庄严寺覆护，元末寺毁佛隐，1980年代重新发现，2008年完成修复。</td>
+            <td class="small addr">晋源猪血灌肠与小米稠粥：灌肠以荞面糊灌入肠衣蒸制、切片煎炒；稠粥以小米慢熬，为晋中农家早饭。</td>
+            <td class="small addr">太原市区乘308路公交至蒙山大佛景区</td>
+            <td class="small addr">蒙山景区客栈(约¥200起)、晋源晋祠宾馆(约¥420起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>57</td>
+            <td class="strong">解州关帝庙<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="关公信俗" data-ich-info="国家级非遗·关公信俗：约1小时，随景区门票，解州关帝庙祭祀与民俗展陈（大型活动以公告为准）"
+                data-ich-desc="关公信俗以祭祀、庙会、戏曲等形式崇奉关羽，关帝庙遍及海内外，成为华人共同的文化符号，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich15.jpg"
+                data-ich-credit="图：HeatherP · Public domain · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Guan_Di_Temple_Yuncheng_Shanxi.JPG"
+                data-ich-spot="解州关帝庙" data-ich-city="运城">关公信俗</button></td>
+            <td>运城</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">旺季60元/淡季50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">全国现存规模最大、保存最完整的关帝庙，始建于隋开皇九年（589年），现存主体为明清建筑，中轴线上依次排列端门、雉门、午门、御书楼、崇宁殿、春秋楼，被誉为“关庙之祖”“武庙之冠”，为全国重点文物保护单位。</td>
+            <td class="small addr">解州羊肉泡：关公故里解州自古为盐运要道，商旅云集，当地人用羊肉、羊骨久熬成汤，泡入死面饼，汤浓肉烂，是待客名吃。</td>
+            <td class="small addr">运城站乘11路公交至解州，或自驾沿运解路约20公里</td>
+            <td class="small addr">解州关帝庙景区民宿(约¥180起)、运城盐湖建国饭店(约¥400起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>58</td>
+            <td class="strong">运城博物馆</td>
+            <td>运城</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">以晋南历史与盐文化为主题，展出运城盆地考古发现、盐池变迁与河东名人。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>42</td>
+            <td class="strong">镇国寺</td>
+            <td>晋中</td>
+            <td class="small">4.7</td>
+            <td>2.0</td>
+            <td class="small">25元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">镇国寺位于平遥郝洞村，始建于五代北汉天会七年。万佛殿为五代原构，斗拱硕大、出檐深远，殿内保存五代彩塑十一尊，是中国现存稀少的五代木构建筑之一，1997年列入世界遗产。</td>
+            <td class="small addr">平遥栲栳栳与长山药：栲栳栳以莜面卷筒蒸制，蘸羊肉或西红柿卤；长山药蒸熟蘸糖，绵软香甜，平遥岳壁长山药明清时即为贡品。</td>
+            <td class="small addr">平遥古城北乘公交至郝洞村镇国寺</td>
+            <td class="small addr">平遥古城四合院客栈(约¥240起)、郝洞村民宿(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>49</td>
+            <td class="strong">长治市博物馆</td>
+            <td>长治</td>
+            <td class="small">4.7</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">以长治盆地考古与上党历史为主题，展出车马坑、青铜器与陶瓷。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>50</td>
+            <td class="strong">黄崖洞</td>
+            <td>长治</td>
+            <td class="small">4.7</td>
+            <td>4.0</td>
+            <td class="small">旺季60元/淡季40元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于黎城县北部，因悬崖呈黄色、有天然石洞而得名，抗战时期为八路军兵工厂所在地，黄崖洞保卫战闻名，现为红色旅游与峡谷风光兼具的景区，峭壁飞瀑、洞泉相间。</td>
+            <td class="small addr">黎城核桃与柿饼：黎城山地广植核桃、柿树，明清以来农家便有晾晒柿饼、榨核桃油的传统，核桃油烙饼与柿饼是当地乡土风味。</td>
+            <td class="small addr">长治乘班车至黎城县城，转黄崖洞景区班车约1小时</td>
+            <td class="small addr">黄崖洞景区宾馆(约¥180起)、黎城县城快捷酒店(约¥130起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>59</td>
+            <td class="strong">黄河大梯子崖</td>
+            <td>运城</td>
+            <td class="small">4.7</td>
+            <td>3.0</td>
+            <td class="small">60元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于河津，黄河岸边的陡峭石崖上凿有之字形古道，可俯瞰晋陕峡谷，是黄河文化景观。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>78</td>
+            <td class="strong">上党门</td>
+            <td>长治</td>
+            <td class="small">4.6</td>
+            <td>1.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">隋代上党郡署大门，现存为明代重建；门楼高耸，是长治古城的地标与城市象征。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>60</td>
+            <td class="strong">中国煤炭博物馆</td>
+            <td>太原</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">中国煤炭博物馆1989年建成开放，为国家一级博物馆，馆内按真实矿井比例建造模拟矿井，可乘矿车下井体验采煤流程，系统展示中国煤炭工业发展史与煤田地质成因。</td>
+            <td class="small addr">太原过油肉：源自明代晋王府宴席，以猪里脊切片上浆过油，配木耳、冬笋、蒜薹旺火快炒，色泽金黄、咸鲜微酸，被誉为“三晋第一菜”。</td>
+            <td class="small addr">地铁2号线迎泽桥西站转公交，或乘1路至迎泽桥西站</td>
+            <td class="small addr">太原并州饭店(约¥400起)、如家酒店(迎泽西大街店，约¥220起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>96</td>
+            <td class="strong">五老峰</td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>4.0</td>
+            <td class="small">70元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">五老峰位于永济中条山，因五座山峰形似五位老人列坐而得名，主峰玉柱峰海拔一千八百余米。山中道观始建于北周，唐宋时香火鼎盛，为道教名山，现存南天门、玉皇殿等古迹。</td>
+            <td class="small addr">永济芦笋与油泼面：永济为黄河滩芦笋产区，清炒脆嫩；油泼面以宽面煮熟后铺辣椒面、蒜末，泼热油激香，加醋拌匀，是晋南家常面食。</td>
+            <td class="small addr">自驾至永济市五老峰景区，转乘索道上山</td>
+            <td class="small addr">五老峰景区山庄(约¥200起)、永济市区酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>70</td>
+            <td class="strong">介休后土庙<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="介休琉璃烧制技艺" data-ich-info="国家级非遗·介休琉璃烧制技艺：约1小时，参考价¥50起，后土庙琉璃展陈＋介休琉璃工坊体验（需预约）"
+                data-ich-desc="介休琉璃以铅釉低温烧制，孔雀蓝、黄、绿色泽莹润，多用于建筑脊饰、影壁与琉璃碑，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich17.jpg"
+                data-ich-credit="图：Sanjay Acharya · CC BY-SA 4.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Glazed_dragon_tiles_at_the_British_Museum.jpg"
+                data-ich-spot="介休后土庙" data-ich-city="晋中">介休琉璃烧制技艺</button></td>
+            <td>晋中</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于南朝，现存明代建筑群；琉璃瓦顶与彩塑精美，是介休“琉璃之乡”的代表。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>67</td>
+            <td class="strong">代县文庙</td>
+            <td>忻州</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于唐代，现存明代建筑群；大成殿规模宏大，是华北地区保存较好的州级文庙。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>76</td>
+            <td class="strong">北武当山</td>
+            <td>吕梁</td>
+            <td class="small">4.6</td>
+            <td>4.0</td>
+            <td class="small">旺季70元/淡季50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于方山县东南，主峰香炉峰海拔约1983米，为我国北方著名道教圣地，相传真武大帝在此修炼，古建依崖而筑，石阶陡峭，奇松怪石遍布，有“三晋第一名山”之誉。</td>
+            <td class="small addr">吕梁莜面栲栳栳与山药丸子：吕梁山区盛产莜麦、山药蛋，农家将莜面卷筒蒸熟蘸汁，或以土豆擦丝团丸油炸，耐饥实在，是山地传统饭食。</td>
+            <td class="small addr">吕梁乘班车至方山县城，转北武当山景区班车约40分钟</td>
+            <td class="small addr">北武当山景区宾馆(约¥170起)、方山县城快捷酒店(约¥140起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>91</td>
+            <td class="strong">华门</td>
+            <td>临汾</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">华门位于临汾尧庙广场，2002年建成，高五十米、宽八十米，被誉为天下第一门。建筑以门文化为主题，内设华夏文明展廊，象征尧帝开启中华文明之门，与尧庙共同构成尧文化景区。</td>
+            <td class="small addr">临汾臊子面与油粉饭：臊子面以猪肉丁、黄花、木耳炒臊浇面，酸辣鲜香；油粉饭以粉条、豆腐、蔬菜煮汤泡馍，是晋南冬日家常饭食。</td>
+            <td class="small addr">临汾市区乘3路公交至华门景区，与尧庙相邻</td>
+            <td class="small addr">临汾华门大酒店(约¥260起)、尧庙快捷酒店(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>68</td>
+            <td class="strong">原平天涯山</td>
+            <td>忻州</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">以奇峰怪石与石鼓祠著称，山间有介子推庙，是忻州东部的山水人文景区。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>79</td>
+            <td class="strong">大云院</td>
+            <td>长治</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于平顺县，始建于五代后晋；弥陀殿为五代木构，殿内五代壁画与石塔并存，为全国重点文保。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>83</td>
+            <td class="strong">大阳古镇</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>2.5</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于西汉，因冶铁与制针业兴盛，有“九州针都”之称；明清街巷与宅院保存完整。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>77</td>
+            <td class="strong">天下黄河第一湾</td>
+            <td>吕梁</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">天下黄河第一湾位于石楼县辛关镇，黄河在此绕行近三百六十度形成巨大圆环，河面宽阔、崖壁陡峭，被誉为黄河第一湾。沿岸黄土塬与枣林相间，是晋西黄河风情旅游带的核心景观。</td>
+            <td class="small addr">石楼红枣与莜面鱼鱼：石楼沿黄河盛产红枣，个大肉厚、甜润耐存；莜面鱼鱼手搓蒸熟，浇羊肉酸菜卤，是吕梁西山农家的日常饭食。</td>
+            <td class="small addr">自驾沿黄河一号旅游公路至石楼县辛关镇</td>
+            <td class="small addr">石楼黄河客栈(约¥150起)、石楼县城宾馆(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>61</td>
+            <td class="strong">天龙山石窟</td>
+            <td>太原</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">天龙山石窟始凿于东魏，历北齐、隋、唐续凿，现存洞窟二十五座、造像五百余尊，以唐代造像的丰腴秀美著称。二十世纪二十年代大批佛首流失海外，2021年天龙山佛首回归故里。</td>
+            <td class="small addr">晋祠大米与莜面栲栳栳：莜面以沸水和面、手推成薄片卷筒蒸制，蘸羊肉臊子或酸辣汁，相传由北方游牧饮食演变而来，是晋中一带待客的主食。</td>
+            <td class="small addr">太原市区乘308路至晋祠，转Y1路旅游专线至天龙山</td>
+            <td class="small addr">晋祠宾馆(约¥420起)、天龙山农家客栈(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>92</td>
+            <td class="strong">尧庙<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="晋南威风锣鼓" data-ich-info="国家级非遗·晋南威风锣鼓：约40分钟，参考价¥30起，尧庙景区/临汾市区剧场（以场次为准）"
+                data-ich-desc="晋南威风锣鼓以鼓、铙、钹齐奏，曲牌粗犷豪放、气势磅礴，常用于庙会与节庆，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich22.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="尧庙" data-ich-city="临汾">晋南威风锣鼓</button></td>
+            <td>临汾</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">尧庙始建于西晋，历代重修，为祭祀帝尧的庙宇，现存五凤楼、广运殿、尧井等建筑。相传尧都平阳即今临汾，庙内古柏苍劲，是华夏文明寻根祭祖的重要场所。</td>
+            <td class="small addr">临汾牛肉丸子面：以牛肉汤煮面，配炸牛肉丸、豆腐与辣椒油，汤浓味辣，相传由清末回民摊贩创制，是临汾人早餐与夜宵的最爱。</td>
+            <td class="small addr">临汾市区乘3路、11路公交至尧庙景区</td>
+            <td class="small addr">临汾尧庙宾馆(约¥200起)、临汾金都大酒店(约¥300起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>62</td>
+            <td class="strong">崇善寺</td>
+            <td>太原</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">6元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，明代晋恭王扩建，曾为皇家寺院；现存大悲殿为明代木构，藏有宋元明版佛经。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>71</td>
+            <td class="strong">常家庄园<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="晋剧" data-ich-info="国家级非遗·晋剧（中路梆子）：约1小时，参考价¥30起，常家庄园戏台演出（以景区公告为准）"
+                data-ich-desc="晋剧又称中路梆子，以梆子腔为主、融合晋中民歌与秧歌，须生、青衣、花脸行当齐全，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich18.jpg"
+                data-ich-credit="配图来源：公开网络，仅作演示" data-ich-credit-url=""
+                data-ich-spot="常家庄园" data-ich-city="晋中">晋剧</button></td>
+            <td>晋中</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">常家庄园位于晋中榆次车辋村，为清代晋商常氏家族宅院，乾隆年间始建、历经百余年建成。现存院落十余座、房屋千余间，融儒商文化与园林艺术于一体，有中国儒商第一家之称。</td>
+            <td class="small addr">榆次灌肠与猫耳朵：灌肠以荞面糊蒸制切片，浇醋蒜辣油；猫耳朵以手指捻面成卷，配羊肉或西红柿卤，是晋中民间家常面食。</td>
+            <td class="small addr">晋中榆次乘12路公交至常家庄园</td>
+            <td class="small addr">常家庄园晋商客栈(约¥220起)、榆次宾馆(约¥260起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>97</td>
+            <td class="strong">广仁王庙</td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于芮城县，建于唐太和五年（831年），是中国现存第二早的唐代木构建筑，供奉龙王。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>64</td>
+            <td class="strong">广武长城</td>
+            <td>朔州</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于山阴县广武，与广武古城、汉墓群共同构成边塞防御体系；现存明长城墙体与敌楼，是晋北长城代表段。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>84</td>
+            <td class="strong">开化寺</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于高平市舍利山，始建于北齐，现存宋代大雄宝殿与国内面积最大的宋代寺观壁画。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>72</td>
+            <td class="strong">张壁古堡</td>
+            <td>晋中</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">60元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于十六国时期，地上为堡、地下有长约万米的地道，集军事、民居、宗教于一体，是中国北方罕见的袖珍古堡。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>63</td>
+            <td class="strong">晋华宫矿山公园<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="大同煤雕" data-ich-info="省级非遗·大同煤雕制作体验：约1小时，参考价¥50起，晋华宫矿山公园文创区（需预约，以现场公告为准）"
+                data-ich-desc="大同煤雕以煤矸石、煤块为材，依煤的天然纹理雕刻人物、器物与山水，是矿区兴起的特色雕刻技艺，2011年列入山西省级非遗。"
+                data-ich-img="../static/img/heritage/ich16.jpg"
+                data-ich-credit="图：lienyuan lee · CC BY 3.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:%E7%85%A4%E9%9B%95_Coal_Sculpture_-_panoramio.jpg"
+                data-ich-spot="晋华宫矿山公园" data-ich-city="大同">大同煤雕</button></td>
+            <td>大同</td>
+            <td class="small">4.6</td>
+            <td>2.5</td>
+            <td class="small">100元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">依托同煤集团晋华宫矿建设，可下井体验采煤工艺，展示大同煤炭工业历史。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>93</td>
+            <td class="strong">晋国博物馆</td>
+            <td>临汾</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">晋国博物馆位于曲沃县曲村镇，依托曲村至天马遗址晋侯墓地建设，2014年开放。馆内展出晋侯稣钟、鸟尊等青铜重器，系统呈现西周至春秋晋国历史，是研究晋文化的重要遗址博物馆。</td>
+            <td class="small addr">曲沃羊汤与饸饹面：羊汤以羊骨久熬，汤白味浓，配烧饼泡食；饸饹面以荞面或白面压制，浇羊肉臊子，是晋南曲沃的传统早餐。</td>
+            <td class="small addr">自驾至曲沃县曲村镇，或乘临汾至曲沃班车转城乡公交</td>
+            <td class="small addr">曲沃晋国宾馆(约¥180起)、曲村遗址客栈(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>98</td>
+            <td class="strong">普救寺</td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">普救寺位于永济峨嵋塬，始建于唐武则天时期，因元代王实甫《西厢记》中张生与崔莺莺的爱情故事闻名。寺内莺莺塔为明代重建的十三层砖塔，回音效应奇特，被称为爱情圣地。</td>
+            <td class="small addr">永济牛肉饺子与扯面：牛肉饺子皮薄馅大、汤汁充盈；扯面以手拉成宽条入锅，浇羊肉或西红柿卤，是永济街头常见的晋南风味。</td>
+            <td class="small addr">永济市区乘2路公交至普救寺，或自驾运城至永济</td>
+            <td class="small addr">永济普救寺宾馆(约¥180起)、永济鹳雀楼大酒店(约¥240起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>65</td>
+            <td class="strong">朔州老城</td>
+            <td>朔州</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">朔州老城始建于北齐天保年间，明洪武年间包砖筑城，城内街巷呈四大街八小巷格局，尚存古城墙残段、文昌阁与传统民居，是雁门关外重要的边塞商贸城镇遗存。</td>
+            <td class="small addr">朔州烫面饺与羊杂：烫面饺以开水烫面擀皮，包羊肉萝卜馅蒸制，皮软馅香；羊杂汤以羊骨久熬，配莜面窝窝，是雁北寒地的暖身吃法。</td>
+            <td class="small addr">朔州市区步行或乘1路公交至老城街区</td>
+            <td class="small addr">朔州宾馆(约¥260起)、汉庭酒店(朔州店，约¥190起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>66</td>
+            <td class="strong">杀虎口</td>
+            <td>朔州(右玉)</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">古称参合陉，为明长城九边重镇大同镇的重要关隘，清设税关，是“走西口”的起点，民谣“哥哥你走西口”即咏此地，现存杀虎堡与长城残段。</td>
+            <td class="small addr">右玉羊肉与莜面栲栳栳：右玉边鸡、羊肉以清水炖煮最鲜；栲栳栳以莜面推卷成筒蒸食，蘸羊肉汤。</td>
+            <td class="small addr">朔州乘右玉班车约1.5小时至杀虎口景区</td>
+            <td class="small addr">杀虎口边塞客栈(约¥180起)、右玉南山宾馆(约¥220起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>99</td>
+            <td class="strong">池神庙</td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>1.0</td>
+            <td class="small">30元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">池神庙位于运城盐池北岸，始建于唐大历十二年，为祭祀盐池之神而建，现存三大殿并列的独特格局，元代戏台与碑刻尚存，是中国保存完整的盐池神庙，见证运城盐业文明。</td>
+            <td class="small addr">运城羊肉泡与闻喜煮饼：羊肉泡以羊汤泡馍，配糖蒜辣椒；闻喜煮饼外裹芝麻、内馅糖稀，甜而不腻，清代曾为贡品。</td>
+            <td class="small addr">运城市区乘1路公交至池神庙，或沿盐池景观道步行</td>
+            <td class="small addr">运城盐池宾馆(约¥200起)、运城大酒店(约¥280起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>80</td>
+            <td class="strong">潞安府城隍庙<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="上党梆子" data-ich-info="国家级非遗·上党梆子：约1小时，参考价¥30起，潞安府城隍庙古戏台/长治市区剧场（以场次为准）"
+                data-ich-desc="上党梆子为晋东南梆子声腔代表，兼唱昆、梆、罗、卷、黄五腔，唱腔高亢激越，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich20.jpg"
+                data-ich-credit="图：Augustohai · CC BY-SA 4.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:%E5%A4%AA%E8%A1%8C%E5%A8%98%E4%BA%B2201518.jpg"
+                data-ich-spot="潞安府城隍庙" data-ich-city="长治">上党梆子</button></td>
+            <td>长治</td>
+            <td class="small">4.6</td>
+            <td>1.0</td>
+            <td class="small">30元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">潞安府城隍庙位于长治市区，始建于元至元二十二年，现存山门、戏台、献殿、大殿等，大殿为元代原构，斗拱雄大。庙内保存明清碑刻，为全国重点文保，是上党地区的城隍信仰中心。</td>
+            <td class="small addr">长治羊汤与甩饼：羊汤以羊骨熬煮，配葱花辣椒；潞城甩饼薄如纸，卷驴肉或肘花食用，相传由清代潞商宴客点心演变而来。</td>
+            <td class="small addr">长治市区步行或乘1路公交至城隍庙广场</td>
+            <td class="small addr">长治城隍庙快捷酒店(约¥170起)、长治宾馆(约¥260起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>73</td>
+            <td class="strong">狮脑山</td>
+            <td>阳泉</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">狮脑山位于阳泉市区西南，海拔一千一百余米。1940年百团大战中八路军在此与日军激战，今建有百团大战纪念碑与纪念馆，是重要的爱国主义教育基地，山顶可俯瞰阳泉城区全景。</td>
+            <td class="small addr">阳泉压饼与漂抿曲：压饼以面粉压成薄片烙制，酥脆耐存；漂抿曲以豆面或白面抿成小鱼状煮熟，浇酸菜卤，是阳泉传统面食。</td>
+            <td class="small addr">阳泉市区乘公交至狮脑山公园，或步行登山</td>
+            <td class="small addr">狮脑山宾馆(约¥180起)、阳泉北站快捷酒店(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>85</td>
+            <td class="strong">王莽岭</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>5.0</td>
+            <td class="small">旺季80元/淡季50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于陵川县东南，相传西汉王莽追赶刘秀曾驻兵于此得名，主峰海拔约1700米，以云海、日出、奇峰、挂壁公路著称，是太行山南端风光最集中的地段之一，为国家地质公园。</td>
+            <td class="small addr">陵川党参炖土鸡与黑山羊：陵川高寒山区盛产潞党参，农家以党参、黑山羊肉同炖，汤醇味厚，是当地冬令进补的传统吃法。</td>
+            <td class="small addr">晋城乘班车至陵川县城，转王莽岭景区班车约1小时</td>
+            <td class="small addr">王莽岭景区山庄(约¥260起)、陵川县城快捷酒店(约¥140起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>86</td>
+            <td class="strong">珏山</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">旺季60元/淡季40元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于泽州县东南丹河畔，因双峰对峙如玉璧得名，“珏山吐月”为晋城古景，山间青莲寺为北齐古刹，存唐宋彩塑，珏山亦为道教名山，庙宇依崖而建。</td>
+            <td class="small addr">巴公烧大葱：泽州巴公镇传统名菜，相传清代由当地厨人创制，取大葱切段过油、加糖醋勾芡，葱香浓郁、酸甜爽口，为晋城宴席常客。</td>
+            <td class="small addr">晋城市区乘19路公交至珏山景区，或打车约30分钟</td>
+            <td class="small addr">珏山景区度假村(约¥200起)、晋城市区酒店(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>69</td>
+            <td class="strong">芦芽山</td>
+            <td>忻州(宁武)</td>
+            <td class="small">4.6</td>
+            <td>5.0</td>
+            <td class="small">80元(万年冰洞另计120元)</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">6-9月</td>
+            <td class="small addr">主峰海拔2739米，因山形似芦芽得名，为汾河与桑干河分水岭；山中有约300万年前形成的万年冰洞，洞内四季结冰，与周边火山、悬棺、高山草甸构成立体景观。</td>
+            <td class="small addr">宁武毛健茶与莜面鱼鱼：毛健茶为当地野生岩青兰炒制；莜面鱼鱼以莜面搓成小鱼状蒸食，蘸羊肉汤。</td>
+            <td class="small addr">忻州乘宁武班车约2小时，转芦芽山景区车</td>
+            <td class="small addr">芦芽山景区度假酒店(约¥300起)、宁武东寨民宿(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>100</td>
+            <td class="strong">芮城城隍庙</td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于北宋，现存元代大殿与明代戏台；琉璃构件与木雕保存较好，是芮城古城的文化地标。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>94</td>
+            <td class="strong">蒲县东岳庙</td>
+            <td>临汾</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，现存元代大殿与明代彩塑；殿内地狱变相悬塑规模宏大，是晋南民俗信仰代表。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>74</td>
+            <td class="strong">藏山</td>
+            <td>阳泉</td>
+            <td class="small">4.6</td>
+            <td>4.0</td>
+            <td class="small">旺季80元/淡季50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于盂县城北，因春秋时期程婴藏匿赵氏孤儿赵武于此十五年而得名，山中有藏孤洞、报恩祠等古迹，峰峦叠嶂、松柏葱郁，是忠义文化发源地之一，为国家4A级景区。</td>
+            <td class="small addr">盂县莜面栲栳栳：盂县地处晋东山区，盛产莜麦，农家将莜面卷成筒状蒸食，蘸羊肉汤或酸辣汁，耐饥暖身，是当地传统主食。</td>
+            <td class="small addr">阳泉乘班车至盂县，转藏山景区专线约40分钟</td>
+            <td class="small addr">藏山景区宾馆(约¥180起)、盂县县城商务酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>87</td>
+            <td class="strong">蟒河</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>4.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">蟒河位于阳城县南部，属中条山东段，是国家级自然保护区，以猕猴、红豆杉等珍稀动植物闻名。峡谷溪流清澈、瀑布层叠，被誉为山西动植物资源宝库，兼具生态与观光价值。</td>
+            <td class="small addr">阳城烧肝与小米煎饼：烧肝以猪肝裹面糊油炸，外酥内嫩，蘸蒜汁食用；小米煎饼以小米面摊制，卷野菜或蘸蜂蜜，是阳城农家风味。</td>
+            <td class="small addr">自驾至阳城县蟒河镇，或乘晋城至阳城班车转景区车</td>
+            <td class="small addr">蟒河景区客栈(约¥180起)、阳城县城酒店(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>81</td>
+            <td class="strong">观音堂<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="长治堆锦" data-ich-info="国家级非遗·长治堆锦：约1小时，参考价¥50起，观音堂/长治堆锦研究所（需预约）"
+                data-ich-desc="长治堆锦以绸缎包裹棉花塑形，层层堆叠成浮雕画面，再施彩绘，色彩富丽、立体感强，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich21.jpg"
+                data-ich-credit="同类题材示意 · 图：Gary Todd · CC0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Silk_Embroidery_from_China.jpg"
+                data-ich-spot="观音堂" data-ich-city="长治">长治堆锦</button></td>
+            <td>长治</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于明代，正殿内保存明代悬塑与彩塑五百余尊，密集精美，是上党地区明代彩塑代表作。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>101</td>
+            <td class="strong">运城盐湖<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="运城盐池传统晒盐技艺" data-ich-info="省级非遗·运城盐池传统晒盐技艺：约1小时，参考价¥60起，运城盐湖景区非遗展陈与体验（以公告为准）"
+                data-ich-desc="运城盐池沿用“垦畦浇晒”古法，引卤水入畦，借日晒风干结晶成盐，已延续四千余年，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich23.jpg"
+                data-ich-credit="图：ysd1123 · CC BY-SA 4.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:%E8%BF%90%E5%9F%8E%E7%9B%90%E6%B9%96.jpg"
+                data-ich-spot="运城盐湖" data-ich-city="运城">运城盐池传统晒盐技艺</button></td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">免费开放(部分体验项目另收费)</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">古称解池、河东盐池，是世界三大硫酸钠型内陆盐湖之一，采盐史可追溯四千余年，《山海经》已有记载，历代为朝廷重要财源，夏季高温时湖水因嗜盐藻类与矿物质呈现红、粉、绿等斑斓色彩。</td>
+            <td class="small addr">河东羊肉泡与盐池滩羊：盐湖周边盐碱滩地牧草含盐，所产滩羊肉质细嫩少膻，当地人熬汤泡馍，形成独具风味的河东羊肉泡。</td>
+            <td class="small addr">运城市区乘22路公交至盐湖景区，或打车约15分钟</td>
+            <td class="small addr">运城盐湖亚朵酒店(约¥320起)、盐湖区快捷连锁酒店(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>82</td>
+            <td class="strong">通天峡</td>
+            <td>长治</td>
+            <td class="small">4.6</td>
+            <td>4.0</td>
+            <td class="small">旺季90元/淡季60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于平顺县虹霓大峡谷，主峡长约十余公里，绝壁对峙、飞瀑流泉，有“北方小九寨”之誉，峡谷内虹霓河穿行，兼有太行山嶂石岩地貌与原始次生林景观。</td>
+            <td class="small addr">平顺大红袍花椒与党参炖鸡：平顺山地盛产大红袍花椒，明代已有种植，麻香浓郁；当地以潞党参炖土鸡，汤鲜滋补，是太行农家待客菜。</td>
+            <td class="small addr">长治乘班车至平顺县城，转通天峡景区专线约40分钟</td>
+            <td class="small addr">通天峡景区客栈(约¥200起)、平顺县城商务酒店(约¥130起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>88</td>
+            <td class="strong">锡崖沟</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>2.5</td>
+            <td class="small">含于王莽岭景区</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">陵川县太行山深处的村落，村民历时30年凿出挂壁公路；现属王莽岭景区，可看峡谷与挂壁公路。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>75</td>
+            <td class="strong">阳泉市博物馆<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="平定砂器制作技艺" data-ich-info="国家级非遗·平定砂器制作技艺：约1小时，参考价¥50起，阳泉市博物馆可看展陈；体验在平定砂器工坊（需预约）"
+                data-ich-desc="平定砂器以本地黏土制坯，经高温烧制呈黑亮或银灰色，砂锅、药壶透气耐烧，2014年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich19.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="阳泉市博物馆" data-ich-city="阳泉">平定砂器制作技艺</button></td>
+            <td>阳泉</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">展示阳泉从古生物化石到煤炭工业的历史，是了解山城阳泉的窗口。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>95</td>
+            <td class="strong">陶寺遗址</td>
+            <td>临汾</td>
+            <td class="small">4.6</td>
+            <td>3.0</td>
+            <td class="small">60元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于襄汾县，距今约4300—3900年，是黄河中游规模最大的史前都邑遗址；观象台与朱书扁壶闻名，被视为“最早中国”的重要实证。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>89</td>
+            <td class="strong">青莲寺</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">30元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">青莲寺位于泽州县硖石山，分古青莲寺与上寺，始建于北齐天保年间，唐代净土宗高僧慧远曾在此注疏。寺内保存唐代彩塑六尊与宋代建筑，被誉为晋魏河山第一奇，为全国重点文保。</td>
+            <td class="small addr">泽州大阳馔面与烧大葱：馔面以手工拉制、汤煮配臊子，筋道爽滑；烧大葱将葱段油炸后加糖醋烹制，外酥内甜，是晋城传统名菜。</td>
+            <td class="small addr">自驾至泽州县金村镇硖石山，或乘晋城公交至青莲寺</td>
+            <td class="small addr">晋城青莲寺客栈(约¥160起)、晋城市区酒店(约¥220起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>90</td>
+            <td class="strong">高平崇明寺</td>
+            <td>晋城</td>
+            <td class="small">4.6</td>
+            <td>1.5</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于北宋，现存中佛殿为宋代木构，斗拱雄大，是晋东南早期木构代表。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>102</td>
+            <td class="strong">鹳雀楼</td>
+            <td>运城</td>
+            <td class="small">4.6</td>
+            <td>2.0</td>
+            <td class="small">旺季60元/淡季50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">故址在永济蒲州古城西黄河东岸，始建于北周，因唐代王之涣《登鹳雀楼》“白日依山尽，黄河入海流”而名扬天下，元初毁于战火，2002年按唐代风格复建，楼高七十三点九米，为我国仿唐建筑代表。</td>
+            <td class="small addr">永济牛肉饺子：蒲州地处秦晋要冲，回族商贩带来牛肉馅饺做法，选黄牛肉剁馅、皮薄馅大、酸汤调味，成为永济街头名吃。</td>
+            <td class="small addr">永济北站打车约20分钟，或运城乘城际公交至永济转景区专线</td>
+            <td class="small addr">永济鹳雀楼宾馆(约¥200起)、蒲州古镇民宿(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>119</td>
+            <td class="strong">丁村遗址</td>
+            <td>临汾</td>
+            <td class="small">4.5</td>
+            <td>2.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于襄汾县汾河东岸，1954年发现，是旧石器时代中期重要遗址；村内明清民居与民俗博物馆并存。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>116</td>
+            <td class="strong">卦山</td>
+            <td>吕梁</td>
+            <td class="small">4.5</td>
+            <td>3.0</td>
+            <td class="small">40元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">卦山位于交城县城北，因山形如卦象得名。山中天宁寺始建于唐贞观元年，历代增修，寺内古柏盘曲、殿宇层叠，米芾、傅山等曾题咏，是山西著名的佛教名山与古建群。</td>
+            <td class="small addr">交城莜面与骏枣：交城骏枣个大肉厚、甜香适口，为历史名产；莜面搓成栲栳栳蒸熟，蘸羊肉汤食用，是吕梁山区家常主食。</td>
+            <td class="small addr">交城县城步行或乘公交至卦山景区</td>
+            <td class="small addr">卦山宾馆(约¥180起)、交城县城酒店(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>106</td>
+            <td class="strong">后沟古村景区</td>
+            <td>晋中</td>
+            <td class="small">4.5</td>
+            <td>2.5</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，是榆次保存较完整的黄土旱塬古村落；窑洞、庙宇与排水系统依山而建，被誉为“农耕文明活化石”。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>111</td>
+            <td class="strong">固关长城</td>
+            <td>阳泉</td>
+            <td class="small">4.5</td>
+            <td>3.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">固关位于平定县新关村，是明代内长城的重要关隘，始建于明正统二年，与居庸关、紫荆关齐名。关城依山而筑，石砌城墙保存较好，是山西现存较完整的明代长城关隘之一。</td>
+            <td class="small addr">平定过油肉与黄瓜干：过油肉以肉片上浆滑油，配木耳蒜薹快炒，咸鲜微酸；平定黄瓜干以鲜黄瓜晾晒腌制，脆爽耐存，清代曾为贡品。</td>
+            <td class="small addr">自驾沿太旧高速至平定，转至新关村固关景区</td>
+            <td class="small addr">固关长城客栈(约¥150起)、平定县城宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>107</td>
+            <td class="strong">大寨</td>
+            <td>晋中</td>
+            <td class="small">4.5</td>
+            <td>3.0</td>
+            <td class="small">50元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">昔阳县大寨村，20世纪60年代“农业学大寨”的发源地；虎头山、梯田与陈永贵故居构成红色与农耕景观。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>112</td>
+            <td class="strong">大汖古村</td>
+            <td>阳泉</td>
+            <td class="small">4.5</td>
+            <td>2.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">大汖古村位于盂县梁家寨乡深山，村落依山而建，房屋以石垒砌、层层叠叠，有太行布达拉宫之称。村史相传逾千年，现存院落多建于明清，是北方山地农耕村落的活标本。</td>
+            <td class="small addr">盂县莜面与枣介糕：莜面推成窝窝蒸熟，蘸羊肉或酸菜汤；枣介糕以黄米面夹红枣蒸制，甜糯黏香，是盂县年节食品。</td>
+            <td class="small addr">自驾至盂县梁家寨乡大汖村，山路弯多需谨慎</td>
+            <td class="small addr">大汖古村石屋客栈(约¥160起)、盂县宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>105</td>
+            <td class="strong">宁武万年冰洞</td>
+            <td>忻州</td>
+            <td class="small">4.5</td>
+            <td>2.0</td>
+            <td class="small">120元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">宁武万年冰洞位于管涔山，洞深百余米，洞内冰柱、冰帘、冰瀑终年不化，形成于新生代第四纪冰川期，距今约三百万年。洞外夏季绿树成荫，与洞内冰雪形成奇观，是芦芽山地质公园核心景观。</td>
+            <td class="small addr">宁武毛健茶与莜面鱼鱼：毛健茶采自管涔山野生毛健草，炒制后代茶饮，微苦回甘；莜面鱼鱼以手搓成小鱼状蒸熟，浇羊肉蘑菇卤，为芦芽山一带主食。</td>
+            <td class="small addr">自驾至宁武县芦芽山景区，转乘景区观光车</td>
+            <td class="small addr">芦芽山国际酒店(约¥380起)、东寨镇农家客栈(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>113</td>
+            <td class="strong">平定天宁寺双塔</td>
+            <td>阳泉</td>
+            <td class="small">4.5</td>
+            <td>1.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于宋代，东西双塔形制相同，是平定古城的标志性古建筑。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>104</td>
+            <td class="strong">广武古城</td>
+            <td>朔州(山阴)</td>
+            <td class="small">4.5</td>
+            <td>3.0</td>
+            <td class="small">40元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">明洪武七年(1374年)建成，为雁门关北口的屯兵所城，城墙周长约1600米、设东西二门，旧城内保留明清街巷格局，与广武汉墓群、白草口长城同属雁门防御体系。</td>
+            <td class="small addr">山阴油炸糕与黍子面：以黄米面包豆沙油炸，外脆内糯，为雁北过节待客点心。</td>
+            <td class="small addr">山阴站乘广武方向班车约30分钟</td>
+            <td class="small addr">广武古城驿站(约¥150起)、山阴宾馆(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>117</td>
+            <td class="strong">杏花村汾酒文化景区<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="汾酒酿制技艺" data-ich-info="国家级非遗·汾酒酿制技艺：约1.5小时，参考价¥60起（含讲解/品鉴，以景区为准），杏花村汾酒文化景区"
+                data-ich-desc="汾酒以高粱、大麦、豌豆为料，采用清蒸二次清、地缸固态分离发酵工艺，酒体清香纯正，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich24.jpg"
+                data-ich-credit="同类题材示意 · 图：Wikimedia Commons 用户 · CC BY-SA 4.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Fen_Jiu1.jpg"
+                data-ich-spot="杏花村汾酒文化景区" data-ich-city="吕梁">汾酒酿制技艺</button></td>
+            <td>吕梁</td>
+            <td class="small">4.5</td>
+            <td>3.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">位于汾阳市杏花村镇，是汾酒产地，酿酒史可溯至南北朝，北齐武成帝曾以“汾清”为宫廷御酒，唐代杜牧“借问酒家何处有，牧童遥指杏花村”使其名扬，景区含汾酒博物馆与老作坊。</td>
+            <td class="small addr">汾酒与竹叶青：汾酒以高粱、大麦、豌豆为料，地缸分离发酵、清蒸二次清，为清香型白酒鼻祖；竹叶青以汾酒为基酒加药材配制，1915年汾酒曾获巴拿马万国博览会大奖。</td>
+            <td class="small addr">汾阳站打车约15分钟，或吕梁乘班车至杏花村镇</td>
+            <td class="small addr">杏花村酒都宾馆(约¥220起)、汾阳市区酒店(约¥170起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>114</td>
+            <td class="strong">桃林沟景区</td>
+            <td>阳泉</td>
+            <td class="small">4.5</td>
+            <td>2.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">阳泉近郊的生态休闲景区，以桃林、民俗村与水上项目为主，适合半日游。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>103</td>
+            <td class="strong">白云寺</td>
+            <td>太原</td>
+            <td class="small">4.5</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，明代重修，因位于太原城南得名南十方院；现存殿堂为明清格局，香火清幽。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>115</td>
+            <td class="strong">百团大战纪念馆</td>
+            <td>阳泉</td>
+            <td class="small">4.5</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于狮脑山，1995年建成，纪念1940年八路军百团大战；展陈与战壕遗址结合，是重要的红色教育基地。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>108</td>
+            <td class="strong">石膏山风景名胜区</td>
+            <td>晋中</td>
+            <td class="small">4.5</td>
+            <td>4.0</td>
+            <td class="small">60元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">太岳山北段名山，因山体石灰岩得名；森林覆盖率高，有龙吟谷、钟乳洞等景观，夏季清凉。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>109</td>
+            <td class="strong">红崖峡谷景区</td>
+            <td>晋中</td>
+            <td class="small">4.5</td>
+            <td>3.5</td>
+            <td class="small">60元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于灵石县，以红色砂岩峡谷与瀑布群著称，谷内步道沿溪而行，是太岳山避暑地。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋中">
+            <td>110</td>
+            <td class="strong">资寿寺</td>
+            <td>晋中</td>
+            <td class="small">4.5</td>
+            <td>2.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于灵石县，始建于唐代，现存明代建筑；殿内明代彩塑与壁画精美，十八罗汉曾流失海外后回归。</td>
+            <td class="small addr">平遥牛肉、莜面栲栳栳、太谷饼；晋商故里的面食与商旅文化。</td>
+            <td class="small addr">平遥/介休高铁+打车；县区景点建议自驾</td>
+            <td class="small addr">古城客栈约¥200–500/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>118</td>
+            <td class="strong">郭峪古城</td>
+            <td>晋城</td>
+            <td class="small">4.5</td>
+            <td>2.5</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于阳城县，明末为防御而建的城堡式村落；城墙、豫楼与汤帝庙保存完整，与皇城相府相邻。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>120</td>
+            <td class="strong">霍州署</td>
+            <td>临汾</td>
+            <td class="small">4.5</td>
+            <td>2.0</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，现存元代大堂为全国现存较早的州署大堂；与故宫、保定直隶总督署并称古代官衙建筑代表。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>124</td>
+            <td class="strong">冠山</td>
+            <td>阳泉</td>
+            <td class="small">4.4</td>
+            <td>2.0</td>
+            <td class="small">免费(部分景点另计)</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于平定县城西南，因山形似冠得名，山间有资福寺、夫子洞、吕祖洞等，宋元以来即为文人讲学游憩之地，元好问曾游此并留诗作，是平定文脉所在。</td>
+            <td class="small addr">平定黄瓜干：清康熙年间平定人始创，选鲜黄瓜去瓤晾晒、压制成干，色泽翠绿、清脆爽口，曾为贡品，被誉为“龙筋”，是当地佐餐名产。</td>
+            <td class="small addr">平定县城打车约10分钟可达山门，步行登山</td>
+            <td class="small addr">平定县城酒店(约¥160起)、阳泉市区连锁酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>122</td>
+            <td class="strong">大同土林</td>
+            <td>大同</td>
+            <td class="small">4.4</td>
+            <td>2.0</td>
+            <td class="small">40元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">大同土林位于云州区杜庄乡，是黄土高原流水侵蚀形成的土柱地貌。沟壑中土柱林立、形态各异，因含钙质胶结层而直立不倒，日出日落时呈现金黄与赭红色泽，被誉为北方的魔鬼城。</td>
+            <td class="small addr">大同烧麦：明末清初由归化城传入，皮薄如纸、形似石榴，内填羊肉大葱馅，出笼后晶莹透油，配砖茶食用，是大同早点的代表。</td>
+            <td class="small addr">自驾或包车至云州区杜庄乡石板沟，距市区约30公里</td>
+            <td class="small addr">大同云州宾馆(约¥180起)、大同御东新区酒店(约¥300起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>129</td>
+            <td class="strong">天脊山</td>
+            <td>长治</td>
+            <td class="small">4.4</td>
+            <td>4.0</td>
+            <td class="small">80元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">天脊山位于平顺县东南太行山巅，主峰海拔一千八百余米，山势峥嵘、峡谷幽深，有太行天脊之称。景区内飞瀑、奇峰与原始森林并存，夏季凉爽，是避暑与徒步胜地。</td>
+            <td class="small addr">平顺潞党参炖土鸡与莜面鱼鱼：潞党参为党参正宗产地，与土鸡同炖汤色清亮、补气养身；莜面鱼鱼手搓蒸熟，浇羊肉山蘑卤，是太行山区待客饭食。</td>
+            <td class="small addr">自驾至平顺县东寺头乡天脊山景区</td>
+            <td class="small addr">天脊山景区客栈(约¥180起)、平顺县城宾馆(约¥160起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>125</td>
+            <td class="strong">小河古村</td>
+            <td>阳泉</td>
+            <td class="small">4.4</td>
+            <td>2.0</td>
+            <td class="small">40元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">位于平定县义井镇小河村，是民国才女石评梅的故里，村落依山而建，明清院落层叠，石阶巷陌纵横，保留关帝庙、石家花园等古建，为保存较好的北方山地古村落。</td>
+            <td class="small addr">平定三八席：平定传统宴席，相传源于明清商贾待客，八碟八碗分三次上席，荤素搭配、汤菜俱全，讲究礼数，至今仍是当地婚嫁节庆席面。</td>
+            <td class="small addr">阳泉市区乘公交至小河村站，步行约10分钟</td>
+            <td class="small addr">小河古村石窑民宿(约¥150起)、阳泉市区酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>126</td>
+            <td class="strong">晋绥边区革命纪念馆</td>
+            <td>吕梁</td>
+            <td class="small">4.4</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于兴县蔡家崖，依托晋绥边区政府旧址建立，展示晋绥抗日根据地历史。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>132</td>
+            <td class="strong">永和黄河乾坤湾景区</td>
+            <td>临汾</td>
+            <td class="small">4.4</td>
+            <td>3.0</td>
+            <td class="small">60元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">黄河在永和县境内形成巨型S形弯道，被誉为“天下黄河第一湾”；观景台可俯瞰黄河与黄土高原。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>127</td>
+            <td class="strong">玄中寺</td>
+            <td>吕梁</td>
+            <td class="small">4.4</td>
+            <td>2.0</td>
+            <td class="small">40元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">玄中寺位于交城县石壁山，始建于北魏延兴二年，为净土宗祖庭，昙鸾、道绰、善导三代高僧在此弘法。日本佛教净土宗亦尊其为祖庭，寺内碑刻与古建筑保存完好。</td>
+            <td class="small addr">交城沙棘汁与黄米油糕：沙棘果酸甜多汁、富含维生素，当地榨汁待客；黄米油糕以黍米面包豆沙油炸，外酥内糯，是吕梁年节与婚宴的必备食品。</td>
+            <td class="small addr">自驾至交城县石壁山玄中寺，或乘交城公交至寺下</td>
+            <td class="small addr">玄中寺佛教客栈(约¥150起)、交城华鑫酒店(约¥200起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>130</td>
+            <td class="strong">砥洎城<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="阳城生铁冶铸技艺" data-ich-info="国家级非遗·阳城生铁冶铸技艺：约1小时，参考价¥40起，砥洎城/润城冶铸工坊（需预约）"
+                data-ich-desc="阳城生铁冶铸以坩埚炼铁、泥范铸造，铁器坚韧耐用，砥洎城更以冶铁坩埚砌墙闻名，2006年列入首批国家级非遗。"
+                data-ich-img="../static/img/heritage/ich25.jpg"
+                data-ich-credit="" data-ich-credit-url=""
+                data-ich-spot="砥洎城" data-ich-city="晋城">阳城生铁冶铸技艺</button></td>
+            <td>晋城</td>
+            <td class="small">4.4</td>
+            <td>2.0</td>
+            <td class="small">40元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>古镇</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于阳城县润城镇，明代用冶铁坩埚砌筑城墙，三面环水，形似砥柱，是中国古代冶铁与防御建筑的奇观。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>134</td>
+            <td class="strong">秋风楼</td>
+            <td>运城</td>
+            <td class="small">4.4</td>
+            <td>1.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于万荣后土祠内，因汉武帝《秋风辞》得名；现存为清代重建，三层楼阁可眺望黄河与汾河交汇。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>123</td>
+            <td class="strong">老牛湾</td>
+            <td>忻州(偏关)</td>
+            <td class="small">4.4</td>
+            <td>4.0</td>
+            <td class="small">90元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">黄河与长城“握手”之地，黄河在此急转南下形成大弯，明代老牛湾堡与望河楼建于悬崖之上，被誉为“黄河入晋第一湾”，附近有万家寨水利枢纽。</td>
+            <td class="small addr">偏关羊肉与酸捞饭：偏关羊肉以放牧山羊清炖；酸捞饭以小米发酵后煮食，为晋西北农家解暑主食。</td>
+            <td class="small addr">忻州乘偏关班车约3小时，转老牛湾景区车</td>
+            <td class="small addr">老牛湾窑洞客栈(约¥200起)、偏关宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="临汾">
+            <td>133</td>
+            <td class="strong">苏三监狱</td>
+            <td>临汾</td>
+            <td class="small">4.4</td>
+            <td>1.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于洪洞县，始建于明代，因戏曲《玉堂春》中苏三故事闻名；现存明代牢房与刑具展陈。</td>
+            <td class="small addr">牛肉丸子面、霍州饸饹、襄汾臊子面；晋南面食。</td>
+            <td class="small addr">临汾西站高铁+打车；壶口/云丘山建议包车</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>128</td>
+            <td class="strong">贾家庄</td>
+            <td>吕梁</td>
+            <td class="small">4.4</td>
+            <td>3.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">贾家庄位于汾阳市，是全国文明村。二十世纪五十年代起植树治碱、发展集体经济，今建成贾家庄文化生态旅游区，含马烽纪念馆、贾街民俗街与工业遗址，展现晋中乡村的变迁。</td>
+            <td class="small addr">汾阳汾酒与石头饼：汾阳为汾酒故乡，酒香清冽；石头饼以烧热石子烙制面饼，酥脆焦香，相传为古代行军干粮，是汾阳家常点心。</td>
+            <td class="small addr">汾阳市区乘公交或打车至贾家庄，距市区约5公里</td>
+            <td class="small addr">贾家庄村民宿(约¥180起)、汾阳杏花村酒店(约¥260起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>131</td>
+            <td class="strong">阳城海会寺</td>
+            <td>晋城</td>
+            <td class="small">4.4</td>
+            <td>1.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，现存明代琉璃塔与宋代经幢，塔身琉璃构件色彩绚丽。</td>
+            <td class="small addr">高平十大碗、阳城烧肝、小米饭；晋东南饮食。</td>
+            <td class="small addr">市区公交/打车；太行古堡群建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>121</td>
+            <td class="strong">龙山石窟</td>
+            <td>太原</td>
+            <td class="small">4.4</td>
+            <td>2.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">中国现存规模最大的元代道教石窟群，开凿于元太宗年间，由道士宋德方主持；造像题材为道教诸神。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>137</td>
+            <td class="strong">偏关乾坤湾</td>
+            <td>忻州</td>
+            <td class="small">4.3</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">乾坤湾位于偏关县老牛湾下游，黄河在此绕山回转形成巨大的S形弯道，形似太极图。两岸为黄土丘陵与明代长城墩台，是黄河入晋后最壮观的曲流地貌之一，被誉为黄河第一湾。</td>
+            <td class="small addr">偏关羊杂碎与碗托：羊杂碎以羊骨汤烩煮内脏，撒辣椒与香菜；碗托用荞面糊蒸成，切条浇醋蒜汁，酸辣爽口，是晋西北黄河岸边的家常小吃。</td>
+            <td class="small addr">自驾沿黄河一号旅游公路至偏关县万家寨镇</td>
+            <td class="small addr">偏关黄河客栈(约¥180起)、万家寨水利宾馆(约¥220起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>141</td>
+            <td class="strong">历山</td>
+            <td>晋城</td>
+            <td class="small">4.3</td>
+            <td>5.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">6-9月</td>
+            <td class="small addr">历山位于沁水、垣曲、翼城交界，主峰舜王坪海拔两千三百余米。相传舜帝曾在此耕历山，山中保存华北面积最大的原始森林与高山草甸，有华北绿肺之称，为国家级自然保护区。</td>
+            <td class="small addr">沁水黑山羊与和子饭：黑山羊放牧山间，肉质紧实，清炖汤鲜；和子饭以小米、面条、豆角同煮，稠糊暖胃，是晋东南农家早晚餐。</td>
+            <td class="small addr">自驾至沁水县下川乡历山景区，转乘景区车</td>
+            <td class="small addr">历山舜王坪客栈(约¥160起)、沁水县城宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>142</td>
+            <td class="strong">天官王府</td>
+            <td>晋城</td>
+            <td class="small">4.3</td>
+            <td>2.0</td>
+            <td class="small">40元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">天官王府位于阳城县润城镇上庄村，为明代吏部尚书王国光故居，现存元代至清代院落四十余处，民居、庙宇、暗堡相连，是沁河流域保存较完整的古村落群，2012年列入中国历史文化名村。</td>
+            <td class="small addr">阳城润城枣糕与八八宴：枣糕以黄米面夹红枣蒸制，甜糯黏香；八八宴为当地传统席面，八凉八热讲究荤素搭配，是沁河古堡人家的待客礼俗。</td>
+            <td class="small addr">自驾至阳城县润城镇上庄村，或乘晋城至润城班车</td>
+            <td class="small addr">天官王府古堡客栈(约¥170起)、润城镇宾馆(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>140</td>
+            <td class="strong">太行水乡</td>
+            <td>长治</td>
+            <td class="small">4.3</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">太行水乡位于平顺县浊漳河沿岸，峡谷中溪流纵横、瀑布成群，因浊漳河穿行太行山形成北方小三峡景观。沿岸有传统村落与古栈道遗迹，兼具山水与民俗风情。</td>
+            <td class="small addr">平顺花椒与河洛面：平顺大红袍花椒麻香浓郁，为调味名产；河洛面以豆面或荞面压制，浇羊肉或酸菜卤，是浊漳河畔家常面食。</td>
+            <td class="small addr">自驾沿平顺浊漳河旅游公路，或乘平顺至石城班车</td>
+            <td class="small addr">太行水乡农家客栈(约¥150起)、平顺石城宾馆(约¥170起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>138</td>
+            <td class="strong">安国寺</td>
+            <td>吕梁</td>
+            <td class="small">4.3</td>
+            <td>2.0</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于离石区乌崖山，始建于唐，现存明清建筑；寺内铜塔与壁画较有特色，环境清幽。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>135</td>
+            <td class="strong">广武汉墓群</td>
+            <td>朔州</td>
+            <td class="small">4.3</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于山阴县广武古城北，分布有汉墓数百座，是研究汉代雁门郡的重要墓葬群。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>139</td>
+            <td class="strong">白龙山风景区</td>
+            <td>吕梁</td>
+            <td class="small">4.3</td>
+            <td>3.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于岚县，因山势与白龙庙得名；森林与草甸相间，夏季凉爽，是晋西避暑地。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>136</td>
+            <td class="strong">金沙滩生态旅游区</td>
+            <td>朔州</td>
+            <td class="small">4.3</td>
+            <td>3.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">金沙滩位于怀仁市，相传为宋辽金沙滩之战古战场，杨家将故事在此流传。景区以沙地生态治理为基础，建有宋辽文化园、点将台与杨家将雕塑群，兼具历史纪念与休闲功能。</td>
+            <td class="small addr">怀仁糖干炉：以面粉、胡麻油与红糖为料，包馅后入炉烤制，外皮酥脆、内里绵甜，形如满月，相传由明代边塞军旅干粮演变而来，是朔州名点。</td>
+            <td class="small addr">自驾至怀仁市金沙滩镇，或乘怀仁公交至景区</td>
+            <td class="small addr">怀仁金沙滩度假酒店(约¥280起)、怀仁宾馆(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>145</td>
+            <td class="strong">孝义三皇庙</td>
+            <td>吕梁</td>
+            <td class="small">4.2</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于元代，供奉伏羲、神农、黄帝；殿内元代壁画与琉璃构件保存较好，为全国重点文保。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>143</td>
+            <td class="strong">岩山寺</td>
+            <td>忻州</td>
+            <td class="small">4.2</td>
+            <td>2.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于繁峙县天岩村，始建于金代；文殊殿内金代壁画描绘宫廷与市井生活，被誉为“金代清明上河图”。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>144</td>
+            <td class="strong">翠枫山</td>
+            <td>阳泉</td>
+            <td class="small">4.2</td>
+            <td>3.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">翠枫山位于阳泉郊区，属太行山中段，森林覆盖率逾九成，以秋季红叶与天然次生林著称。山中有瀑布、溶洞与观景台，是阳泉市民近郊登山赏景的森林公园。</td>
+            <td class="small addr">阳泉酿白菜与糊嘟：酿白菜以白菜叶包肉馅蒸制，清鲜软烂；糊嘟用玉米面与豆角、土豆同煮成糊，配辣椒，是阳泉农家饭食。</td>
+            <td class="small addr">阳泉市区乘3路公交至翠枫山景区</td>
+            <td class="small addr">翠枫山度假村(约¥200起)、阳泉市区酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>150</td>
+            <td class="strong">于成龙故居</td>
+            <td>吕梁</td>
+            <td class="small">4.1</td>
+            <td>1.5</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于方山县来堡村，清代廉吏于成龙的出生地；窑洞院落与展陈讲述其清廉仕途。</td>
+            <td class="small addr">汾酒、孝义火烧、柳林碗团；晋西黄土高原风味。</td>
+            <td class="small addr">离石/汾阳高铁+打车；碛口等建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>146</td>
+            <td class="strong">怀仁九龙壁<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="怀仁旺火习俗" data-ich-info="国家级非遗·怀仁旺火习俗：约1小时（春节、元宵期间），免费，怀仁九龙壁广场及周边（以官方活动公告为准）"
+                data-ich-desc="怀仁旺火以块煤垒成塔状，除夕夜点燃，火光冲天，寓意新的一年兴旺红火，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich26.jpg"
+                data-ich-credit="图：黄河山曲 · CC BY-SA 3.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Lunar_New_Year_charcoal_bonfire_and_theater_play_as_prayer_for_good_harvest_at_a_folk_temple_in_Hequ,_Xinzhou,_Shanxi,_China.jpg"
+                data-ich-spot="怀仁九龙壁" data-ich-city="朔州">怀仁旺火习俗</button></td>
+            <td>朔州</td>
+            <td class="small">4.1</td>
+            <td>1.0</td>
+            <td class="small">10元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">建于明代，原为怀仁城内寺庙照壁，壁面琉璃九龙保存较好，是晋北少见的明代琉璃建筑。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="晋城">
+            <td>151</td>
+            <td class="strong">柳氏民居</td>
+            <td>晋城</td>
+            <td class="small">4.1</td>
+            <td>2.0</td>
+            <td class="small">60元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">位于沁水县土沃乡西文兴村，为唐代文学家柳宗元后裔聚居地，明清民居建筑群保存完整，现存宅院十余座，木雕、砖雕、石雕精美，2006年列为全国重点文物保护单位。</td>
+            <td class="small addr">沁水小米稠饭：沁河沿岸盛产黄小米，农家以小米慢火熬成稠饭，佐酸菜、豆角，是明清以来山区人家日常主食，朴实养人。</td>
+            <td class="small addr">晋城乘班车至沁水县城，转土沃乡方向班车约1小时</td>
+            <td class="small addr">柳氏民居景区客栈(约¥160起)、沁水县城商务酒店(约¥140起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>148</td>
+            <td class="strong">河边民俗馆<br><button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                data-ich-name="定襄面塑" data-ich-info="省级非遗·定襄面塑：约1小时，参考价¥40起，河边民俗馆（需预约）"
+                data-ich-desc="定襄面塑以发酵面团捏塑人物、花鸟、生肖，蒸熟后点彩，用于节庆与人生礼仪，2008年列入国家级非遗。"
+                data-ich-img="../static/img/heritage/ich27.jpg"
+                data-ich-credit="配图来源：公开网络，仅作演示" data-ich-credit-url=""
+                data-ich-spot="河边民俗馆" data-ich-city="忻州">定襄面塑</button></td>
+            <td>忻州</td>
+            <td class="small">4.1</td>
+            <td>2.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">河边民俗馆设于定襄河边村阎锡山故居。故居自1913年后陆续兴建，为中西合璧的院落群，现存二十七座院落、近千间房屋。馆内陈列晋北婚俗、岁时节令与民间工艺，是了解晋北民俗的重要场所。</td>
+            <td class="small addr">定襄蒸肉与高粱面鱼：蒸肉以猪肉、土豆与粉面拌合上笼蒸制，切片蘸蒜醋；高粱面鱼以手搓成条煮熟，浇西红柿卤，是定襄农家传统饭食。</td>
+            <td class="small addr">定襄县城乘公交至河边村，或自驾忻州至河边</td>
+            <td class="small addr">定襄河边客栈(约¥160起)、忻州温泉酒店(约¥300起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="忻州">
+            <td>149</td>
+            <td class="strong">白求恩模范病室旧址</td>
+            <td>忻州</td>
+            <td class="small">4.1</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">1938年白求恩在五台县松岩口村创建模范病室，是抗战时期八路军医疗事业的重要见证，现为全国重点文保。</td>
+            <td class="small addr">定襄蒸肉、莜面、五台山素斋；晋北杂粮与佛教素斋。</td>
+            <td class="small addr">五台山/雁门关建议自驾或包车</td>
+            <td class="small addr">景区周边民宿约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>147</td>
+            <td class="strong">苍头河</td>
+            <td>朔州</td>
+            <td class="small">4.1</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">右玉县境内的黄河支流，沿岸湿地与人工林构成塞上绿洲景观，是右玉精神的重要见证地。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="大同">
+            <td>153</td>
+            <td class="strong">代王府</td>
+            <td>大同</td>
+            <td class="small">4.0</td>
+            <td>3.0</td>
+            <td class="small">80元（参考）</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">明太祖第十三子代王朱桂的王府，始建于洪武二十五年；现存建筑为复建，可看明代王府格局与演艺。</td>
+            <td class="small addr">大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</td>
+            <td class="small addr">市区公交可达，恒山/悬空寺建议包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>155</td>
+            <td class="strong">八路军太行纪念馆</td>
+            <td>长治</td>
+            <td class="small">4.0</td>
+            <td>2.0</td>
+            <td class="small">免费(凭身份证领票)</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">四季皆宜</td>
+            <td class="small addr">位于武乡县城，1988年建成开放，是我国唯一全面反映八路军抗战史的大型专题纪念馆，馆藏文物史料丰富，再现太行山根据地军民抗战历程，为全国爱国主义教育示范基地。</td>
+            <td class="small addr">武乡枣糕：武乡盛产黄米与红枣，农家将黄米面与红枣分层蒸制，软糯香甜，抗战时期曾作支前干粮，是当地节庆必备。</td>
+            <td class="small addr">长治乘班车至武乡县城，馆址位于县城西，步行可达</td>
+            <td class="small addr">武乡八路军文化园客栈(约¥180起)、武乡县城快捷酒店(约¥140起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="太原">
+            <td>152</td>
+            <td class="strong">太山龙泉寺</td>
+            <td>太原</td>
+            <td class="small">4.0</td>
+            <td>3.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">始建于唐代，因山势如太山而得名；寺内有唐代舍利地宫与金代经幢，秋日红叶与古建相映。</td>
+            <td class="small addr">刀削面、头脑、莜面栲栳栳；太原是晋商与醋文化重镇。</td>
+            <td class="small addr">市区地铁/公交可达；周边景区建议自驾或打车</td>
+            <td class="small addr">市区连锁约¥200–400/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>154</td>
+            <td class="strong">旧关村古驿道遗址</td>
+            <td>阳泉</td>
+            <td class="small">4.0</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于平定县旧关村，是太行八陉之一井陉古道的重要节点，石砌驿道与关隘遗迹保存至今。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="运城">
+            <td>156</td>
+            <td class="strong">禹王城遗址</td>
+            <td>运城</td>
+            <td class="small">4.0</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于夏县，相传为禹都安邑所在；现存战国至汉代城垣与手工业遗址，是研究早期国家的重要遗址。</td>
+            <td class="small addr">闻喜煮饼、解州羊肉泡、永济饺子；晋南小麦与盐池文化。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾或包车</td>
+            <td class="small addr">市区连锁约¥180–350/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>157</td>
+            <td class="strong">右玉南山森林公园</td>
+            <td>朔州</td>
+            <td class="small">3.9</td>
+            <td>3.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">6-9月</td>
+            <td class="small addr">右玉南山森林公园位于右玉县城南，是右玉绿色接力造林工程的缩影。新中国成立后历届县委带领群众植树七十余年，将风沙荒原变为森林覆盖率过半的绿洲，孕育出右玉精神。</td>
+            <td class="small addr">右玉羊肉：当地羊群放牧于丘陵草坡，以沙棘叶与野草为食，肉质紧实少膻。清炖时只加葱姜与盐，汤色乳白，配莜面窝窝与胡麻油烙饼，为雁北待客上品。</td>
+            <td class="small addr">自驾至右玉县城南，或乘县城公交至南山公园</td>
+            <td class="small addr">右玉南山宾馆(约¥200起)、右玉县快捷酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>158</td>
+            <td class="strong">右玉宝宁寺</td>
+            <td>朔州</td>
+            <td class="small">3.9</td>
+            <td>1.5</td>
+            <td class="small">20元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">始建于明代，寺内曾藏明代水陆画百余幅，是晋北重要的佛教艺术遗存。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>159</td>
+            <td class="strong">石评梅纪念馆</td>
+            <td>阳泉</td>
+            <td class="small">3.9</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">位于平定县，纪念“民国四大才女”之一石评梅；展陈其生平与文学作品，院落为传统民居。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="阳泉">
+            <td>161</td>
+            <td class="strong">保晋文化园</td>
+            <td>阳泉</td>
+            <td class="small">3.8</td>
+            <td>1.5</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">以山西保晋矿务公司历史为主题，展示近代民族矿业与阳泉煤炭工业的兴起。</td>
+            <td class="small addr">平定过油肉、砂锅、压饼；太行山城的家常味。</td>
+            <td class="small addr">市区公交/打车；古村与关隘建议自驾</td>
+            <td class="small addr">市区连锁约¥150–300/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>162</td>
+            <td class="strong">崇庆寺</td>
+            <td>长治</td>
+            <td class="small">3.8</td>
+            <td>2.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>人文</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">位于长子县紫云山，始建于北宋；三大士殿内宋代彩塑十八罗汉神态各异，被誉为“宋塑之冠”。</td>
+            <td class="small addr">上党腊驴肉、潞城甩饼、羊汤；上党盆地饮食。</td>
+            <td class="small addr">市区公交/打车；太行山景区建议自驾</td>
+            <td class="small addr">市区连锁约¥160–320/晚（参考）</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>160</td>
+            <td class="strong">桑干河湿地</td>
+            <td>朔州</td>
+            <td class="small">3.8</td>
+            <td>2.0</td>
+            <td class="small">免费</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">桑干河发源于宁武管涔山，流经朔州、大同入永定河，古称灅水，《水经注》已有记载。朔州段湿地经治理恢复芦苇荡与滩涂，成为候鸟栖息地，也是桑干河畔农耕文明的见证。</td>
+            <td class="small addr">朔州酸饭与黄米油糕：酸饭以小米发酵后煮粥，微酸开胃，是雁北农家夏季主食；黄米油糕用黍米面蒸熟包豆沙油炸，外酥内软，为节庆待客之食。</td>
+            <td class="small addr">自驾沿桑干河旅游公路，或乘朔州至山阴班车</td>
+            <td class="small addr">山阴桑干河客栈(约¥160起)、朔州城区酒店(约¥220起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="长治">
+            <td>163</td>
+            <td class="strong">老顶山</td>
+            <td>长治</td>
+            <td class="small">3.7</td>
+            <td>3.0</td>
+            <td class="small">30元</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">4-10月</td>
+            <td class="small addr">老顶山位于长治市区东北，属太行山西麓。相传神农氏炎帝在此尝百草、教农耕，山间有炎帝铜像与神农洞，森林覆盖率高，是长治的城市森林公园与炎帝文化纪念地。</td>
+            <td class="small addr">长治腊驴肉与糊辣汤：腊驴肉色泽红润、咸香耐嚼，明清即为上党名产；糊辣汤以面筋、海带、豆腐皮勾芡，加胡椒辣味，是长治早餐。</td>
+            <td class="small addr">长治市区乘2路、18路公交至老顶山景区</td>
+            <td class="small addr">长治老顶山庄(约¥220起)、长治东站快捷酒店(约¥180起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="吕梁">
+            <td>165</td>
+            <td class="strong">庞泉沟</td>
+            <td>吕梁</td>
+            <td class="small">—</td>
+            <td>5.0</td>
+            <td class="small">50元</td>
+            <td><span class="tag tag-paid">中</span></td>
+            <td>山水</td>
+            <td class="small">6-9月</td>
+            <td class="small addr">位于交城县西北关帝山腹地，是以保护褐马鸡为主的自然保护区，森林茂密、溪流纵横，海拔较高、夏季清凉，有“华北绿肺”之称，是黄土高原上少见的原始林区。</td>
+            <td class="small addr">交城骏枣：交城自古产枣，明代已列为贡品，枣大肉厚、色深味甜，可鲜食或制干；当地亦以莜面、山药蛋入饭，山野风味质朴。</td>
+            <td class="small addr">太原或吕梁乘班车至交城县城，转庞泉沟方向班车约1.5小时</td>
+            <td class="small addr">庞泉沟保护区度假村(约¥180起)、交城县城酒店(约¥150起)</td>
+        </tr>
+        
+        <tr data-spot-row data-city="朔州">
+            <td>164</td>
+            <td class="strong">怀仁清凉山</td>
+            <td>朔州</td>
+            <td class="small">—</td>
+            <td>3.0</td>
+            <td class="small">30元（参考）</td>
+            <td><span class="tag tag-free">低</span></td>
+            <td>山水</td>
+            <td class="small">5-10月</td>
+            <td class="small addr">怀仁市东南的名山，山势险峻，有石窟与寺院遗迹，夏季清凉。</td>
+            <td class="small addr">右玉羊肉、莜面、胡麻油；雁北农牧交错带风味。</td>
+            <td class="small addr">市区打车/公交；县区景点建议自驾</td>
+            <td class="small addr">市区连锁约¥160–300/晚（参考）</td>
+        </tr>
+        
+        
+    </tbody>
+</table>
+
+<script>
+(function () {
+    var rows = document.querySelectorAll('[data-spot-row]');
+    var countEl = document.getElementById('spotCount');
+    var explorer = document.getElementById('spotMapExplorer');
+    explorer.addEventListener('citychange', function (e) {
+        var city = e.detail.city;
+        var shown = 0;
+        Array.prototype.forEach.call(rows, function (row) {
+            var on = (city === 'all' || row.dataset.city === city);
+            row.style.display = on ? '' : 'none';
+            if (on) shown++;
+        });
+        countEl.textContent = city === 'all'
+            ? '当前显示全部 ' + shown + ' 处景观'
+            : '当前显示 ' + city + ' 的 ' + shown + ' 处景观';
+    });
+})();
+</script>
+
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>

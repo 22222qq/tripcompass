@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>行程规划 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="">规划行程</a>
+        <a href="spots.html" class="">景点库</a>
+        <a href="routes.html" class="active">线路</a>
+        <a href="food.html" class="">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="guide-head">
+    <h2 class="page-title">🧭 行程规划 <small class="muted">10 条主题线路 · 覆盖山西 11 市</small></h2>
+    <p class="guide-intro">不只古城：古建、石窟、太行山水、黄河古镇与晋南寻根都已成线。可以直接用一条成型线路生成行程，也可以只选一座城市，让智能体按你的时间与预算重新排。</p>
+    <div class="guide-actions">
+        <a class="btn btn-primary btn-sm" href="planner.html">自由规划 · 输入一句话生成行程</a>
+        <a class="btn btn-ghost btn-sm" href="home.html">← 返回首页海报</a>
+    </div>
+</div>
+
+<h3 class="guide-section-title">主题线路 <small class="muted">点按钮即按该线路生成行程，价格与时长可再改</small></h3>
+<div class="route-grid">
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>晋北古建线</h3>
+            <span class="tag tag-time">3 天</span>
+        </div>
+        <p class="route-sub">大同 · 浑源 · 应县 · 出发地太原 · 参考预算 ¥1600/人</p>
+        <ol class="route-steps">
+            <li>云冈石窟</li><li>悬空寺</li><li>应县木塔</li><li>大同古城墙</li>
+        </ol>
+        <p class="route-desc">北魏石窟、悬空寺与辽代木塔连成一线，看的是石窟艺术、崖壁建筑与木构技艺的三重层次。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="大同">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="3">
+            <input type="hidden" name="budget" value="1600">
+            <input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>晋商古城线</h3>
+            <span class="tag tag-time">3 天</span>
+        </div>
+        <p class="route-sub">平遥 · 祁县 · 灵石 · 榆次 · 出发地太原 · 参考预算 ¥1800/人</p>
+        <ol class="route-steps">
+            <li>平遥古城</li><li>乔家大院</li><li>王家大院</li><li>榆次老城</li>
+        </ol>
+        <p class="route-desc">从平遥古城的明清街巷走到乔家、王家两座大院，把票号、镖局与晋商宅院串成一条完整的晋商脉络。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="晋中">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="3">
+            <input type="hidden" name="budget" value="1800">
+            <input type="hidden" name="prefs" value="古镇"><input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>五台佛光线</h3>
+            <span class="tag tag-time">2 天</span>
+        </div>
+        <p class="route-sub">五台 · 代县 · 出发地太原 · 参考预算 ¥1000/人</p>
+        <ol class="route-steps">
+            <li>五台山</li><li>佛光寺</li><li>南禅寺</li><li>雁门关</li>
+        </ol>
+        <p class="route-desc">台怀镇寺院群之外，别错过唐代的佛光寺与南禅寺，再北上雁门关看长城关隘。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="忻州">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="2">
+            <input type="hidden" name="budget" value="1000">
+            <input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>长城边塞线</h3>
+            <span class="tag tag-time">2 天</span>
+        </div>
+        <p class="route-sub">右玉 · 山阴 · 应县 · 出发地太原 · 参考预算 ¥900/人</p>
+        <ol class="route-steps">
+            <li>杀虎口</li><li>广武古城</li><li>广武长城</li><li>应县木塔</li>
+        </ol>
+        <p class="route-desc">走西口的杀虎口、汉墓群与广武古城，长城、烽燧与屯兵所城构成晋北边塞的完整样本。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="朔州">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="2">
+            <input type="hidden" name="budget" value="900">
+            <input type="hidden" name="prefs" value="人文"><input type="hidden" name="prefs" value="古镇">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>太行山水线</h3>
+            <span class="tag tag-time">2 天</span>
+        </div>
+        <p class="route-sub">长治 · 壶关 · 平顺 · 出发地太原 · 参考预算 ¥1100/人</p>
+        <ol class="route-steps">
+            <li>太行山大峡谷</li><li>通天峡</li><li>天脊山</li><li>八路军太行纪念馆</li>
+        </ol>
+        <p class="route-desc">太行山把最陡的崖壁留给了长治，峡谷、天瀑与挂壁公路之外，还能接上红色记忆。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="长治">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="2">
+            <input type="hidden" name="budget" value="1100">
+            <input type="hidden" name="prefs" value="山水">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>晋东南古堡线</h3>
+            <span class="tag tag-time">2 天</span>
+        </div>
+        <p class="route-sub">阳城 · 沁水 · 出发地太原 · 参考预算 ¥1100/人</p>
+        <ol class="route-steps">
+            <li>皇城相府</li><li>郭峪古城</li><li>砥洎城</li><li>大阳古镇</li>
+        </ol>
+        <p class="route-desc">沁河两岸的城堡式村落密集，城墙、豫楼与坩埚砌墙的砥洎城，是山西古堡最集中的一段。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="晋城">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="2">
+            <input type="hidden" name="budget" value="1100">
+            <input type="hidden" name="prefs" value="古镇"><input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>黄河古镇线</h3>
+            <span class="tag tag-time">2 天</span>
+        </div>
+        <p class="route-sub">临县 · 碛口 · 出发地太原 · 参考预算 ¥900/人</p>
+        <ol class="route-steps">
+            <li>碛口古镇</li><li>天下黄河第一湾</li><li>北武当山</li><li>杏花村汾酒文化景区</li>
+        </ol>
+        <p class="route-desc">黄河水旱码头与窑洞村落依山而建，看完黄河拐弯，再去杏花村闻一闻汾酒的曲香。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="吕梁">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="2">
+            <input type="hidden" name="budget" value="900">
+            <input type="hidden" name="prefs" value="古镇"><input type="hidden" name="prefs" value="山水">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>晋南寻根线</h3>
+            <span class="tag tag-time">3 天</span>
+        </div>
+        <p class="route-sub">洪洞 · 临汾 · 吉县 · 出发地太原 · 参考预算 ¥1200/人</p>
+        <ol class="route-steps">
+            <li>洪洞大槐树</li><li>尧庙</li><li>壶口瀑布</li><li>广胜寺</li>
+        </ol>
+        <p class="route-desc">从大槐树移民记忆到尧都平阳，再到壶口听黄河咆哮，一条线读完晋南的根与魂。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="临汾">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="3">
+            <input type="hidden" name="budget" value="1200">
+            <input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>关公故里线</h3>
+            <span class="tag tag-time">3 天</span>
+        </div>
+        <p class="route-sub">运城 · 永济 · 芮城 · 出发地太原 · 参考预算 ¥1100/人</p>
+        <ol class="route-steps">
+            <li>解州关帝庙</li><li>鹳雀楼</li><li>永乐宫</li><li>运城盐湖</li>
+        </ol>
+        <p class="route-desc">关帝祖庙、元代壁画与“白日依山尽”的鹳雀楼同处一城，盐湖落日是收尾。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="运城">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="3">
+            <input type="hidden" name="budget" value="1100">
+            <input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+    <article class="route-card">
+        <div class="route-top">
+            <h3>并州人文线</h3>
+            <span class="tag tag-time">2 天</span>
+        </div>
+        <p class="route-sub">太原市区 · 晋源 · 出发地太原 · 参考预算 ¥700/人</p>
+        <ol class="route-steps">
+            <li>山西博物院</li><li>晋祠博物馆</li><li>天龙山石窟</li><li>蒙山大佛</li>
+        </ol>
+        <p class="route-desc">把山西博物院当作出行前的总纲，再去晋祠看宋代彩塑、天龙山看石窟，城市周边就能玩满两天。</p>
+        <form method="post" action="javascript:void(0)">
+            <input type="hidden" name="origin" value="太原">
+            <input type="hidden" name="dest" value="太原">
+            <input type="hidden" name="start_date" value="2026-12-18">
+            <input type="hidden" name="days" value="2">
+            <input type="hidden" name="budget" value="700">
+            <input type="hidden" name="prefs" value="人文">
+            <button class="btn btn-primary btn-sm" type="submit">用这条线生成行程 →</button>
+        </form>
+    </article>
+    
+</div>
+
+<h3 class="guide-section-title">按城市规划 <small class="muted">山西 11 个地级市，每个市都有可直接出发的两三天</small></h3>
+<div class="city-plan-grid">
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>太原</h4>
+            <span class="tag tag-type">并州人文</span>
+        </div>
+        <p class="city-plan-spots">山西博物院 · 晋祠博物馆 · 天龙山石窟 · 蒙山大佛</p>
+        <p class="city-plan-desc">博物院打底，晋祠看宋塑，城郊石窟与蒙山大佛各半天。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥700/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="太原">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="700">
+                <input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>大同</h4>
+            <span class="tag tag-type">北魏古建</span>
+        </div>
+        <p class="city-plan-spots">云冈石窟 · 悬空寺 · 华严寺 · 大同古城墙</p>
+        <p class="city-plan-desc">云冈石窟与悬空寺各占半天，晚上回古城墙下吃铜火锅。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥1200/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="大同">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="1200">
+                <input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>朔州</h4>
+            <span class="tag tag-type">长城边塞</span>
+        </div>
+        <p class="city-plan-spots">应县木塔 · 广武古城 · 杀虎口 · 崇福寺</p>
+        <p class="city-plan-desc">木塔、古城、长城与辽金寺院，边塞线的核心都在朔州。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥900/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="朔州">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="900">
+                <input type="hidden" name="prefs" value="人文"><input type="hidden" name="prefs" value="古镇">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>忻州</h4>
+            <span class="tag tag-type">五台佛国</span>
+        </div>
+        <p class="city-plan-spots">五台山 · 佛光寺 · 南禅寺 · 雁门关</p>
+        <p class="city-plan-desc">台怀镇寺院群加唐代木构，时间够再北上雁门关。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥1000/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="忻州">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="1000">
+                <input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>阳泉</h4>
+            <span class="tag tag-type">太行关隘</span>
+        </div>
+        <p class="city-plan-spots">娘子关 · 藏山 · 大汖古村 · 固关长城</p>
+        <p class="city-plan-desc">娘子关的水、藏山的山与石头村落，适合短途自驾。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥700/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="阳泉">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="700">
+                <input type="hidden" name="prefs" value="山水"><input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>晋中</h4>
+            <span class="tag tag-type">晋商故里</span>
+        </div>
+        <p class="city-plan-spots">平遥古城 · 乔家大院 · 王家大院 · 双林寺</p>
+        <p class="city-plan-desc">古城住一晚，白天串大院与彩塑，晋商线最完整。</p>
+        <div class="city-plan-foot">
+            <span>3 天 · 约 ¥1500/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="晋中">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="3">
+                <input type="hidden" name="budget" value="1500">
+                <input type="hidden" name="prefs" value="古镇"><input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 3 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>吕梁</h4>
+            <span class="tag tag-type">黄河古镇</span>
+        </div>
+        <p class="city-plan-spots">碛口古镇 · 天下黄河第一湾 · 北武当山 · 杏花村汾酒文化景区</p>
+        <p class="city-plan-desc">碛口看黄河码头，回程在杏花村停一站。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥800/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="吕梁">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="800">
+                <input type="hidden" name="prefs" value="古镇"><input type="hidden" name="prefs" value="山水">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>长治</h4>
+            <span class="tag tag-type">太行山水</span>
+        </div>
+        <p class="city-plan-spots">太行山大峡谷 · 通天峡 · 天脊山 · 八路军太行纪念馆</p>
+        <p class="city-plan-desc">峡谷与天瀑连成一线，体力好可以加一段挂壁公路。</p>
+        <div class="city-plan-foot">
+            <span>2 天 · 约 ¥1000/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="长治">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="2">
+                <input type="hidden" name="budget" value="1000">
+                <input type="hidden" name="prefs" value="山水">
+                <button class="btn btn-primary btn-sm" type="submit">规划 2 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>晋城</h4>
+            <span class="tag tag-type">古堡山水</span>
+        </div>
+        <p class="city-plan-spots">皇城相府 · 郭峪古城 · 王莽岭 · 大阳古镇</p>
+        <p class="city-plan-desc">古堡看两天，第三天去王莽岭看太行云海。</p>
+        <div class="city-plan-foot">
+            <span>3 天 · 约 ¥1100/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="晋城">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="3">
+                <input type="hidden" name="budget" value="1100">
+                <input type="hidden" name="prefs" value="古镇"><input type="hidden" name="prefs" value="山水">
+                <button class="btn btn-primary btn-sm" type="submit">规划 3 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>临汾</h4>
+            <span class="tag tag-type">寻根黄河</span>
+        </div>
+        <p class="city-plan-spots">洪洞大槐树 · 尧庙 · 壶口瀑布 · 广胜寺</p>
+        <p class="city-plan-desc">大槐树、尧庙看根，壶口看水，广胜寺看壁画。</p>
+        <div class="city-plan-foot">
+            <span>3 天 · 约 ¥1100/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="临汾">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="3">
+                <input type="hidden" name="budget" value="1100">
+                <input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 3 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+    <article class="city-plan-card">
+        <div class="city-plan-top">
+            <h4>运城</h4>
+            <span class="tag tag-type">关公故里</span>
+        </div>
+        <p class="city-plan-spots">解州关帝庙 · 鹳雀楼 · 永乐宫 · 运城盐湖</p>
+        <p class="city-plan-desc">关帝庙与永乐宫壁画是重头，傍晚去盐湖看落日。</p>
+        <div class="city-plan-foot">
+            <span>3 天 · 约 ¥1000/人</span>
+            <form method="post" action="javascript:void(0)">
+                <input type="hidden" name="origin" value="太原">
+                <input type="hidden" name="dest" value="运城">
+                <input type="hidden" name="start_date" value="2026-12-18">
+                <input type="hidden" name="days" value="3">
+                <input type="hidden" name="budget" value="1000">
+                <input type="hidden" name="prefs" value="人文">
+                <button class="btn btn-primary btn-sm" type="submit">规划 3 天 →</button>
+            </form>
+        </div>
+    </article>
+    
+</div>
+
+<h3 class="guide-section-title">古城古镇 <small class="muted">按知识库门票与时长整理，价格均为参考价</small></h3>
+<div class="guide-grid">
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>平遥古城</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-meta">古镇 · 通票125元(3日有效，古城免费进城) · 建议 6.0 小时</p>
+        <p class="guide-desc">中国境内保存最完整的明清古县城，1997年整座古城入选世遗，为晋商发源地之一，清道光三年(1823年)诞生的日昇昌票号是中国第一家票号，以“汇通天下”闻名。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋中 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>汾城古城景区</h3>
+            <span class="tag tag-type">临汾</span>
+        </div>
+        <p class="guide-meta">古镇 · 免费 · 建议 2.5 小时</p>
+        <p class="guide-desc">位于襄汾县，保存有明清县衙、文庙、城隍庙等古建筑群，是晋南县级古城的完整样本。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 临汾 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>碛口古镇</h3>
+            <span class="tag tag-type">吕梁</span>
+        </div>
+        <p class="guide-meta">古镇 · 免费(部分院落另收费) · 建议 4.0 小时</p>
+        <p class="guide-desc">位于临县黄河东岸，明清至民国为晋商水旱码头，黄河船运与陆路驼队在此交汇，鼎盛时商号林立，现存货栈、票号、民居数百处，被誉为“九曲黄河第一镇”，为中国历史文化…</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 吕梁 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>大同古城墙</h3>
+            <span class="tag tag-type">大同</span>
+        </div>
+        <p class="guide-meta">人文 · 免费 · 建议 3.0 小时</p>
+        <p class="guide-desc">明洪武五年大将军徐达在旧城基础上增筑，城墙高约14米，设四门与瓮城；现为大同古城标志。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 大同 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>太原古县城</h3>
+            <span class="tag tag-type">太原</span>
+        </div>
+        <p class="guide-meta">古镇 · 免费(城墙与景点另计) · 建议 3.0 小时</p>
+        <p class="guide-desc">明洪武八年(1375年)在晋阳古城遗址上建成的县城，城墙周长4.5公里、设四门，十字街格局保存完整，2021年修复开放，为电影《满江红》取景地。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 太原 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>乔家大院</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-meta">人文 · 115元 · 建议 3.0 小时</p>
+        <p class="guide-desc">清代晋商乔致庸家族宅院，始建于乾隆年间，呈双“喜”字型布局，6个大院、313间房屋，砖木石三雕精美，2006年列为全国重点文物保护单位，为《大红灯笼高高挂》…</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋中 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>后沟古村景区</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-meta">古镇 · 40元（参考） · 建议 2.5 小时</p>
+        <p class="guide-desc">始建于唐代，是榆次保存较完整的黄土旱塬古村落；窑洞、庙宇与排水系统依山而建，被誉为“农耕文明活化石”。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋中 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>榆次老城</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-meta">古镇 · 60元 · 建议 3.0 小时</p>
+        <p class="guide-desc">榆次老城始建于隋开皇二年，现存城隍庙、县衙、文庙、凤鸣书院等古建群，街巷格局保留明清风貌。城隍庙为全国重点文保，玄鉴楼藻井与琉璃构件精美，是晋商故里的历史街…</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋中 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>王家大院</h3>
+            <span class="tag tag-type">晋中</span>
+        </div>
+        <p class="guide-meta">人文 · 55元 · 建议 4.0 小时</p>
+        <p class="guide-desc">静升王氏家族经明清两代历300余年建成，总面积25万平方米，现存高家崖、红门堡两组建筑群，被誉为“华夏民居第一宅”“中国民间故宫”。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋中 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>大阳古镇</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-meta">古镇 · 40元（参考） · 建议 2.5 小时</p>
+        <p class="guide-desc">始建于西汉，因冶铁与制针业兴盛，有“九州针都”之称；明清街巷与宅院保存完整。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋城 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>砥洎城</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-meta">古镇 · 40元（参考） · 建议 2.0 小时</p>
+        <p class="guide-desc">位于阳城县润城镇，明代用冶铁坩埚砌筑城墙，三面环水，形似砥柱，是中国古代冶铁与防御建筑的奇观。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋城 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>郭峪古城</h3>
+            <span class="tag tag-type">晋城</span>
+        </div>
+        <p class="guide-meta">古镇 · 40元（参考） · 建议 2.5 小时</p>
+        <p class="guide-desc">位于阳城县，明末为防御而建的城堡式村落；城墙、豫楼与汤帝庙保存完整，与皇城相府相邻。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 晋城 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>广武古城</h3>
+            <span class="tag tag-type">朔州</span>
+        </div>
+        <p class="guide-meta">古镇 · 40元 · 建议 3.0 小时</p>
+        <p class="guide-desc">明洪武七年(1374年)建成，为雁门关北口的屯兵所城，城墙周长约1600米、设东西二门，旧城内保留明清街巷格局，与广武汉墓群、白草口长城同属雁门防御体系。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 朔州 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>朔州老城</h3>
+            <span class="tag tag-type">朔州</span>
+        </div>
+        <p class="guide-meta">古镇 · 免费 · 建议 2.0 小时</p>
+        <p class="guide-desc">朔州老城始建于北齐天保年间，明洪武年间包砖筑城，城内街巷呈四大街八小巷格局，尚存古城墙残段、文昌阁与传统民居，是雁门关外重要的边塞商贸城镇遗存。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 朔州 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>李家大院</h3>
+            <span class="tag tag-type">运城</span>
+        </div>
+        <p class="guide-meta">人文 · 60元 · 建议 3.0 小时</p>
+        <p class="guide-desc">李家大院位于万荣县阎景村，为清代至民国晋南富商李子用的宅院，现存院落十余座，砖雕、木雕、石雕精美，并融合徽式与哥特式建筑元素，为晋商大院代表之一，以善文化著…</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 运城 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>大汖古村</h3>
+            <span class="tag tag-type">阳泉</span>
+        </div>
+        <p class="guide-meta">古镇 · 50元 · 建议 2.0 小时</p>
+        <p class="guide-desc">大汖古村位于盂县梁家寨乡深山，村落依山而建，房屋以石垒砌、层层叠叠，有太行布达拉宫之称。村史相传逾千年，现存院落多建于明清，是北方山地农耕村落的活标本。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 阳泉 规划 2 天 →</a>
+    </article>
+    
+    <article class="guide-card">
+        <div class="guide-top">
+            <h3>小河古村</h3>
+            <span class="tag tag-type">阳泉</span>
+        </div>
+        <p class="guide-meta">古镇 · 40元 · 建议 2.0 小时</p>
+        <p class="guide-desc">位于平定县义井镇小河村，是民国才女石评梅的故里，村落依山而建，明清院落层叠，石阶巷陌纵横，保留关帝庙、石家花园等古建，为保存较好的北方山地古村落。</p>
+        <a class="btn btn-ghost btn-sm" href="planner.html">用 阳泉 规划 2 天 →</a>
+    </article>
+    
+</div>
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>

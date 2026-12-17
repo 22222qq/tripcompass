@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>同行人协商 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<style>
+  .col-wrap { max-width: 680px; margin: 4px auto 30px; }
+  .col-head h2 { font-size: 21px; line-height: 1.4; }
+  .col-head .sub { color: var(--muted); font-size: 13px; margin-top: 6px; line-height: 1.7; }
+  .col-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+              padding: 18px; margin-bottom: 14px; }
+  .col-card h3 { font-size: 13px; letter-spacing: .08em; color: var(--cyan); margin: 0 0 10px; }
+  .col-sum { font-size: 14px; line-height: 1.8; color: var(--ink-2); }
+  .col-dates { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .col-date { font-size: 12px; padding: 3px 9px; border-radius: 999px;
+              border: 1px solid var(--line); color: var(--muted); }
+  .col-date.hit { border-color: rgba(99,240,184,.5); color: var(--ok); background: rgba(99,240,184,.08); }
+  .col-day { display: flex; flex-wrap: wrap; gap: 8px; }
+  .col-day label { display: inline-flex; align-items: center; gap: 6px; font-size: 13px;
+                   padding: 7px 10px; border-radius: 9px; border: 1px solid var(--line);
+                   background: rgba(8,16,36,.55); color: var(--ink-2); cursor: pointer; }
+  .col-day input:checked + span { color: #fff; }
+  .col-field { display: block; margin-bottom: 14px; }
+  .col-field > span { display: block; font-size: 13px; color: var(--muted); margin-bottom: 7px; }
+  .col-field input[type=text] { width: 100%; box-sizing: border-box; background: rgba(8,16,36,.8);
+    border: 1px solid var(--line-strong); border-radius: 10px; padding: 11px 12px;
+    color: var(--ink); font-size: 16px; }
+  .col-vote { display: flex; flex-direction: column; gap: 8px; }
+  .col-vote label { display: flex; align-items: center; gap: 10px; font-size: 14px;
+    padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line);
+    background: rgba(8,16,36,.55); color: var(--ink-2); cursor: pointer; }
+  .col-vote .vm { color: #fff; }
+  .col-vote .vt { margin-left: auto; font-size: 12px; color: var(--muted); }
+  .col-table { width: 100%; font-size: 13px; }
+  .col-table th { text-align: left; color: var(--muted); font-weight: 400; padding: 6px 4px; }
+  .col-table td { padding: 6px 4px; border-top: 1px solid rgba(122,166,255,.12); color: var(--ink-2); }
+  .col-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+  .col-note { font-size: 12px; color: var(--muted); line-height: 1.8; margin-top: 10px; }
+</style>
+
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="">规划行程</a>
+        <a href="spots.html" class="">景点库</a>
+        <a href="routes.html" class="">线路</a>
+        <a href="food.html" class="">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="col-wrap">
+  <div class="col-head">
+    <h2>👥 同行人协商：太原 → 大同</h2>
+    <p class="sub">2026-12-17 起 · 2天 · 预算 ¥1500/人
+       · 最近更新 2026-12-17 22:05</p>
+  </div>
+
+  <div class="col-card">
+    <h3>现在的意见汇总</h3>
+    <p class="col-sum">3 人参与，都能出发的日期有 1 天，最早 2026-12-17</p>
+    
+    <div class="col-dates">
+      <span class="col-date hit">12月17日 周四</span>
+    </div>
+    
+    
+    <p class="col-note">票数：
+      A 2 · B 1 · C 0
+      （当前领先方案A 经典全览）
+    </p>
+    
+  </div>
+
+  <form class="col-card" method="post" action="collab.html">
+    <h3>填你的意见（不用注册，填个昵称就行）</h3>
+    <label class="col-field">
+      <span>昵称</span>
+      <input type="text" name="name" maxlength="12" placeholder="如：小林" required autocomplete="nickname">
+    </label>
+
+    <div class="col-field">
+      <span>哪几天能出发（可多选，同名重填以最后一次为准）</span>
+      <div class="col-day">
+        
+        <label><input type="checkbox" name="dates" value="2026-12-10"><span>12月10日 周四</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-11"><span>12月11日 周五</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-12"><span>12月12日 周六</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-13"><span>12月13日 周日</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-14"><span>12月14日 周一</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-15"><span>12月15日 周二</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-16"><span>12月16日 周三</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-17"><span>12月17日 周四</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-18"><span>12月18日 周五</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-19"><span>12月19日 周六</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-20"><span>12月20日 周日</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-21"><span>12月21日 周一</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-22"><span>12月22日 周二</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-23"><span>12月23日 周三</span></label>
+        
+        <label><input type="checkbox" name="dates" value="2026-12-24"><span>12月24日 周四</span></label>
+        
+      </div>
+    </div>
+
+    <div class="col-field">
+      <span>投哪个方案（单选，可不投）</span>
+      <div class="col-vote">
+        
+        <label>
+          <input type="radio" name="vote" value="A">
+          <span class="vm">方案A · 经典全览</span>
+          <span class="vt">人均 ¥823 · 2天</span>
+        </label>
+        
+        <label>
+          <input type="radio" name="vote" value="B">
+          <span class="vm">方案B · 经济实惠</span>
+          <span class="vt">人均 ¥399 · 2天</span>
+        </label>
+        
+        <label>
+          <input type="radio" name="vote" value="C">
+          <span class="vm">方案C · 深度精选</span>
+          <span class="vt">人均 ¥786 · 2天</span>
+        </label>
+        
+      </div>
+    </div>
+
+    <div class="col-actions">
+      <button class="btn btn-primary" type="submit">提交我的意见</button>
+      <a class="btn" href="share.html">查看完整行程</a>
+    </div>
+    <p class="col-note">提交只产生「意见」，不会改任何人的行程。真要改期或换方案，仍由行程主人确认后才生效——这是刻意留的一步。</p>
+  </form>
+
+  
+  <div class="col-card">
+    <h3>已参与（3 人）</h3>
+    <table class="col-table">
+      <thead><tr><th>昵称</th><th>可选天数</th><th>投票</th><th>提交时间</th></tr></thead>
+      <tbody>
+      
+      <tr>
+        <td>小林</td>
+        <td>3 天</td>
+        <td>A</td>
+        <td>12-17 20:15</td>
+      </tr>
+      
+      <tr>
+        <td>表姐</td>
+        <td>3 天</td>
+        <td>A</td>
+        <td>12-17 20:15</td>
+      </tr>
+      
+      <tr>
+        <td>阿哲</td>
+        <td>3 天</td>
+        <td>B</td>
+        <td>12-17 20:15</td>
+      </tr>
+      
+      </tbody>
+    </table>
+    <p class="col-note">同名视为同一人，重填会覆盖上一次；没有账号体系，也就没有手机号、身份证这类信息可泄露。</p>
+  </div>
+  
+
+  <div class="col-card">
+    <h3>把这个页面发给同行人</h3>
+    <p class="col-sum" style="word-break:break-all">https://22222qq.github.io/tripcompass/demo/collab.html</p>
+    <div class="col-actions">
+      <button class="btn" type="button" id="copyCol">复制协商链接</button>
+    </div>
+    <p class="col-note">链接里只有这次行程的随机 token，不含任何个人信息。</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var btn = document.getElementById('copyCol');
+  if (!btn) return;
+  btn.addEventListener('click', function () {
+    var url = location.href;
+    function done() { btn.textContent = '已复制'; setTimeout(function () { btn.textContent = '复制协商链接'; }, 1600); }
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback() { prompt('复制这个链接发给同行人：', url); }
+  });
+})();
+</script>
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>

@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1526">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="行程罗盘">
+    <link rel="apple-touch-icon" href="../static/img/icon-192.png">
+    <link rel="manifest" href="../manifest.webmanifest">
+    <title>行程方案 - 行程罗盘</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link rel="stylesheet" href="../static/css/theme.css?v=36">
+    <link rel="stylesheet" href="../static/css/mobile.css?v=1">
+    <style>
+        .tc-only { display: none !important; }
+        .tc-native .tc-only { display: inline-flex !important; }
+    </style>
+    <script src="../static/js/tcbridge.js?v=1"></script>
+    
+<link rel="stylesheet" href="../static/vendor/leaflet/leaflet.min.css">
+<script src="../static/vendor/leaflet/leaflet.min.js"></script>
+<style>
+  .route-map { height: 380px; border-radius: 12px; margin: 14px 0 6px; border: 1px solid #e3ddd0; z-index: 1; }
+  .map-note { font-size: 11px; color: #94a5c4; margin: 0 0 14px 2px; line-height: 1.6; }
+  .map-note a { color: #9db4d8; }
+  .tc-city-label {
+    color: #d9c49a; font-family: "Noto Serif SC", "Songti SC", serif;
+    font-size: 11px; letter-spacing: .1em; text-align: center; white-space: nowrap;
+    text-shadow: 0 0 4px #06101f, 0 0 2px #06101f; pointer-events: none;
+  }
+  .day-route { margin: 6px 0 10px; padding: 8px 12px; background: #f6f3ea; border-radius: 8px; font-size: 13px; color: #5b5347; }
+  .rest-card { border: 2px dashed #cdbf9f; background: #faf7ee; border-radius: 10px; padding: 14px 18px; margin: 10px 0; color: #6b6049; }
+  .rest-card h3 { margin: 0 0 4px; color: #8a7a52; }
+  .ask-box { background: #fff; border: 1px solid #e3ddd0; border-radius: 12px; padding: 14px; margin: 18px 0; }
+  .ask-row { display: flex; gap: 8px; }
+  .ask-row input { flex: 1; padding: 10px 12px; border: 1px solid #d8d0bf; border-radius: 8px; font-size: 14px; }
+  .chat-list { margin-top: 12px; display: flex; flex-direction: column; gap: 8px; }
+  .chat-row { display: flex; }
+  .chat-row.q { justify-content: flex-end; }
+  .chat-row.a { flex-direction: column; align-items: flex-start; }
+  .chat-q { background: #3d6b54; color: #fff; padding: 8px 12px; border-radius: 12px 12px 2px 12px; max-width: 80%; font-size: 14px; }
+  .chat-a { background: #f4f0e7; padding: 8px 12px; border-radius: 12px 12px 12px 2px; max-width: 85%; font-size: 14px; white-space: pre-wrap; }
+  .chat-src { font-size: 11px; color: #9a9078; margin-top: 2px; }
+  .nl-card { background: #eef4ef; border-left: 4px solid #3d6b54; border-radius: 8px; padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+  /* 协作 / 预约 / 费用：新增区块统一用主题变量，避免深色底上出现白卡 */
+  .collab-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: rgba(18,28,58,.55);
+                border: 1px solid rgba(122,166,255,.22); border-radius: 12px; padding: 10px 14px;
+                margin: 10px 0 4px; font-size: 13px; color: #c8d6f2; }
+  .collab-bar b { color: #fff; }
+  .collab-bar .cb-link { margin-left: auto; color: var(--cyan); text-decoration: none; }
+  .booking-panel, .expense-panel { background: rgba(13,21,45,.78); border: 1px solid rgba(122,166,255,.22);
+                                   border-radius: 12px; padding: 14px 16px; margin: 14px 0; }
+  .booking-panel h3, .expense-panel h3 { margin: 0 0 10px; color: #fff; font-size: 15px; }
+  .booking-panel h3 small, .expense-panel h3 small { color: var(--muted); font-weight: 400; }
+  .booking-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .booking-item { border: 1px solid rgba(122,166,255,.18); border-radius: 10px; padding: 10px 12px; }
+  .booking-item.done { border-color: rgba(99,240,184,.35); background: rgba(99,240,184,.06); }
+  .bk-main { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; color: #e8efff; }
+  .bk-state { font-size: 12px; padding: 1px 8px; border-radius: 999px; border: 1px solid currentColor; }
+  .bk-todo { color: #f3d79c; } .bk-booked { color: #63f0b8; } .bk-free { color: #8b9cc0; }
+  .bk-why, .bk-ch { font-size: 12.5px; color: #a9bada; margin: 6px 0 0; line-height: 1.7; }
+  .bk-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+  .bk-actions form { display: flex; flex-wrap: wrap; gap: 6px; }
+  .expense-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .expense-form input { flex: 1 1 110px; min-width: 0; background: rgba(8,16,36,.8);
+                        border: 1px solid rgba(122,166,255,.25); border-radius: 8px;
+                        padding: 8px 10px; color: var(--ink); font-size: 14px; }
+  .expense-row { display: grid; grid-template-columns: 1fr auto auto; gap: 4px 10px;
+                 align-items: center; font-size: 13px; color: #c8d6f2;
+                 padding: 8px 0; border-bottom: 1px dashed rgba(122,166,255,.14); }
+  .expense-row b { color: #fff; }
+  .expense-row .ex-main { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; }
+  .expense-row .ex-at { font-size: 11px; color: var(--muted); }
+  .expense-row .ex-amt { color: var(--gold); font-weight: 600; }
+  .split-table { width: 100%; margin: 8px 0 4px; }
+  /* 三方案并列对比 */
+  .compare-wrap { margin: 16px 0 4px; }
+  .compare-wrap h3 { margin: 0 0 8px; font-size: 14px; color: #fff; }
+  .compare-wrap h3 small { color: var(--muted); font-weight: 400; }
+  .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .compare-table { width: 100%; min-width: 560px; border-collapse: collapse; font-size: 13px;
+      background: rgba(13,21,45,.78); border: 1px solid rgba(122,166,255,.22);
+      border-radius: 12px; overflow: hidden; }
+  .compare-table th, .compare-table td { padding: 9px 12px; text-align: left;
+      border-bottom: 1px solid rgba(122,166,255,.12); white-space: nowrap; }
+  .compare-table thead th { color: var(--muted); font-weight: 500; font-size: 12px; }
+  .compare-table tbody tr:last-child td { border-bottom: none; }
+  .compare-table tbody tr.is-lead { background: rgba(122,166,255,.07); }
+  .compare-table .cmp-name { color: #fff; font-weight: 600; }
+  .compare-table .cmp-name small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+  .compare-table .cmp-best { color: var(--gold); font-weight: 700; }
+  .compare-table .cmp-warn { color: #ffb86b; }
+  .cmp-tag { display: inline-block; padding: 1px 6px; margin-left: 4px; border-radius: 6px;
+      font-size: 10px; border: 1px solid rgba(122,166,255,.3); color: var(--muted); }
+  .cmp-tag.tag-best { border-color: rgba(255,209,102,.45); color: var(--gold); }
+  .cmp-tag.tag-warn { border-color: rgba(255,184,107,.45); color: #ffb86b; }
+  /* 订单台账表单控件 */
+  .expense-panel select { background: rgba(8,16,36,.8); border: 1px solid rgba(122,166,255,.25);
+      color: #fff; border-radius: 8px; padding: 7px 8px; font-size: 13px; max-width: 100%; }
+  .expense-form select.order-kind { flex: 0 0 88px; }
+  .order-status { padding: 4px 6px !important; font-size: 12px !important; }
+</style>
+
+<style>.tc-demo-bar{background:#2a2410;color:#ffe6a3;border-bottom:1px solid #6b5a1e;font-size:13px;line-height:1.6;padding:8px 14px;text-align:center;position:relative;z-index:9999}.tc-demo-bar a{color:#ffd166;text-decoration:underline}.tc-demo-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#13203c;color:#eaf0ff;border:1px solid rgba(122,166,255,.35);border-radius:12px;padding:10px 16px;font-size:14px;max-width:86vw;z-index:99999;box-shadow:0 12px 30px rgba(0,0,0,.4)}</style></head>
+<body><div class="tc-demo-bar">静态演示版 · 预置样例数据，按钮与表单仅作展示；想真实生成请<a href="../index.html#run">运行源码</a>或<a href="../index.html">返回作品首页</a></div>
+<nav class="navbar">
+    <a class="nav-brand" href="home.html">🧭 行程罗盘
+        <small>从一句话到可执行行程的旅行智能体</small></a>
+    <div class="nav-links">
+        <a href="planner.html" class="">规划行程</a>
+        <a href="spots.html" class="">景点库</a>
+        <a href="routes.html" class="">线路</a>
+        <a href="food.html" class="">美食</a>
+        <a href="products.html" class="">特产</a>
+    </div>
+</nav>
+<div class="container">
+    
+        
+    
+    
+<div class="trip-head">
+    <h2>🗺 太原 → 大同
+        <small class="muted">2026-12-17（周四）起 · 2天 · 预算 ¥1500/人
+        
+         · 偏好：人文、古镇 · 节奏：适中 · <b>2 人同行</b></small></h2>
+    <div class="status-chips">
+        <span class="chip chip-ok">📚 本地CSV离线库（未配置TC_DB_PASSWORD） 命中 15 条</span>
+        <span class="chip chip-ok">
+            偏好「人文、古镇」匹配 12 条，已按偏好编排
+            </span>
+        <span class="chip chip-ok">🌤 天气已获取 · Open-Meteo</span>
+        <span class="chip chip-warn">🤖 解说词：规则模板</span>
+        <span class="chip ">🧠 需求理解：默认模式</span>
+        
+        <span class="chip chip-warn">🔔 4 条变化提醒</span>
+    </div>
+    <div class="trip-actions">
+        
+        <span class="chip">只读分享 · 变更由行程主人确认</span>
+        
+        <a class="btn btn-sm" href="files/trip-calendar.ics">📅 加入日历</a>
+        <a class="btn btn-sm" href="brief.html">📣 出发播报</a>
+        <a class="btn btn-sm" href="collab.html">👥 同行人协商（3）</a>
+        <button class="btn btn-sm" type="button" onclick="copyShare()">🔗 复制分享链接</button>
+        <input type="text" id="shareUrl" value="https://22222qq.github.io/tripcompass/demo/share.html" readonly hidden>
+    </div>
+</div>
+
+
+
+<div class="collab-bar">
+    <b>👥 同行人协商</b>
+    <span>3 人参与，都能出发的日期有 1 天，最早 2026-12-17</span>
+    
+      <span class="chip">方案A · 2票</span><span class="chip">方案B · 1票</span>
+      <span class="chip chip-ok">当前领先：方案A 经典全览</span>
+    
+    <a class="cb-link" href="collab.html">邀请同行人 / 看汇总 →</a>
+</div>
+
+
+<div class="weather-strip">
+    
+    <div class="weather-day">
+        <div class="wd-date">第1天 · 12月17日 周四</div>
+        <div class="wd-main">☁ 阴</div>
+        <div class="wd-temp">-15℃ ~ -7℃</div>
+    </div>
+    
+    <div class="weather-day">
+        <div class="wd-date">第2天 · 12月18日 周五</div>
+        <div class="wd-main">☁ 阴</div>
+        <div class="wd-temp">-17℃ ~ -8℃</div>
+    </div>
+    
+</div>
+
+
+
+
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+  
+  
+  
+  
+
+<div class="compare-wrap">
+    <h3>📊 三个方案怎么选 <small>同一需求下的三种取舍，点下面标签看详情</small></h3>
+    <div class="compare-scroll">
+    <table class="compare-table">
+        <thead>
+            <tr><th>方案</th><th>景点数</th><th>预估花费/人</th><th>总车程</th><th>待处理提醒</th></tr>
+        </thead>
+        <tbody>
+        
+            
+            <tr>
+                <td class="cmp-name">方案A · 经典全览<small>覆盖尽可能多的代表性景点</small>
+                    
+                    
+                    
+                </td>
+                <td>5</td>
+                <td class="">¥823</td>
+                <td>15 km</td>
+                <td>2 条</td>
+            </tr>
+        
+            
+            <tr>
+                <td class="cmp-name">方案B · 经济实惠<small>门票优先，控制花费</small>
+                    <span class="cmp-tag tag-best">最省</span>
+                    <span class="cmp-tag tag-best">车程最短</span>
+                    <span class="cmp-tag tag-best">景点最多</span>
+                </td>
+                <td>6</td>
+                <td class="">¥399</td>
+                <td>6 km</td>
+                <td>1 条</td>
+            </tr>
+        
+            
+            <tr>
+                <td class="cmp-name">方案C · 深度精选<small>少而精，留足体验时间</small>
+                    
+                    
+                    
+                </td>
+                <td>5</td>
+                <td class="">¥786</td>
+                <td>16 km</td>
+                <td>1 条</td>
+            </tr>
+        
+        </tbody>
+    </table>
+    </div>
+</div>
+
+<div class="plan-tabs">
+    
+    <button class="tab-btn active" onclick="showPlan(0)">
+        方案A · 经典全览<small>¥823 · 2条提醒</small></button>
+    
+    <button class="tab-btn " onclick="showPlan(1)">
+        方案B · 经济实惠<small>¥399 · 1条提醒</small></button>
+    
+    <button class="tab-btn " onclick="showPlan(2)">
+        方案C · 深度精选<small>¥786 · 1条提醒</small></button>
+    
+</div>
+
+
+<div id="map" class="route-map"></div>
+<p class="map-note" id="mapNote">
+    底图：本地矢量示意（省界/市界来自公开 GeoJSON，仅作行程示意，<b>不作为导航依据</b>）
+    · 实际导航请点每天的「导航 ↗」跳转官方地图
+</p>
+
+
+<section class="plan-panel active" id="plan0">
+    <div class="plan-summary">
+        <div class="ps-item"><b>¥823</b><span>预估总花费/人</span></div>
+        
+        <div class="ps-item"><b>¥1646</b><span>2人合计</span></div>
+        
+        <div class="ps-item"><b>¥230</b><span>门票合计</span></div>
+        
+        <div class="ps-item"><b>¥293×1晚</b><span>酒店参考均价</span></div>
+        
+        <div class="ps-item"><b>¥300</b><span>餐费(按中档)</span></div>
+        <div class="ps-item">
+            <b class="text-green">预算内</b>
+            <span>vs 执行预算 ¥1500</span></div>
+    </div>
+    <p class="plan-brief"><b>方案思路：</b>覆盖尽可能多的代表性景点 —— 本方案围绕大同的人文类景点编排，共安排5个景点，门票合计230元，预估总花费约823元/人。
+        <small class="muted">（规则引擎模板(未配置大模型或校验失败)）</small></p>
+    
+    <p class="skip-note">⚠ 季节提醒：大同古城墙 当季并非最佳游览期，如时间灵活建议调整出行月份。</p>
+    
+
+    
+    
+    
+    <div class="alert-stack">
+        <div class="alert-stack-head">
+            <h3>🔔 需要你决定的变化</h3>
+            <span class="muted">2 条 · 采纳前不会改动行程</span>
+        </div>
+        
+        <article class="alert alert-warn">
+            <div class="alert-top">
+                <span class="alert-type">天气变化(模拟)</span>
+                <b>12月17日午后转中雨，户外行程需要调整</b>
+                <span class="alert-day">第1天</span>
+            </div>
+            <p class="alert-detail">演示场景：出发前预报突变。系统已分析当天受影响景点，并给出可替换选项，是否采纳由你决定。</p>
+            <p class="alert-impact"><b>影响分析：</b>华严寺等2个景点的户外体验会明显下降</p>
+            
+            <p class="alert-impact"><b>可选替代：</b>
+                大同鼓楼、大同市博物馆
+                （由行程主人确认后替换）</p>
+            
+        </article>
+        
+        <article class="alert alert-info">
+            <div class="alert-top">
+                <span class="alert-type">季节提醒</span>
+                <b>部分景点当前不是最佳游览季</b>
+                
+            </div>
+            <p class="alert-detail">大同古城墙 的最佳季节不在本次出行时段，景色或体验可能打折。</p>
+            <p class="alert-impact"><b>影响分析：</b>不影响出行，但可据此调整期待或换点</p>
+            
+        </article>
+        
+    </div>
+    
+    
+
+    
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 1 天 <small>12月17日 周四
+                · ☁ 阴 -15~-7℃
+                · 约 7 小时</small></div>
+        </div>
+        
+        
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            华严寺 → 云冈石窟
+            ｜ 景点间陆路合计约 <b>14.3 公里</b>
+            ｜ 各段：14.3km
+        </div>
+        
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>1. 华严寺</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 50元</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%8D%8E%E4%B8%A5%E5%AF%BA%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>辽代皇家祖庙，建于辽重熙七年(1038年)，分上、下华严寺；薄伽教藏殿存辽代塑像31尊与“天宫楼阁”壁藏，被梁思成誉为“海内孤品”，大雄宝殿为金代重建、中国现存最大佛殿之一。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面与羊杂：刀削面以弧形刀片削面入锅、配肉臊子；羊杂以羊下水煮汤，为大同早点硬核搭配。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同站乘4路公交至华严寺站</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同古城华严寺客栈(约¥280起)、大同云冈建国宾馆(约¥450起)</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>2. 云冈石窟</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 120元</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>北魏皇家石窟，文成帝和平年间(460年)由高僧昙曜主持开凿，现存主要洞窟45个、造像5.9万余尊，气势雄浑，2001年入选世遗。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面：山西面食代表，相传元代大同民间以铁片削面而生，一手托面一手快削，面叶中厚边薄、形似柳叶。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同公交603路至云冈石窟站，或乘旅游专线（距上一景点陆路约14.3公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同云冈建国宾馆(约¥350起)、云冈景区附近窑洞民宿(约¥200起)</p>
+            
+        </div>
+        
+        
+        <div class="day-note">🤖 当日解说：当天依次游览华严寺、云冈石窟，景点间陆路约14.3公里，各点间建议打车或公共交通转场，合理安排午餐与休息。</div>
+    </div>
+    
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 2 天 <small>12月18日 周五
+                · ☁ 阴 -17~-8℃
+                · 约 7 小时</small></div>
+        </div>
+        
+        
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            善化寺 → 九龙壁 → 大同古城墙
+            ｜ 景点间陆路合计约 <b>0.9 公里</b>
+            ｜ 各段：0.7km、0.2km
+        </div>
+        
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>1. 善化寺</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 50元</span>
+                <span class="tag tag-time">游玩约 2 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%96%84%E5%8C%96%E5%AF%BA%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>善化寺俗称南寺，始建于唐开元年间，辽金时期重建，是中国现存规模最大、最完整的辽金寺院建筑群。大雄宝殿为辽代原构，寺内保存辽金塑像与碑刻，1961年列为首批全国重点文保。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同羊杂与黄糕：羊杂以羊骨汤烩煮内脏，佐辣椒油；黄糕用黍子面蒸制、包豆沙油炸，寓意步步高，是晋北婚宴与年节的食品。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同市区乘17路、35路公交至善化寺站</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同鼓楼快捷酒店(约¥200起)、大同花园大饭店(约¥500起)</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>2. 九龙壁</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 10元</span>
+                <span class="tag tag-time">游玩约 1 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E4%B9%9D%E9%BE%99%E5%A3%81%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>大同九龙壁建于明洪武二十五年，原为明太祖第十三子代王朱桂府前照壁，长四十五米余、高八米，以四百余块琉璃构件拼砌九条巨龙，是中国现存规模最大、历史最久的琉璃九龙壁。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面：相传源于元代，因朝廷禁民间用刀，百姓以铁片削面入锅，面叶中厚边薄、形似柳叶，配猪肉臊子与老陈醋，被誉为“面食之王”。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同市区乘4路、17路公交至九龙壁站（距上一景点陆路约0.7公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同云冈国际酒店(约¥380起)、锦江之星(鼓楼店，约¥210起)</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>3. 大同古城墙</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                <button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                    data-ich-name="大同铜器制作技艺" data-ich-info="国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）"
+                    data-ich-desc="大同铜器以铜片锤揲、焊接、錾刻成型，铜火锅、铜壶为代表，明清时大同铜匠行销塞外，2014年列入国家级非遗。"
+                    data-ich-img="../static/img/heritage/ich06.jpg"
+                    data-ich-credit="" data-ich-credit-url=""
+                    data-ich-spot="大同古城墙" data-ich-city="大同">大同铜器制作技艺</button>
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%90%8C%E5%8F%A4%E5%9F%8E%E5%A2%99%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>明洪武五年大将军徐达在旧城基础上增筑，城墙高约14米，设四门与瓮城；现为大同古城标志。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车（距上一景点陆路约0.2公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+            <div class="ich-card">
+                <b>非遗体验</b>
+                <p>国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）</p>
+            </div>
+            
+        </div>
+        
+        
+        <div class="day-note">🤖 当日解说：当天依次游览善化寺、九龙壁、大同古城墙，景点间陆路约0.9公里，各点间建议打车或公共交通转场，合理安排午餐与休息。</div>
+    </div>
+    
+
+    
+    <p class="skip-note">ℹ 因时长/预算约束未纳入本方案：悬空寺、大同市博物馆、大同鼓楼、法华寺、纯阳宫、晋华宫矿山公园、代王府（可增加天数或选择其他方案）</p>
+    
+
+    <div class="checklist">
+        <h3>🎒 出行清单（规则推理生成）</h3>
+        <ul><li>身份证(购票/住宿必需)</li><li>手机充电宝</li><li>常用药品与创可贴</li><li>学生证/军官证等优惠证件(部分景点半价)</li><li>羽绒服、保暖帽(最低温≤5℃)</li></ul>
+    </div>
+
+    
+    <div class="booking-panel">
+        <h3>🎫 预约待办 </h3>
+        
+        <p class="quiet-note">本方案没有需要提前预约的景点，门票现场买即可。</p>
+        
+        <p class="map-note">不对接任何购票接口、不代下单：只记录「约没约」，避免每天重复提醒同一件事。状态只有行程主人能改。</p>
+    </div>
+</section>
+
+<section class="plan-panel " id="plan1">
+    <div class="plan-summary">
+        <div class="ps-item"><b>¥399</b><span>预估总花费/人</span></div>
+        
+        <div class="ps-item"><b>¥798</b><span>2人合计</span></div>
+        
+        <div class="ps-item"><b>¥40</b><span>门票合计</span></div>
+        
+        <div class="ps-item"><b>¥199×1晚</b><span>酒店参考均价</span></div>
+        
+        <div class="ps-item"><b>¥160</b><span>餐费(按低档)</span></div>
+        <div class="ps-item">
+            <b class="text-green">预算内</b>
+            <span>vs 执行预算 ¥1500</span></div>
+    </div>
+    <p class="plan-brief"><b>方案思路：</b>门票优先，控制花费 —— 本方案围绕大同的人文类景点编排，共安排6个景点，门票合计40元，预估总花费约399元/人。
+        <small class="muted">（规则引擎模板(未配置大模型或校验失败)）</small></p>
+    
+    <p class="skip-note">⚠ 季节提醒：大同鼓楼、法华寺、大同市博物馆、纯阳宫、大同古城墙 当季并非最佳游览期，如时间灵活建议调整出行月份。</p>
+    
+
+    
+    
+    
+    <div class="alert-stack">
+        <div class="alert-stack-head">
+            <h3>🔔 需要你决定的变化</h3>
+            <span class="muted">1 条 · 采纳前不会改动行程</span>
+        </div>
+        
+        <article class="alert alert-info">
+            <div class="alert-top">
+                <span class="alert-type">季节提醒</span>
+                <b>部分景点当前不是最佳游览季</b>
+                
+            </div>
+            <p class="alert-detail">大同鼓楼、法华寺、大同市博物馆、纯阳宫、大同古城墙 的最佳季节不在本次出行时段，景色或体验可能打折。</p>
+            <p class="alert-impact"><b>影响分析：</b>不影响出行，但可据此调整期待或换点</p>
+            
+        </article>
+        
+    </div>
+    
+    
+
+    
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 1 天 <small>12月17日 周四
+                · ☁ 阴 -15~-7℃
+                · 约 6 小时</small></div>
+        </div>
+        
+        
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            大同鼓楼 → 法华寺 → 大同市博物馆
+            ｜ 景点间陆路合计约 <b>5.4 公里</b>
+            ｜ 各段：0.8km、4.6km
+        </div>
+        
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>1. 大同鼓楼</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 1 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%90%8C%E9%BC%93%E6%A5%BC%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>建于明代，位于大同古城十字街中心，是古城内现存的重要楼阁式建筑。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>2. 法华寺</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 2 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E6%B3%95%E5%8D%8E%E5%AF%BA%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>始建于明代，因藏有《法华经》得名；寺内白塔为元代遗构，是大同古城内少见的覆钵式塔。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车（距上一景点陆路约0.8公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>3. 大同市博物馆</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 2 小时</span>
+                <button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                    data-ich-name="广灵剪纸" data-ich-info="国家级非遗·广灵剪纸：约1小时，参考价¥40起，大同市博物馆文创区可看展陈；深度体验在广灵县剪纸艺术博物馆（以公告为准）"
+                    data-ich-desc="广灵剪纸以刀刻为主，一次可刻数十层，再手工点染着色，色彩明快，题材多取戏曲与民俗，2009年作为中国剪纸组成部分入选人类非遗。"
+                    data-ich-img="../static/img/heritage/ich07.jpg"
+                    data-ich-credit="同类题材示意 · 图：ProjectManhattan · CC BY-SA 3.0 · Wikimedia Commons" data-ich-credit-url="https://commons.wikimedia.org/wiki/File:Chinese_paper_cuttings.jpg"
+                    data-ich-spot="大同市博物馆" data-ich-city="大同">广灵剪纸</button>
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%90%8C%E5%B8%82%E5%8D%9A%E7%89%A9%E9%A6%86%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>国家一级博物馆，以“魏都平城”为主题，展出北魏平城时期文物与司马金龙墓出土俑阵。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车（距上一景点陆路约4.6公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+            <div class="ich-card">
+                <b>非遗体验</b>
+                <p>国家级非遗·广灵剪纸：约1小时，参考价¥40起，大同市博物馆文创区可看展陈；深度体验在广灵县剪纸艺术博物馆（以公告为准）</p>
+            </div>
+            
+        </div>
+        
+        
+        <div class="day-note">🤖 当日解说：当天依次游览大同鼓楼、法华寺、大同市博物馆，景点间陆路约5.4公里，各点间建议打车或公共交通转场，合理安排午餐与休息。</div>
+    </div>
+    
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 2 天 <small>12月18日 周五
+                · ☁ 阴 -17~-8℃
+                · 约 6 小时</small></div>
+        </div>
+        
+        
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            纯阳宫 → 大同古城墙 → 九龙壁
+            ｜ 景点间陆路合计约 <b>0.5 公里</b>
+            ｜ 各段：0.3km、0.2km
+        </div>
+        
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>1. 纯阳宫</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 30元（参考）</span>
+                <span class="tag tag-time">游玩约 1 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E7%BA%AF%E9%98%B3%E5%AE%AB%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>大同保存较完整的道教宫观，始建于金代、明代重修，供奉吕洞宾；殿宇紧凑，是古城内清静的访古处。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>2. 大同古城墙</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                <button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                    data-ich-name="大同铜器制作技艺" data-ich-info="国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）"
+                    data-ich-desc="大同铜器以铜片锤揲、焊接、錾刻成型，铜火锅、铜壶为代表，明清时大同铜匠行销塞外，2014年列入国家级非遗。"
+                    data-ich-img="../static/img/heritage/ich06.jpg"
+                    data-ich-credit="" data-ich-credit-url=""
+                    data-ich-spot="大同古城墙" data-ich-city="大同">大同铜器制作技艺</button>
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%90%8C%E5%8F%A4%E5%9F%8E%E5%A2%99%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>明洪武五年大将军徐达在旧城基础上增筑，城墙高约14米，设四门与瓮城；现为大同古城标志。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车（距上一景点陆路约0.3公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+            <div class="ich-card">
+                <b>非遗体验</b>
+                <p>国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）</p>
+            </div>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>3. 九龙壁</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 10元</span>
+                <span class="tag tag-time">游玩约 1 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E4%B9%9D%E9%BE%99%E5%A3%81%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>大同九龙壁建于明洪武二十五年，原为明太祖第十三子代王朱桂府前照壁，长四十五米余、高八米，以四百余块琉璃构件拼砌九条巨龙，是中国现存规模最大、历史最久的琉璃九龙壁。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面：相传源于元代，因朝廷禁民间用刀，百姓以铁片削面入锅，面叶中厚边薄、形似柳叶，配猪肉臊子与老陈醋，被誉为“面食之王”。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同市区乘4路、17路公交至九龙壁站（距上一景点陆路约0.2公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同云冈国际酒店(约¥380起)、锦江之星(鼓楼店，约¥210起)</p>
+            
+        </div>
+        
+        
+        <div class="day-note">🤖 当日解说：当天依次游览纯阳宫、大同古城墙、九龙壁，景点间陆路约0.5公里，各点间建议打车或公共交通转场，合理安排午餐与休息。</div>
+    </div>
+    
+
+    
+    <p class="skip-note">ℹ 因时长/预算约束未纳入本方案：善化寺、华严寺、代王府、晋华宫矿山公园、悬空寺、云冈石窟（可增加天数或选择其他方案）</p>
+    
+
+    <div class="checklist">
+        <h3>🎒 出行清单（规则推理生成）</h3>
+        <ul><li>身份证(购票/住宿必需)</li><li>手机充电宝</li><li>常用药品与创可贴</li><li>学生证/军官证等优惠证件(部分景点半价)</li><li>羽绒服、保暖帽(最低温≤5℃)</li></ul>
+    </div>
+
+    
+    <div class="booking-panel">
+        <h3>🎫 预约待办 </h3>
+        
+        <p class="quiet-note">本方案没有需要提前预约的景点，门票现场买即可。</p>
+        
+        <p class="map-note">不对接任何购票接口、不代下单：只记录「约没约」，避免每天重复提醒同一件事。状态只有行程主人能改。</p>
+    </div>
+</section>
+
+<section class="plan-panel " id="plan2">
+    <div class="plan-summary">
+        <div class="ps-item"><b>¥786</b><span>预估总花费/人</span></div>
+        
+        <div class="ps-item"><b>¥1572</b><span>2人合计</span></div>
+        
+        <div class="ps-item"><b>¥250</b><span>门票合计</span></div>
+        
+        <div class="ps-item"><b>¥236×1晚</b><span>酒店参考均价</span></div>
+        
+        <div class="ps-item"><b>¥300</b><span>餐费(按中档)</span></div>
+        <div class="ps-item">
+            <b class="text-green">预算内</b>
+            <span>vs 执行预算 ¥1500</span></div>
+    </div>
+    <p class="plan-brief"><b>方案思路：</b>少而精，留足体验时间 —— 本方案围绕大同的人文类景点编排，共安排5个景点，门票合计250元，预估总花费约786元/人。
+        <small class="muted">（规则引擎模板(未配置大模型或校验失败)）</small></p>
+    
+    <p class="skip-note">⚠ 季节提醒：大同古城墙、大同鼓楼、代王府 当季并非最佳游览期，如时间灵活建议调整出行月份。</p>
+    
+
+    
+    
+    
+    <div class="alert-stack">
+        <div class="alert-stack-head">
+            <h3>🔔 需要你决定的变化</h3>
+            <span class="muted">1 条 · 采纳前不会改动行程</span>
+        </div>
+        
+        <article class="alert alert-info">
+            <div class="alert-top">
+                <span class="alert-type">季节提醒</span>
+                <b>部分景点当前不是最佳游览季</b>
+                
+            </div>
+            <p class="alert-detail">大同古城墙、大同鼓楼、代王府 的最佳季节不在本次出行时段，景色或体验可能打折。</p>
+            <p class="alert-impact"><b>影响分析：</b>不影响出行，但可据此调整期待或换点</p>
+            
+        </article>
+        
+    </div>
+    
+    
+
+    
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 1 天 <small>12月17日 周四
+                · ☁ 阴 -15~-7℃
+                · 约 7 小时</small></div>
+        </div>
+        
+        
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            大同古城墙 → 云冈石窟
+            ｜ 景点间陆路合计约 <b>14.9 公里</b>
+            ｜ 各段：14.9km
+        </div>
+        
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>1. 大同古城墙</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                <button type="button" class="tag tag-ich" title="点击查看非遗图文"
+                    data-ich-name="大同铜器制作技艺" data-ich-info="国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）"
+                    data-ich-desc="大同铜器以铜片锤揲、焊接、錾刻成型，铜火锅、铜壶为代表，明清时大同铜匠行销塞外，2014年列入国家级非遗。"
+                    data-ich-img="../static/img/heritage/ich06.jpg"
+                    data-ich-credit="" data-ich-credit-url=""
+                    data-ich-spot="大同古城墙" data-ich-city="大同">大同铜器制作技艺</button>
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%90%8C%E5%8F%A4%E5%9F%8E%E5%A2%99%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>明洪武五年大将军徐达在旧城基础上增筑，城墙高约14米，设四门与瓮城；现为大同古城标志。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+            <div class="ich-card">
+                <b>非遗体验</b>
+                <p>国家级非遗·大同铜器制作技艺体验：约1小时，参考价¥60起，大同古城内非遗工坊（需预约，以现场公告为准）</p>
+            </div>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>2. 云冈石窟</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 120元</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E4%BA%91%E5%86%88%E7%9F%B3%E7%AA%9F%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>北魏皇家石窟，文成帝和平年间(460年)由高僧昙曜主持开凿，现存主要洞窟45个、造像5.9万余尊，气势雄浑，2001年入选世遗。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面：山西面食代表，相传元代大同民间以铁片削面而生，一手托面一手快削，面叶中厚边薄、形似柳叶。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同公交603路至云冈石窟站，或乘旅游专线（距上一景点陆路约14.9公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同云冈建国宾馆(约¥350起)、云冈景区附近窑洞民宿(约¥200起)</p>
+            
+        </div>
+        
+        
+        <div class="day-note">🤖 当日解说：当天依次游览大同古城墙、云冈石窟，景点间陆路约14.9公里，各点间建议打车或公共交通转场，合理安排午餐与休息。</div>
+    </div>
+    
+    <div class="day-card">
+        <div class="day-head">
+            <div class="day-title">📍 第 2 天 <small>12月18日 周五
+                · ☁ 阴 -17~-8℃
+                · 约 8 小时</small></div>
+        </div>
+        
+        
+        <div class="day-route">🗺 地理路线（按最近邻排序，减少折返）：
+            大同鼓楼 → 代王府 → 华严寺
+            ｜ 景点间陆路合计约 <b>1.4 公里</b>
+            ｜ 各段：0.5km、0.9km
+        </div>
+        
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>1. 大同鼓楼</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 免费</span>
+                <span class="tag tag-time">游玩约 1 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%A4%A7%E5%90%8C%E9%BC%93%E6%A5%BC%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>建于明代，位于大同古城十字街中心，是古城内现存的重要楼阁式建筑。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>2. 代王府</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 80元（参考）</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E4%BB%A3%E7%8E%8B%E5%BA%9C%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                <span class="tag tag-miss">⚠ 当季非最佳(最佳：5-10月)</span>
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>明太祖第十三子代王朱桂的王府，始建于洪武二十五年；现存建筑为复建，可看明代王府格局与演艺。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面、羊杂、烧麦；塞北与晋北饮食交融。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>市区公交可达，恒山/悬空寺建议包车（距上一景点陆路约0.5公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>市区连锁约¥180–350/晚（参考）</p>
+            
+        </div>
+        
+        <div class="spot-card">
+            <div class="spot-top">
+                <h3>3. 华严寺</h3>
+                <span class="tag tag-type">人文</span>
+                <span class="tag tag-price">门票 50元</span>
+                <span class="tag tag-time">游玩约 3 小时</span>
+                
+                <a class="tag tag-nav" target="_blank" rel="noopener"
+                   href="https://uri.amap.com/search?keyword=%E5%8D%8E%E4%B8%A5%E5%AF%BA%20%E5%A4%A7%E5%90%8C">导航 ↗</a>
+                
+            </div>
+            <p class="spot-row"><b>🏛 历史文化：</b>辽代皇家祖庙，建于辽重熙七年(1038年)，分上、下华严寺；薄伽教藏殿存辽代塑像31尊与“天宫楼阁”壁藏，被梁思成誉为“海内孤品”，大雄宝殿为金代重建、中国现存最大佛殿之一。</p>
+            <p class="spot-row"><b>🍜 特色美食及由来：</b>大同刀削面与羊杂：刀削面以弧形刀片削面入锅、配肉臊子；羊杂以羊下水煮汤，为大同早点硬核搭配。</p>
+            <p class="spot-row"><b>🚌 推荐出行方式：</b>大同站乘4路公交至华严寺站（距上一景点陆路约0.9公里）</p>
+            <p class="spot-row"><b>🏨 附近酒店参考：</b>大同古城华严寺客栈(约¥280起)、大同云冈建国宾馆(约¥450起)</p>
+            
+        </div>
+        
+        
+        <div class="day-note">🤖 当日解说：当天依次游览大同鼓楼、代王府、华严寺，景点间陆路约1.4公里，各点间建议打车或公共交通转场，合理安排午餐与休息。</div>
+    </div>
+    
+
+    
+    <p class="skip-note">ℹ 因时长/预算约束未纳入本方案：晋华宫矿山公园、大同市博物馆、法华寺、善化寺、悬空寺、纯阳宫、九龙壁（可增加天数或选择其他方案）</p>
+    
+
+    <div class="checklist">
+        <h3>🎒 出行清单（规则推理生成）</h3>
+        <ul><li>身份证(购票/住宿必需)</li><li>手机充电宝</li><li>常用药品与创可贴</li><li>学生证/军官证等优惠证件(部分景点半价)</li><li>羽绒服、保暖帽(最低温≤5℃)</li></ul>
+    </div>
+
+    
+    <div class="booking-panel">
+        <h3>🎫 预约待办 </h3>
+        
+        <p class="quiet-note">本方案没有需要提前预约的景点，门票现场买即可。</p>
+        
+        <p class="map-note">不对接任何购票接口、不代下单：只记录「约没约」，避免每天重复提醒同一件事。状态只有行程主人能改。</p>
+    </div>
+</section>
+
+
+
+<div class="expense-panel">
+    <h3>💸 费用分担 <small>2 人 · 已垫付 ¥420 · 每人应承担 ¥210</small></h3>
+    
+    <table class="data-table split-table">
+        <thead><tr><th>谁</th><th>已垫付</th><th>应承担</th><th>结果</th></tr></thead>
+        <tbody>
+        
+        <tr>
+            <td class="strong">小林</td>
+            <td>¥240</td>
+            <td>¥210</td>
+            <td><span class="text-green">应收回 ¥30</span>
+                </td>
+        </tr>
+        
+        <tr>
+            <td class="strong">我</td>
+            <td>¥180</td>
+            <td>¥210</td>
+            <td><span class="text-red">还需补 ¥30</span>
+                </td>
+        </tr>
+        
+        </tbody>
+    </table>
+    
+    <p class="bk-ch"><b>转账建议（1 笔结清）：</b>
+        我 → 小林 <b>¥30</b>
+    </p>
+    
+    
+    
+
+    
+    <div class="expense-row">
+        <span class="ex-main"><b>小林</b><span>云冈石窟门票</span><span class="ex-at">12-17 10:20</span></span>
+        <span class="ex-amt">¥240</span>
+        
+    </div>
+    
+    <div class="expense-row">
+        <span class="ex-main"><b>我</b><span>古城民宿定金</span><span class="ex-at">12-17 21:05</span></span>
+        <span class="ex-amt">¥180</span>
+        
+    </div>
+    
+
+    
+    <p class="map-note">只统计已发生的垫付，不预分账、不代收款；转账建议仅供参考，怎么分由你们自己定。</p>
+</div>
+
+
+<div class="expense-panel">
+    <h3>🧾 订单台账 <small>已记 2 笔 · 合计 ¥568 · 人均 ¥284 · 2 笔待核销</small></h3>
+    
+    <table class="split-table">
+        <thead><tr><th>类型</th><th>名称</th><th>使用时间</th><th>订单号</th><th>金额</th><th>状态</th><th></th></tr></thead>
+        <tbody>
+        
+        <tr>
+            <td>门票</td>
+            <td>云冈石窟门票（2张）</td>
+            <td>2026-12-17 08:30</td>
+            <td>YG-2026-8841</td>
+            <td>¥240</td>
+            <td>
+                已订
+            </td>
+            <td></td>
+        </tr>
+        
+        <tr>
+            <td>住宿</td>
+            <td>大同古城内民宿（1晚）</td>
+            <td>2026-12-17</td>
+            <td>HOTEL-5521</td>
+            <td>¥328</td>
+            <td>
+                已订
+            </td>
+            <td></td>
+        </tr>
+        
+        </tbody>
+    </table>
+    
+    <p class="bk-ch"><b>分类小计：</b>门票 1 笔 ¥240 · 住宿 1 笔 ¥328</p>
+    
+    
+
+    
+    <p class="map-note">只记录你自己填的信息，<b>不接购票接口、不做支付与退订</b>；凭证以官方渠道为准，本页仅作核对。</p>
+</div>
+
+
+
+
+
+
+
+<div class="back-row"><a href="home.html" class="btn btn-primary">← 重新规划</a></div>
+
+<script>
+// ===== 各方案路线数据（服务端WGS84坐标；天地图同属 CGCS2000，无需偏移校正）=====
+const PLAN_ROUTES = [
+    [
+        {
+            day: 1,
+            rest: false,
+            points: [
+                {name: "\u534e\u4e25\u5bfa", lat: 40.09161, lng: 113.28805},{name: "\u4e91\u5188\u77f3\u7a9f", lat: 40.1098, lng: 113.122}
+            ]
+        },{
+            day: 2,
+            rest: false,
+            points: [
+                {name: "\u5584\u5316\u5bfa", lat: 40.08612, lng: 113.29332},{name: "\u4e5d\u9f99\u58c1", lat: 40.09211, lng: 113.29695},{name: "\u5927\u540c\u53e4\u57ce\u5899", lat: 40.09295, lng: 113.29523}
+            ]
+        }
+    ],[
+        {
+            day: 1,
+            rest: false,
+            points: [
+                {name: "\u5927\u540c\u9f13\u697c", lat: 40.09054, lng: 113.29524},{name: "\u6cd5\u534e\u5bfa", lat: 40.09361, lng: 113.30344},{name: "\u5927\u540c\u5e02\u535a\u7269\u9986", lat: 40.08984, lng: 113.35763}
+            ]
+        },{
+            day: 2,
+            rest: false,
+            points: [
+                {name: "\u7eaf\u9633\u5bab", lat: 40.091, lng: 113.29374},{name: "\u5927\u540c\u53e4\u57ce\u5899", lat: 40.09295, lng: 113.29523},{name: "\u4e5d\u9f99\u58c1", lat: 40.09211, lng: 113.29695}
+            ]
+        }
+    ],[
+        {
+            day: 1,
+            rest: false,
+            points: [
+                {name: "\u5927\u540c\u53e4\u57ce\u5899", lat: 40.09295, lng: 113.29523},{name: "\u4e91\u5188\u77f3\u7a9f", lat: 40.1098, lng: 113.122}
+            ]
+        },{
+            day: 2,
+            rest: false,
+            points: [
+                {name: "\u5927\u540c\u9f13\u697c", lat: 40.09054, lng: 113.29524},{name: "\u4ee3\u738b\u5e9c", lat: 40.09495, lng: 113.29727},{name: "\u534e\u4e25\u5bfa", lat: 40.09161, lng: 113.28805}
+            ]
+        }
+    ]
+];
+const DAY_COLORS = ["#c0392b", "#247042", "#1f5fa8", "#b57f0b", "#7b3fa0", "#0b8a8a", "#a8442b"];
+
+// WGS84 → GCJ02（高德底图偏移校正）
+function wgs2gcj(wgsLat, wgsLng) {
+    if (!(73.66 < wgsLng && wgsLng < 135.05 && 3.86 < wgsLat && wgsLat < 53.55)) return [wgsLat, wgsLng];
+    let a = 6378245.0, ee = 0.00669342162296594323;
+    function tLat(x, y) {
+        let r = -100 + 2*x - 3*y + 0.2*y*y + 0.1*x*y + 0.2*Math.sqrt(Math.abs(x));
+        r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+        r += (20*Math.sin(y*Math.PI) + 40*Math.sin(y/3*Math.PI)) * 2/3;
+        r += (160*Math.sin(y/12*Math.PI) + 320*Math.sin(y*Math.PI/30)) * 2/3;
+        return r;
+    }
+    function tLng(x, y) {
+        let r = 300 + x + 2*y + 0.1*x*x + 0.1*x*y + 0.1*Math.sqrt(Math.abs(x));
+        r += (20*Math.sin(6*x*Math.PI) + 20*Math.sin(2*x*Math.PI)) * 2/3;
+        r += (20*Math.sin(x*Math.PI) + 40*Math.sin(x/3*Math.PI)) * 2/3;
+        r += (150*Math.sin(x/12*Math.PI) + 300*Math.sin(x/30*Math.PI)) * 2/3;
+        return r;
+    }
+    let dLat = tLat(wgsLng - 105.0, wgsLat - 35.0);
+    let dLng = tLng(wgsLng - 105.0, wgsLat - 35.0);
+    let rad = wgsLat / 180 * Math.PI;
+    let magic = 1 - ee * Math.sin(rad) ** 2;
+    let sq = Math.sqrt(magic);
+    dLat = dLat * 180 / ((a*(1-ee))/(magic*sq) * Math.PI);
+    dLng = dLng * 180 / (a/sq * Math.cos(rad) * Math.PI);
+    return [wgsLat + dLat, wgsLng + dLng];
+}
+
+// ===== 底图策略：默认自绘矢量示意（离线可用、无第三方瓦片授权问题）=====
+// 为什么不直接拉高德/OSM 瓦片：商用底图瓦片未获授权、境外底图在国内无审图号，
+// 参赛与上线都有合规风险。这里优先用「自己画的省域示意」；配置天地图 Key 后自动升级为
+// 官方 WMTS 瓦片（国家地理信息公共服务平台，已完成地图审核）。
+const TDT_KEY = "";
+const VECTOR_STYLE = { color: "rgba(214,186,122,.45)", weight: 1, fillColor: "#0f1e33", fillOpacity: .96 };
+let vectorData = null;
+
+function graticule() {
+    const g = L.layerGroup();
+    const line = { color: "rgba(200,167,104,.14)", weight: 1, dashArray: "2,7", interactive: false };
+    for (let lat = 35; lat <= 41; lat += 0.5) g.addLayer(L.polyline([[lat, 110], [lat, 114.9]], line));
+    for (let lng = 110; lng <= 115; lng += 0.5) g.addLayer(L.polyline([[34.4, lng], [40.9, lng]], line));
+    return g;
+}
+
+function cityLabels(geo) {
+    const g = L.layerGroup();
+    (geo.features || []).forEach(f => {
+        const c = f.properties.center || f.properties.centroid;
+        if (!c || !f.properties.name) return;
+        g.addLayer(L.marker([c[1], c[0]], {
+            interactive: false, keyboard: false,
+            icon: L.divIcon({
+                className: "tc-city-label", iconSize: [48, 16], iconAnchor: [24, 8],
+                html: f.properties.name.replace("市", "")
+            })
+        }));
+    });
+    return g;
+}
+
+function vectorBase() {
+    const g = L.layerGroup();
+    g.addLayer(graticule());
+    if (vectorData) {
+        g.addLayer(L.geoJSON(vectorData, { style: VECTOR_STYLE, interactive: false }));
+        g.addLayer(cityLabels(vectorData));
+        return g;
+    }
+    fetch("/static/maps/shanxi.json")
+        .then(r => r.json())
+        .then(d => {
+            vectorData = d;
+            if (BASE_SOURCES[baseIdx] && BASE_SOURCES[baseIdx].vector) setBase(baseIdx);
+        })
+        .catch(() => {});
+    return g;
+}
+
+function tdtBase(key) {
+    const g = L.layerGroup();
+    const o = { maxZoom: 18, subdomains: ["0", "1", "2", "3", "4", "5", "6", "7"], attribution: "© 天地图" };
+    const mk = (layer) => L.tileLayer(
+        "https://t{s}.tianditu.gov.cn/" + layer + "_w/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0"
+        + "&LAYER=" + layer + "&STYLE=default&TILEMATRIXSET=w&FORMAT=tiles"
+        + "&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}&tk=" + encodeURIComponent(key), o);
+    const vec = mk("vec"), cva = mk("cva");
+    g.addLayer(vec); g.addLayer(cva);
+    g._tiles = [vec, cva];
+    return g;
+}
+
+const BASE_SOURCES = [];
+if (TDT_KEY) BASE_SOURCES.push({ name: "天地图·矢量", gcj: false, fit: 15, make: () => tdtBase(TDT_KEY) });
+BASE_SOURCES.push({ name: "省内示意底图（离线）", gcj: false, fit: 10, vector: true, make: vectorBase });
+
+let map, layers = [], baseLayer = null, baseIdx = 0, baseGcj = false, tileErrs = 0, currentIdx = 0;
+
+function baseTip(text) {
+    let el = document.getElementById('baseTip');
+    if (!el) {
+        el = document.createElement('div');
+        el.id = 'baseTip';
+        el.style.cssText = 'position:absolute;right:8px;bottom:2px;z-index:500;background:rgba(8,15,34,.85);border:1px solid rgba(122,166,255,.25);border-radius:6px;padding:2px 8px;font-size:11px;color:#c3d0ec;pointer-events:none';
+        document.getElementById('map').style.position = 'relative';
+        document.getElementById('map').appendChild(el);
+    }
+    el.textContent = text;
+}
+
+function onTileErr() {
+    tileErrs++;
+    // 连续8块瓦片失败 → 判定该底图不可用，自动降级到下一源（最终兜底是本地示意底图）
+    if (tileErrs >= 8 && baseIdx < BASE_SOURCES.length - 1) {
+        setBase(baseIdx + 1);
+        baseTip("官方底图不可达，已切到离线示意底图，路线与标记不受影响");
+    } else if (tileErrs >= 8) {
+        baseTip("底图服务暂不可用，路线与标记仍正常显示");
+    }
+}
+
+function setBase(i) {
+    if (baseLayer) map.removeLayer(baseLayer);
+    baseIdx = i; tileErrs = 0;
+    baseLayer = BASE_SOURCES[i].make().addTo(map);
+    baseGcj = BASE_SOURCES[i].gcj;
+    baseTip("底图：" + BASE_SOURCES[i].name);
+    // 说明文字跟随实际底图，避免“降级成示意图了、页脚还写着天地图”
+    const note = document.getElementById('mapNote');
+    if (note) {
+        note.innerHTML = BASE_SOURCES[i].vector
+            ? '底图：本地矢量示意（省界/市界来自公开 GeoJSON，仅作行程示意，<b>不作为导航依据</b>）· 实际导航请点每天的「导航 ↗」'
+            : '底图：天地图·矢量（国家地理信息公共服务平台，已完成地图审核）· 实际导航请点每天的「导航 ↗」';
+    }
+    (baseLayer._tiles || []).forEach(t => t.on('tileerror', onTileErr));
+    drawRoute(currentIdx);  // 底图坐标系可能变化，重绘路线标记
+}
+
+function clearLayers() { layers.forEach(l => map.removeLayer(l)); layers = []; }
+
+function drawRoute(idx) {
+    currentIdx = idx;
+    clearLayers();
+    const days = PLAN_ROUTES[idx] || [];
+    let bounds = [];
+    days.forEach((d, di) => {
+        const color = DAY_COLORS[di % DAY_COLORS.length];
+        const gcj = d.points.map(p => {
+            // 当前底图是高德(GCJ02)才做坐标转换；OSM/CARTO用原始WGS84
+            const g = baseGcj ? wgs2gcj(p.lat, p.lng) : [p.lat, p.lng];
+            bounds.push(g);
+            return [...g, p.name];
+        });
+        // 当天连线
+        if (gcj.length > 1) {
+            const line = L.polyline(gcj.map(g => [g[0], g[1]]), {color, weight: 3, opacity: .8, dashArray: "6,4"});
+            line.addTo(map); layers.push(line);
+        }
+        // 编号标记：圆点+序号
+        gcj.forEach((g, i) => {
+            const mk = L.circleMarker([g[0], g[1]], {
+                radius: 12, color: "#fff", weight: 2, fillColor: color, fillOpacity: .95
+            }).bindPopup(`<b>第${d.day}天-${i+1}</b> ${g[2]}`);
+            mk.addTo(map); layers.push(mk);
+            const lb = L.marker([g[0], g[1]], {
+                icon: L.divIcon({
+                    className: "", iconSize: [24, 24], iconAnchor: [12, 12],
+                    html: `<div style="font-size:12px;color:#fff;font-weight:bold;line-height:24px;text-align:center;text-shadow:0 0 2px rgba(0,0,0,.6)">${i+1}</div>`
+                }),
+                interactive: false
+            });
+            lb.addTo(map); layers.push(lb);
+        });
+    });
+    if (bounds.length) {
+        map.fitBounds(L.latLngBounds(bounds).pad(0.15), { maxZoom: (BASE_SOURCES[baseIdx] || {}).fit || 12 });
+    }
+}
+
+function showPlan(i) {
+    document.querySelectorAll('.plan-panel').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('plan' + i).classList.add('active');
+    document.querySelectorAll('.tab-btn')[i].classList.add('active');
+    drawRoute(i);
+    setTimeout(() => map.invalidateSize(), 60);
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ===== 追问 =====
+function addBubble(cls, text, src) {
+    const list = document.getElementById('chatList');
+    const box = document.createElement('div');
+    box.className = 'chat-row ' + cls;
+    const bub = document.createElement('div');
+    bub.className = 'chat-' + cls;
+    bub.textContent = text;
+    box.appendChild(bub);
+    if (src) {
+        const s = document.createElement('div');
+        s.className = 'chat-src';
+        s.textContent = src;
+        box.appendChild(s);
+    }
+    list.appendChild(box);
+}
+async function askPlan() {
+    const inp = document.getElementById('askInput');
+    const q = inp.value.trim();
+    if (!q) return;
+    addBubble('q', q);
+    inp.value = '';
+    const btn = document.getElementById('askBtn');
+    btn.disabled = true; btn.textContent = '思考中...';
+    try {
+        const r = await fetch("/ask", {
+            method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({question: q})
+        });
+        const d = await r.json();
+        addBubble('a', d.answer || d.error || '这个我暂时答不上来～', d.source || (r.ok ? '' : '提示'));
+    } catch (e) {
+        addBubble('a', '提问失败，请检查网络后重试。');
+    }
+    btn.disabled = false; btn.textContent = '提问';
+    document.getElementById('chatList').scrollIntoView({behavior: 'smooth', block: 'end'});
+}
+const askInputEl = document.getElementById('askInput');
+if (askInputEl) askInputEl.addEventListener('keydown', e => { if (e.key === 'Enter') askPlan(); });
+
+// ===== 分享链接（只读）=====
+function copyShare() {
+    const el = document.getElementById('shareUrl');
+    const url = el ? el.value : location.href;
+    const done = () => {
+        const tip = document.createElement('div');
+        tip.className = 'flash flash-ok';
+        tip.style.cssText = 'position:fixed;left:50%;top:18px;transform:translateX(-50%);z-index:9999;box-shadow:0 6px 20px rgba(0,0,0,.12)';
+        tip.textContent = '分享链接已复制，同行人打开看到的是只读行程。';
+        document.body.appendChild(tip);
+        setTimeout(() => tip.remove(), 2600);
+    };
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(url).then(done).catch(() => prompt('复制这个链接分享给同行人：', url));
+    } else {
+        prompt('复制这个链接分享给同行人：', url);
+    }
+}
+
+window.addEventListener('load', () => {
+    map = L.map('map', {zoomControl: true}).setView([34.5, 108], 5);
+    setBase(0);
+    setTimeout(() => map.invalidateSize(), 200);
+});
+</script>
+
+</div>
+<footer class="footer">行程罗盘 —— 景点数据来自知识库，天气来自公开预报，行程与价格仅供参考</footer>
+
+<script>
+// PWA：可安装到桌面 + 断网可看缓存页。注册失败不影响正常使用，所以不弹任何提示。
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+        Promise.reject(0).catch(function () {});
+    });
+}
+</script>
+
+<div class="ich-modal" id="ichModal" hidden>
+    <div class="ich-mask" data-ich-close></div>
+    <div class="ich-box" role="dialog" aria-modal="true" aria-labelledby="ichTitle">
+        <button class="ich-close" type="button" aria-label="关闭" data-ich-close>×</button>
+        <div class="ich-media">
+            <img id="ichImg" alt="">
+            <span class="ich-media-cap"><a id="ichCredit" target="_blank" rel="noopener">配图来源：公开网络，仅作演示</a></span>
+        </div>
+        <div class="ich-body">
+            <span class="ich-kicker">非物质文化遗产</span>
+            <h3 id="ichTitle"></h3>
+            <p class="ich-meta" id="ichMeta"></p>
+            <p class="ich-desc" id="ichDesc"></p>
+            <div class="ich-exp" id="ichExp">
+                <b>体验信息</b>
+                <p id="ichInfo"></p>
+            </div>
+            <p class="ich-tip">体验场次、价格以景区或场馆当日公告为准；配图来自公开网络，仅作演示。</p>
+        </div>
+    </div>
+</div>
+<script>
+(function () {
+    var modal = document.getElementById('ichModal');
+    if (!modal) return;
+    var img = document.getElementById('ichImg');
+    var title = document.getElementById('ichTitle');
+    var meta = document.getElementById('ichMeta');
+    var desc = document.getElementById('ichDesc');
+    var exp = document.getElementById('ichExp');
+    var infoEl = document.getElementById('ichInfo');
+    var lastFocus = null;
+
+    function close() {
+        modal.hidden = true;
+        document.body.classList.remove('ich-open');
+        if (lastFocus) lastFocus.focus();
+    }
+
+    function open(tag) {
+        var name = tag.dataset.ichName || tag.textContent.trim();
+        var spot = tag.dataset.ichSpot || '';
+        var city = tag.dataset.ichCity || '';
+        var info = tag.dataset.ichInfo || '';
+        var descText = tag.dataset.ichDesc || '';
+        title.textContent = name;
+        meta.textContent = [spot, city].filter(Boolean).join(' · ');
+        desc.textContent = descText || '暂无更多技艺说明，可向景区咨询非遗展演场次。';
+        infoEl.textContent = info;
+        exp.hidden = !info;
+        var credit = document.getElementById('ichCredit');
+        var cText = tag.dataset.ichCredit || '';
+        var cUrl = tag.dataset.ichCreditUrl || '';
+        var imgSrc = tag.dataset.ichImg || '';
+        var media = modal.querySelector('.ich-media');
+        media.hidden = !imgSrc;
+        if (imgSrc) {
+            img.alt = name;
+            img.src = imgSrc;
+        } else {
+            img.removeAttribute('src');
+        }
+        credit.textContent = cText || '配图来源：公开网络，仅作演示';
+        if (cText && cUrl) {
+            credit.href = cUrl;
+        } else {
+            credit.removeAttribute('href');
+        }
+        lastFocus = tag;
+        modal.hidden = false;
+        document.body.classList.add('ich-open');
+        modal.querySelector('.ich-close').focus();
+    }
+
+    document.addEventListener('click', function (e) {
+        var tag = e.target.closest('.tag-ich');
+        if (tag) { e.preventDefault(); open(tag); return; }
+        if (e.target.closest('[data-ich-close]')) close();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) close();
+    });
+})();
+</script>
+<script src="demo-guard.js"></script>
+</body>
+</html>
