@@ -19,10 +19,10 @@
 
 ### 2. 先改提交身份
 
-当前提交身份是占位值（`Lenovo <lenovo@example.com>`），**第一次推送前改成你自己的**：
+当前提交身份是占位值（`<你的名字> <你的邮箱>`），**第一次推送前改成你自己的**：
 
 ```bash
-cd "C:/Users/Lenovo/Desktop/行程罗盘"
+cd "C:/Users/<用户名>/Desktop/行程罗盘"
 git config user.name "你的名字或 GitHub 昵称"
 git config user.email "你的GitHub注册邮箱"
 ```
@@ -36,7 +36,7 @@ git commit --amend --reset-author --no-edit
 ### 3. 关联并推送
 
 ```bash
-cd "C:/Users/Lenovo/Desktop/行程罗盘"
+cd "C:/Users/<用户名>/Desktop/行程罗盘"
 git remote add origin https://github.com/你的用户名/tripcompass.git
 git push -u origin main
 ```
