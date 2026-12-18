@@ -1,37 +1,36 @@
 @echo off
-chcp 65001 >nul
+rem ±¾ÎÄ¼þÎª GBK ±àÂë£¨ÖÐÎÄ Windows µÄ cmd ²ÅÄÜÎÈ¶¨½âÎö£©£»²»ÒªÁí´æÎª UTF-8
 set "PYTHONUTF8=1"
 set "PYTHONIOENCODING=utf-8"
-title è¡Œç¨‹ç½—ç›˜ - æœ¬åœ°è¿è¡Œï¼ˆå…³é—­æœ¬çª—å£å³åœæ­¢ï¼‰
+title ÐÐ³ÌÂÞÅÌ - ±¾µØÔËÐÐ£¨¹Ø±Õ±¾´°¿Ú¼´Í£Ö¹£©
 cd /d "%~dp0"
 
-if not exist ".venv\Scripts\python.exe" (
-  echo [1/3] é¦–æ¬¡è¿è¡Œï¼šåˆ›å»ºè™šæ‹ŸçŽ¯å¢ƒ...
-  where python >nul 2>nul
-  if errorlevel 1 (
-    echo [é”™è¯¯] æ²¡æ‰¾åˆ° pythonï¼Œè¯·å…ˆå®‰è£… Python 3.10 æˆ–æ›´é«˜ç‰ˆæœ¬ï¼Œå®‰è£…æ—¶å‹¾é€‰ Add to PATHã€‚
-    pause
-    exit /b 1
-  )
-  python -m venv .venv
-  if errorlevel 1 (
-    echo [é”™è¯¯] è™šæ‹ŸçŽ¯å¢ƒåˆ›å»ºå¤±è´¥ã€‚
-    pause
-    exit /b 1
-  )
-)
+if exist ".venv\Scripts\python.exe" goto :deps
 
+echo [1/3] Ê×´ÎÔËÐÐ£º²éÕÒ Python ²¢´´½¨ÐéÄâ»·¾³...
+set "PY="
+for /f "delims=" %%i in ('where python 2^>nul ^| findstr /i /v "WindowsApps"') do call :try_py "%%i"
+if not defined PY call :try_py py -3
+if not defined PY call :try_py python3
+if not defined PY goto :nopython
+
+echo       Ê¹ÓÃ %PY%
+%PY% -m venv .venv
+if errorlevel 1 goto :venvfail
+if not exist ".venv\Scripts\python.exe" goto :venvfail
+
+:deps
 ".venv\Scripts\python.exe" -c "import flask, waitress, PIL, requests, pymysql" >nul 2>nul
 if errorlevel 1 (
-  echo [2/3] å®‰è£…ä¾èµ–ï¼Œéœ€è¦è”ç½‘ï¼Œçº¦ 1-2 åˆ†é’Ÿ...
+  echo [2/3] °²×°ÒÀÀµ£¬ÐèÒªÁªÍø£¬Ô¼ 1-2 ·ÖÖÓ...
   ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -q -r requirements.txt
   if errorlevel 1 (
-    echo [æç¤º] é»˜è®¤æºå®‰è£…å¤±è´¥ï¼Œæ”¹ç”¨æ¸…åŽé•œåƒé‡è¯•...
+    echo [ÌáÊ¾] Ä¬ÈÏÔ´°²×°Ê§°Ü£¬¸ÄÓÃÇå»ª¾µÏñÖØÊÔ...
     ".venv\Scripts\python.exe" -m pip install --disable-pip-version-check -q -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
   )
   ".venv\Scripts\python.exe" -c "import flask, waitress, PIL, requests, pymysql" >nul 2>nul
   if errorlevel 1 (
-    echo [é”™è¯¯] ä¾èµ–å®‰è£…å¤±è´¥ï¼Œè¯·æ£€æŸ¥ç½‘ç»œåŽé‡è¯•ï¼Œæˆ–æ‰‹åŠ¨æ‰§è¡Œï¼š
+    echo [´íÎó] ÒÀÀµ°²×°Ê§°Ü£¬Çë¼ì²éÍøÂçºóÖØÊÔ£¬»òÊÖ¶¯Ö´ÐÐ£º
     echo        .venv\Scripts\python.exe -m pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple
     pause
     exit /b 1
@@ -39,8 +38,32 @@ if errorlevel 1 (
 )
 
 echo.
-echo [3/3] å¯åŠ¨ä¸­ï¼Œæµè§ˆå™¨ä¼šè‡ªåŠ¨æ‰“å¼€ http://127.0.0.1:5000/
-echo ä¸éœ€è¦ä»»ä½• API Keyï¼šæœªé…ç½®æ—¶è‡ªåŠ¨ä½¿ç”¨è§„åˆ™å¼•æ“Žï¼Œå…¨éƒ¨æµç¨‹å¯èµ°é€šã€‚
+echo [3/3] Æô¶¯ÖÐ£¬ä¯ÀÀÆ÷»á×Ô¶¯´ò¿ª http://127.0.0.1:5000/
+echo ²»ÐèÒªÈÎºÎ API Key£ºÎ´ÅäÖÃÊ±×Ô¶¯Ê¹ÓÃ¹æÔòÒýÇæ£¬È«²¿Á÷³Ì¿É×ßÍ¨¡£
 echo.
 ".venv\Scripts\python.exe" app.py --open
 pause
+exit /b 0
+
+:try_py
+if defined PY exit /b 0
+%* -c "import sys; raise SystemExit(0 if sys.version_info>=(3,10) else 1)" >nul 2>nul
+if errorlevel 1 exit /b 0
+set "PY=%*"
+exit /b 0
+
+:nopython
+echo.
+echo [´íÎó] Ã»ÕÒµ½¿ÉÓÃµÄ Python£¨ÐèÒª 3.10 »ò¸ü¸ß°æ±¾£©¡£
+echo        Çëµ½ https://www.python.org/downloads/ ÏÂÔØ°²×°£¬
+echo        °²×°Ê±Îñ±Ø¹´Ñ¡ "Add python.exe to PATH"£¬×°ºÃºóÖØÐÂË«»÷±¾ÎÄ¼þ¡£
+echo.
+pause
+exit /b 1
+
+:venvfail
+echo.
+echo [´íÎó] ÐéÄâ»·¾³´´½¨Ê§°Ü¡£ÇëÈ·ÈÏ Python 3.10+ °²×°ÍêÕû£¬»òÉ¾µô±¾Ä¿Â¼ÏÂµÄ .venv ÎÄ¼þ¼ÐºóÖØÊÔ¡£
+echo.
+pause
+exit /b 1

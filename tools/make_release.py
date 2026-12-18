@@ -56,7 +56,15 @@ def main():
                 rel = os.path.relpath(full, ROOT)
                 if skipped(rel):
                     continue
-                zf.write(full, os.path.join("tripcompass", rel))
+                if rel.replace("\\", "/").endswith(".sh"):
+                    # 让 macOS / Linux 解压后 run.sh 直接可执行
+                    info = zipfile.ZipInfo.from_file(full, os.path.join("tripcompass", rel))
+                    info.external_attr = 0o100755 << 16
+                    info.compress_type = zipfile.ZIP_DEFLATED
+                    with open(full, "rb") as fh:
+                        zf.writestr(info, fh.read())
+                else:
+                    zf.write(full, os.path.join("tripcompass", rel))
                 count += 1
                 total += os.path.getsize(full)
     print(f"已生成 {OUT}")
